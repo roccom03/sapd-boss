@@ -1,0 +1,544 @@
+\chapter{Architectural Design: scelte progettuali}
+\label{chap:ad}
+
+Di seguito riportate le scelte di progettazione software del gruppo per il progetto BOSS.
+La sezione~\ref{sec:gestione} tratta la gestione del progetto (project management),
+  il dominio applicativo (application domain) e le sfide principali (main challenges).
+La sezione~\ref{sec:qualita} espone gli attributi di qualità architetturali come requisiti non
+  funzionali (key architectural quality attributes, non-functional requirements),
+  la sezione~\ref{sec:stili} gli stili architetturali scelti e le alternative scartate
+  (architectural styles and approaches),
+  la sezione~\ref{sec:pattern} i pattern adottati (architectural patterns)
+  e la sezione~\ref{sec:stack} lo stack tecnologico (technology stack) con il diagramma
+  architetturale di alto livello (high-level architectural diagram).
+Le scelte sono giustificate rispetto ai requisiti del progetto e allo stato
+  dell'arte raccolto nella revisione della letteratura.
+
+\section{Gestione del progetto, dominio applicativo e sfide principali}\label{sec:gestione}
+
+\subsection{Dominio applicativo}
+Al fine di garantire l'assistenza a persone non vedenti e ipovedenti, BOSS (Blind Oriented Suggester System)
+utilizza i seguenti dispositivi:
+\begin{itemize}
+  \item un dispositivo indossabile con una telecamera RGB e due telecamere di profondità;
+  \item un piccolo computer di bordo senza ventola con circa 8 GB di RAM;
+  \item un bastone intelligente che comunica con l'utente tramite codici di vibrazione;
+  \item un'applicazione e un robot mobile per gli ambienti interni.
+\end{itemize} 
+  
+L'elaborazione avviene sul dispositivo, con poche risorse di calcolo e di memoria e tempi di
+  risposta brevi.
+Le reti devono funzionare in condizioni molto variabili di luce e meteo,
+  e un ostacolo vicino non segnalato è un rischio per la persona.
+
+Il gruppo non costruisce il dispositivo: il progetto è un banco di prova riproducibile che misura quanto peggiora una rete di rilevamento di
+  oggetti con pioggia, nebbia, buio, controluce, sfocatura da movimento, rumore e compressione JPEG,
+  e ricava dai risultati una specifica dei dati reali da raccogliere per colmare le debolezze
+  misurate.
+Il materiale prodotto (libreria di perturbazioni, toolkit di valutazione, report e specifica)
+  verrà riutilizzato dal progetto BOSS, quindi riproducibilità e chiarezza di ciò che
+  si consegna sono requisiti fondamentali.
+
+Gli utenti del sistema sono tre:
+\begin{itemize}
+  \item i referenti del progetto BOSS, che usano la libreria, il report e la specifica dei dati
+    reali;
+  \item gli sviluppatori che vogliono valutare una nuova rete, che aggiungono un adattatore e una
+    voce di configurazione;
+  \item i membri del gruppo, che lanciano gli esperimenti e ne analizzano i risultati.
+\end{itemize}
+
+
+
+Il progetto esclude registrazioni di persone, dati personali e test con utenti:
+i soli dati usati sono dataset pubblici con licenza che consente la ricerca.
+
+Gli ingressi del banco sono dataset con condizioni avverse etichettate (ACDC, Foggy Cityscapes,
+  BDD100K, ExDark) e versioni perturbate di set di validazione puliti (COCO, HomeObjects-3K).
+Le uscite sono i rilevamenti delle reti nel formato comune \texttt{boss.perception/0.1} (JSON
+  Lines), le metriche e le curve di degrado per rete, condizione e intensità,
+  il report e la specifica dei dati reali.
+
+\subsection{Sfide principali}
+\begin{itemize}
+  \item \textbf{Misure corrette e confrontabili.}
+      Nei lavori precedenti una mAP@[.5:.95] era presentata come mAP@.50,
+        e confronti tra condizioni diverse (risoluzioni d'ingresso,
+        runtime e decodifica delle immagini differenti, assenza di riscaldamento)
+        venivano presentati come confronti tra modelli.
+      Ogni metrica deve avere nome esatto e libreria che la calcola.
+  \item \textbf{Riproducibilità.}
+      Semi casuali fissati, versioni delle librerie bloccate e configurazioni versionate.
+      I pesi troppo grandi per il repository si conservano altrove,
+        con link e hash nel README.
+  \item \textbf{Eterogeneità dei dataset.}
+      Gli spazi di classi differiscono (91 categorie in COCO~\cite{lin2014coco},
+        12 in HomeObjects-3K~\cite{homeobjects}, 12 in ExDark~\cite{loh2019exdark})
+        e i formati di annotazione pure.
+      Senza una corrispondenza tra le classi i risultati su dataset diversi non sono confrontabili.
+      Le licenze vanno annotate dataset per dataset.
+  \item \textbf{Qualità delle perturbazioni sintetiche.}
+      La pioggia è più difficile da simulare della nebbia,
+        perché ogni goccia va modellata separatamente~\cite{halder2019}.
+      La libreria imagecorruptions~\cite{michaelis2019} non ha una funzione dedicata alla pioggia né
+        al controluce, quindi queste due perturbazioni vanno implementate dal gruppo.
+  \item \textbf{Calibrazione della confidenza.}
+      L'errore di calibrazione atteso (ECE) è definito per i classificatori~\cite{guo2017}.
+      Per i rilevatori serve una definizione precisa dell'abbinamento tra rilevamenti e verità di
+        riferimento~\cite{kuppers2020}, da documentare nel protocollo.
+  \item \textbf{Carico di calcolo.}
+      Con sette perturbazioni e cinque intensità si hanno 35 condizioni sintetiche,
+        più il riferimento pulito, cioè 36 valutazioni per rete e per dataset.
+      Con almeno quattro reti il totale è di 144 valutazioni per dataset,
+        da eseguire sulla stessa macchina.
+  \item \textbf{Onestà dei risultati.}
+      Ogni numero riportato deve venire da un log o da un file di risultati nel repository.
+      Un risultato negativo, documentato bene, vale quanto uno positivo.
+\end{itemize}
+
+\subsection{Pianificazione e processo di sviluppo}
+Il processo adottato è iterativo e incrementale, con iterazioni settimanali e tre milestone fissate
+  dai referenti (settimane 3, 6 e 9) più la consegna finale del 31 dicembre.
+Questa scelta segue la struttura del calendario:
+a ogni milestone si consegna uno stato di avanzamento di 2--4 pagine,
+  con un tag nel repository (\texttt{m1}, \texttt{m2}, \texttt{m3}, \texttt{final})
+  che corrisponde esattamente a quanto descritto nel documento.
+Un processo a cascata renderebbe difficile correggere la rotta tra una milestone e l'altra,
+  mentre le iterazioni brevi permettono di verificare presto che la libreria e il toolkit funzionino
+  con una rete reale.
+Il lavoro è tracciato con issue nel repository e con revisione incrociata del codice prima
+  dell'unione nel ramo principale.
+
+I ruoli sono assegnati per area di lavoro:
+\begin{itemize}
+  \item libreria di perturbazioni;
+  \item dataset, tabella di corrispondenza delle classi e licenze;
+  \item toolkit di valutazione e metriche;
+  \item reti ed esecuzione degli esperimenti;
+  \item report, documentazione e gestione del repository.
+\end{itemize}
+
+La Figura~\ref{fig:gantt} riporta il piano di lavoro.
+Le date assumono la settimana 1 con inizio il 19 ottobre 2026 e sono indicative:
+i referenti comunicheranno la settimana di avvio.
+La Tabella~\ref{tab:milestone} riassume cosa deve essere pronto a ogni milestone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figure/gantt.pdf}
+\caption{Diagramma di Gantt del progetto (piano indicativo).}\label{fig:gantt}
+\end{figure}
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{11.2cm}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Cosa deve essere pronto}\\
+\midrule
+M1, settimana 3
+& Requisiti, UML e protocollo di valutazione in bozza;
+  libreria di perturbazioni con le prime tre perturbazioni;
+  scelta dei dataset con licenze verificate.
+\\
+\addlinespace
+M2, settimana 6
+& Libreria di perturbazioni completa, installabile come pacchetto con README ed esempio d'uso,
+  consegnata ai referenti;
+  toolkit di valutazione funzionante su YOLOv8n;
+  protocollo di valutazione aggiornato.
+\\
+\addlinespace
+M3, settimana 9
+& Quattro reti valutate su tutte le condizioni; prime curve di degrado; bozza della relazione.
+\\
+\addlinespace
+Finale, 31 dicembre
+& Repository con tag \texttt{final}, report di robustezza, specifica dei dati reali, relazione SAPD.
+\\
+\bottomrule
+\end{tabular}
+\caption{Milestone e contenuti attesi.}\label{tab:milestone}
+\end{table}}
+
+I rischi principali sono tre.
+Le licenze dei dataset possono limitarne l'uso (ACDC e Cityscapes ammettono solo uso non
+  commerciale):
+ogni dataset ha un datasheet con nome, versione, licenza e link,
+  controllato prima di ogni milestone.
+La pioggia e il controluce non sono coperti da librerie esistenti:
+si parte dalla classe \texttt{AdvancedWeatherAugmentation} del progetto precedente.
+Il materiale aggiuntivo dei referenti potrebbe arrivare in ritardo:
+il piano non ne dipende e, per ogni voce, esiste un'alternativa (reti pre-addestrate
+  pubbliche, metriche e dataset già previsti).
+
+\section{Attributi di qualità architetturali}\label{sec:qualita}
+Gli attributi di qualità derivano dai requisiti funzionali RF1--RF6,
+  dai criteri di successo e dalle regole comuni del progetto.
+La Tabella~\ref{tab:rnf} li esprime come requisiti non funzionali numerati e verificabili,
+  ciascuno con il modo in cui si controlla, nello spirito degli scenari di qualità descritti da Bass
+  et al.~\cite{bass2021}.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}
+{@{}
+  >{\raggedright\arraybackslash}p{1.1cm}
+  >{\raggedright\arraybackslash}p{2.3cm}
+  >{\raggedright\arraybackslash}p{5.7cm}
+  >{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Attributo} & \textbf{Requisito} & \textbf{Verifica}\\
+\midrule\endhead
+RNF1
+& Riproducibilità
+& A parità di configurazione, seme e versioni delle librerie,
+  due esecuzioni sulla stessa macchina producono le stesse immagini perturbate e le stesse metriche.
+& Test che esegue due volte la stessa configurazione e confronta l'hash delle immagini perturbate e
+  i file di risultati.
+\\
+\addlinespace
+RNF2
+& Correttezza delle metriche
+& Ogni metrica ha nome esatto, definizione e libreria che la calcola;
+  mAP@.50 e mAP@[.5:.95] sono sempre distinte.
+& Test unitari su casi con valore noto calcolato a mano; controllo dei nomi nel report.
+\\
+\addlinespace
+RNF3
+& Equità del confronto
+& Le reti sono valutate con lo stesso protocollo e sulla stessa macchina;
+  risoluzione d'ingresso, runtime, decodifica delle immagini e riscaldamento sono dichiarati nei
+    metadati.
+& Controllo automatico che i metadati di ogni esecuzione contengano tutti questi campi.
+\\
+\addlinespace
+RNF4
+& Modificabilità
+& Aggiungere una perturbazione, una rete, un dataset o una metrica richiede una nuova classe e una
+  voce di configurazione, senza modificare il codice esistente.
+& Test di integrazione che registra una perturbazione e una metrica fittizie; revisione del codice.
+\\
+\addlinespace
+RNF5
+& Interoperabilità
+& Rilevamenti e uscite delle reti rispettano il formato \texttt{boss.perception/0.1} (JSON Lines,
+  UTF-8, campi obbligatori).
+& Validazione automatica di ogni file prodotto rispetto ai campi obbligatori e ai tipi.
+\\
+\addlinespace
+RNF6
+& Tracciabilità
+& Ogni numero riportato proviene da un file di risultati o da un log nel repository,
+  con versione di rete e dataset, licenza, seme e commit.
+& Il report indica per ogni tabella il file sorgente e il comando che l'ha generata.
+\\
+\addlinespace
+RNF7
+& Rigenerabilità
+& Il report si rigenera da zero con un solo comando.
+& Esecuzione su un ambiente pulito creato da \texttt{requirements.txt} o \texttt{environment.yml}.
+\\
+\addlinespace
+RNF8
+& Gestione degli errori
+& Nessuna eccezione è silenziata e nessun dato casuale sostituisce un errore:
+  un guasto interrompe l'esecuzione con un messaggio esplicito.
+& Test che forzano file mancanti, classi non mappate e formati errati; ricerca di \texttt{except:
+  pass} nella revisione del codice.
+\\
+\addlinespace
+RNF9
+& Conformità alle licenze e alla privacy
+& Solo dataset pubblici con licenza che consente la ricerca;
+  per ogni dataset e modello pre-addestrato sono annotati nome, versione, licenza e link;
+  nessun dato personale.
+& Datasheet completo per ogni voce, controllato prima di ogni milestone.
+\\
+\addlinespace
+RNF10
+& Misurabilità del costo (facoltativo)
+& Se si misura anche il costo delle reti, tempo per stadio e memoria sono raccolti in processi
+  isolati, con riscaldamento, e riportati nel campo \texttt{latency\_ms}.
+& Controllo del campo nei file prodotti e della procedura di misura nel protocollo.
+\\
+\bottomrule
+\caption{Requisiti non funzionali.}\label{tab:rnf}\\
+\end{longtable}}
+
+Gli attributi che pesano di più sulle scelte architetturali sono la riproducibilità (RNF1, RNF7),
+  la modificabilità (RNF4) e l'interoperabilità (RNF5).
+Tra i requisiti esiste una tensione:
+la riproducibilità bit a bit può costringere a usare operazioni deterministiche,
+  che in alcuni casi sono più lente, e questo si ripercuote sul carico di calcolo descritto nella
+  sezione~\ref{sec:gestione}.
+Il progetto dà priorità alla riproducibilità, perché un risultato che nessuno può rifare non serve
+  ai referenti.
+
+\section{Stili e approcci architetturali}\label{sec:stili}
+La scelta degli stili parte dal tipo di sistema:
+un'elaborazione batch eseguita offline, avviata da un comando e organizzata come flusso di dati
+  attraverso stadi successivi.
+La Tabella~\ref{tab:stili} riassume le scelte, descritte di seguito.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabular}
+{@{}
+  >{\raggedright\arraybackslash}p{2.6cm}
+  >{\raggedright\arraybackslash}p{3.7cm}
+  >{\raggedright\arraybackslash}p{2.0cm}
+  >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Stile o approccio}
+& \textbf{Dove si applica}
+& \textbf{Requisiti}
+& \textbf{Alternativa scartata}
+\\
+\midrule
+Pipeline (pipe-and-filter)
+& Flusso dati, perturbazione, inferenza, metriche, report
+& RNF1, RNF3, RNF5, RNF7
+& Script indipendenti per esperimento
+\\
+\addlinespace
+A strati
+& Organizzazione del codice in livelli dati, dominio, applicazione e uscita
+& RNF2, RNF4, RNF8
+& Struttura piatta di moduli
+\\
+\addlinespace
+Plug-in con registri
+& Perturbazioni, reti, dataset e metriche registrati per nome
+& RNF4
+& Elenco fisso di classi nel codice
+\\
+\addlinespace
+Guidato dalla configurazione
+& Esperimenti descritti in file YAML
+& RNF1, RNF6, RNF7
+& Parametri passati in modo diverso per ogni script
+\\
+\addlinespace
+Esecuzione locale batch
+& Un solo processo su una macchina
+& RNF1, RNF3
+& Client-server, event-driven, microservizi, cloud
+\\
+\bottomrule
+\end{tabular}
+\caption{Stili e approcci architetturali scelti.}\label{tab:stili}
+\end{table}}
+
+\subsection{Pipeline}
+Lo stile dominante è la pipeline (pipe-and-filter~\cite{buschmann1996}):
+  i dati attraversano stadi con ingresso e uscita ben definiti.
+Gli stadi sono la lettura del dataset, la perturbazione, l'inferenza della rete,
+  il calcolo delle metriche e la costruzione del report.
+Ogni stadio parla il formato comune, quindi può essere eseguito, salvato e controllato da solo,
+  e uno stadio si sostituisce senza toccare gli altri (RNF3, RNF5).
+Gli output intermedi in formato \texttt{boss.perception/0.1} permettono di rieseguire solo le parti
+  necessarie e di ricostruire da dove viene ogni numero (RNF6, RNF7).
+
+L'alternativa scartata è un insieme di script indipendenti, uno per esperimento.
+In quel caso il caricamento dei dati e il calcolo delle metriche verrebbero duplicati,
+  e sarebbe difficile garantire che le reti siano confrontate con lo stesso protocollo,
+  che è proprio uno dei problemi riscontrati nei lavori precedenti.
+
+\subsection{Architettura a strati}
+All'interno della pipeline il codice è organizzato a strati~\cite{buschmann1996},
+  con dipendenze in una sola direzione.
+Il livello dati contiene gli adattatori dei dataset e la tabella di corrispondenza delle classi.
+Il livello di dominio contiene le perturbazioni, gli adattatori delle reti e le metriche.
+Il livello applicativo contiene la configurazione e l'esecuzione degli esperimenti.
+Il livello di uscita contiene la costruzione del report.
+La separazione permette di scrivere test unitari per ogni livello senza avviare l'intero banco
+  (RNF2, RNF8).
+Una struttura piatta di moduli renderebbe invece possibili dipendenze circolari,
+  per esempio tra il calcolo delle metriche e il caricamento di un dataset specifico.
+
+\subsection{Plug-in con registri}
+Perturbazioni, reti, dataset e metriche sono estensioni registrate per nome e istanziate dalla
+  configurazione, un approccio affine allo stile microkernel~\cite{buschmann1996}.
+Il nucleo del banco non conosce le implementazioni concrete.
+Questo soddisfa RNF4:
+il banco deve valutare almeno quattro reti ed eventuali modelli forniti dai referenti,
+  e una nuova rete deve poter entrare senza modificare il codice di valutazione.
+L'alternativa scartata è un elenco fisso di classi nel codice,
+  che obbligherebbe a modificare il nucleo a ogni aggiunta.
+
+\subsection{Configurazione dichiarativa}
+Ogni esperimento è descritto in un file YAML versionato nel repository: rete, dataset,
+  perturbazioni e intensità, seme e metriche.
+Il file, insieme alla versione del codice, definisce completamente un esperimento (RNF1, RNF6)
+  e permette di rigenerare tutto con un solo comando (RNF7).
+Passare i parametri in modo diverso per ogni script farebbe perdere la traccia di cosa è stato
+  eseguito.
+
+\subsection{Esecuzione locale batch}
+Il banco gira in un solo processo su una macchina, perché il criterio di successo richiede reti
+  valutate con lo stesso protocollo e sulla stessa macchina.
+Gli stili client-server, event-driven e a microservizi sono scartati:
+non c'è concorrenza tra utenti né requisiti di disponibilità,
+  e ogni servizio aggiungerebbe comunicazione di rete, serializzazione e fonti di non determinismo,
+  contro RNF1.
+Per lo stesso motivo non si adotta un'architettura cloud-native.
+Questi stili possono essere pertinenti per il sistema BOSS completo, ma non per il banco di prova.
+
+\section{Pattern architetturali}\label{sec:pattern}
+I pattern adottati sono cinque, tutti descritti da Gamma et al.~\cite{gamma1994}.
+La Tabella~\ref{tab:pattern} riporta, per ciascuno, il problema che risolve nel codice del banco e
+  l'alternativa scartata.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}
+{@{}
+  >{\raggedright\arraybackslash}p{2.1cm}
+  >{\raggedright\arraybackslash}p{5.7cm}
+  >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Pattern} & \textbf{Problema che risolve} & \textbf{Alternativa scartata}\\
+\midrule\endhead
+Decorator (perturbazioni)
+& Comporre le perturbazioni in qualsiasi ordine e combinazione,
+  per esempio pioggia seguita da sfocatura, con intensità da 1 a 5,
+  senza una classe per ogni combinazione.
+  Ogni perturbazione avvolge un'altra con la stessa interfaccia e riceve un generatore di numeri
+    casuali con seme fisso (RF1, RNF1).
+& Chain of Responsibility: in quel pattern un solo anello gestisce la richiesta,
+  mentre qui ogni anello deve applicarsi.
+  Una funzione unica con parametri per ogni perturbazione:
+    le combinazioni crescono e aggiungere una perturbazione obbliga a modificarla.
+\\
+\addlinespace
+Adapter (dataset e reti)
+& I dataset hanno formati di annotazione diversi (poligoni di ACDC convertiti in formato COCO,
+  riquadri di BDD100K, stile PASCAL VOC per ExDark, formato Ultralytics per HomeObjects-3K)
+  e le reti restituiscono strutture diverse (torchvision e Ultralytics).
+  L'adattatore converte tutto nel formato comune e applica la tabella di corrispondenza delle classi
+    (RF3, RNF5).
+& Conversioni ad hoc dentro il toolkit, con un ramo condizionale per ogni dataset o rete:
+  la conoscenza dei formati si spargerebbe nel codice e aggiungere una rete obbligherebbe a
+    modificare la valutazione.
+\\
+\addlinespace
+Strategy (metriche)
+& Rendere intercambiabili mAP@.50, mAP@[.5:.95], richiamo per dimensione,
+  ECE e calo relativo rispetto al pulito con la stessa interfaccia,
+  così il toolkit non sa quale metrica sta calcolando (RF4, RNF2, RNF4).
+& Una funzione unica con parametro testuale e rami condizionali,
+  oppure una sottoclasse del toolkit per ogni insieme di metriche.
+\\
+\addlinespace
+Command (esperimenti)
+& Un esperimento (rete, dataset, perturbazioni e intensità, seme, metriche)
+  è un oggetto descritto da configurazione, eseguibile, registrabile nei log e ripetibile.
+  Rende possibile il comando unico e l'esecuzione in batch (RNF1, RNF6, RNF7).
+& Script con argomenti diversi per ogni esperimento o notebook con configurazione non versionata.
+\\
+\addlinespace
+Builder (report)
+& Il report si costruisce per passi (metadati e versioni, tabelle, curve di degrado, commenti)
+  e può avere più formati di uscita senza cambiare il codice che lo costruisce (RF6, RNF6).
+& Un costruttore unico con molti parametri o un modello di documento monolitico.
+\\
+\bottomrule
+\caption{Pattern adottati.}\label{tab:pattern}\\
+\end{longtable}}
+
+Per comporre le perturbazioni si può scegliere tra Decorator e Chain of Responsibility.
+Si sceglie il Decorator perché ogni perturbazione deve sempre essere applicata e deve restituire
+  un'immagine alla successiva, mentre nella Chain of Responsibility la richiesta si ferma al primo
+  anello che la gestisce~\cite{gamma1994}.
+Per ogni pattern il dettaglio sulle classi e sulle interazioni sarà riportato nei diagrammi delle
+  classi e di sequenza della relazione SAPD.
+
+\section{Stack tecnologico e diagramma architetturale}\label{sec:stack}
+
+\subsection{Stack tecnologico}
+Lo stack privilegia le tecnologie già usate nei progetti precedenti
+  (TorchMetrics, Ultralytics, torchvision), per riutilizzare codice e ridurre il rischio.
+La Tabella~\ref{tab:stack} riassume le scelte.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}
+{@{}
+  >{\raggedright\arraybackslash}p{2.7cm}
+  >{\raggedright\arraybackslash}p{5.2cm}
+  >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Area} & \textbf{Tecnologia} & \textbf{Motivo}\\
+\midrule\endhead
+Linguaggio e ambiente
+& Python, con versioni delle librerie fissate in \texttt{requirements.txt} o
+  \texttt{environment.yml}
+& Riproducibilità (RNF1, RNF7); ecosistema delle reti di rilevamento
+\\
+\addlinespace
+Reti pre-addestrate
+& PyTorch e torchvision (Faster R-CNN~\cite{ren2015},
+  SSDlite~\cite{liu2016ssd,sandler2018})~\cite{torchvision}; Ultralytics per YOLOv8n~\cite{yolov8}
+& Requisito RF5: almeno quattro reti, tra cui YOLOv8n e due reti torchvision
+\\
+\addlinespace
+Perturbazioni
+& imagecorruptions~\cite{michaelis2019} per nebbia, sfocatura da movimento,
+  rumore e compressione JPEG;
+  implementazione propria per pioggia, buio e controluce
+& Le ultime tre non sono coperte da librerie esistenti;
+  si parte da \texttt{AdvancedWeatherAugmentation} del progetto precedente
+\\
+\addlinespace
+Metriche
+& TorchMetrics~\cite{torchmetricsmap} per la mAP; ECE implementato dal gruppo
+  secondo~\cite{guo2017,kuppers2020}
+& Libreria già usata nel progetto precedente; ogni metrica con nome e libreria (RNF2)
+\\
+\addlinespace
+Configurazione & File YAML versionati & Esperimenti ripetibili (RNF1, RNF6)\\
+\addlinespace
+Formato dati
+& JSON Lines, schema \texttt{boss.perception/0.1}
+& Integrazione con il progetto BOSS senza conversioni (RNF5)
+\\
+\addlinespace
+Report
+& Matplotlib per le curve di degrado; documento generato da codice
+& Rigenerazione con un solo comando (RF6, RNF7)
+\\
+\addlinespace
+Test
+& pytest, con test unitari e di integrazione
+& Verifica dei requisiti non funzionali (RNF2, RNF4, RNF8)
+\\
+\addlinespace
+Versionamento
+& Git, con tag \texttt{m1}, \texttt{m2}, \texttt{m3}, \texttt{final};
+  pesi grandi fuori dal repository con link e hash nel README
+& Corrispondenza tra documento e repository
+\\
+\bottomrule
+\caption{Stack tecnologico.}\label{tab:stack}\\
+\end{longtable}}
+
+\subsection{Diagramma architetturale di alto livello}
+La Figura~\ref{fig:arch} mostra i componenti principali. I dati seguono questo flusso:
+\begin{enumerate}
+  \item il livello di configurazione legge il file YAML ed esegue l'esperimento come comando
+      (Command);
+  \item gli adattatori dei dataset leggono le immagini e le annotazioni e le portano nel formato
+      comune, applicando la corrispondenza delle classi (Adapter);
+  \item la catena di perturbazioni compone le perturbazioni richieste,
+      con intensità e seme fissati (Decorator);
+  \item l'adattatore della rete esegue l'inferenza e scrive i rilevamenti nel formato comune
+      (Adapter);
+  \item il toolkit calcola le metriche confrontando i rilevamenti con la verità di riferimento
+      (Strategy);
+  \item il costruttore assembla il report di robustezza e la specifica dei dati reali (Builder).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figure/arch.pdf}
+\caption{Architettura di alto livello del banco di prova.}\label{fig:arch}
+\end{figure}

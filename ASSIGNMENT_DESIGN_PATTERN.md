@@ -24,13 +24,15 @@ Un documento **PDF** con:
 
 Sono i cinque già dichiarati in `capitoli/chapter_ad.tex` (sezione "Pattern architetturali").
 
-| Pattern | Uso in BOSS | Chi (proposta) |
+| Pattern | Uso in BOSS | Chi |
 |---|---|---|
-| Decorator | composizione delle perturbazioni, intensità 1-5, seme fisso | Rocco |
+| Decorator | composizione delle perturbazioni, intensità 1-5, seme fisso | Edoardo |
 | Adapter | dataset e reti convertiti in `boss.perception/0.1` | Edoardo |
 | Strategy | metriche intercambiabili (mAP, richiamo, ECE, calo relativo) | Edoardo |
-| Command | esperimento descritto da YAML, eseguibile e ripetibile | Rocco |
-| Builder | costruzione del report di robustezza | Rocco |
+| Command | esperimento descritto da YAML, eseguibile e ripetibile | Edoardo |
+| Builder | costruzione del report di robustezza | Edoardo |
+
+Edoardo cura anche il diagramma d'insieme, l'unione nel documento e il PDF finale. Il caricamento su Teams resta al portavoce.
 
 ## Per ogni pattern
 
@@ -46,7 +48,7 @@ Sono i cinque già dichiarati in `capitoli/chapter_ad.tex` (sezione "Pattern arc
 - [ ] Nomi di classi e metodi coerenti tra i cinque pattern, i diagrammi e l'eventuale codice
 - [ ] Un diagramma d'insieme che mostra come i pattern collaborano
 - [ ] Compilazione LaTeX senza errori né riferimenti mancanti
-- [ ] Rilettura incrociata
+- [ ] Rilettura finale del PDF
 - [ ] Caricamento del PDF e click su "Consegna"
 
 ## Calendario proposto

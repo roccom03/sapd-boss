@@ -1,0 +1,49 @@
+@startuml strategy_class
+!include style.iuml
+
+class Evaluator <<Context>> {
+  - metrics: list[Metric]
+  + evaluate(predictions, ground_truth): list[MetricResult]
+}
+
+interface Metric <<Strategy>> {
+  + name: str
+  + library: str
+  + compute(predictions, ground_truth): MetricResult
+}
+
+class MapAt50 <<ConcreteStrategy>>
+class MapAt50_95 <<ConcreteStrategy>>
+class RecallBySize <<ConcreteStrategy>>
+class ExpectedCalibrationError <<ConcreteStrategy>>
+class RelativeDrop <<ConcreteStrategy>> {
+  - base: Metric
+  - clean_value: float
+}
+
+class MetricResult {
+  + name: str
+  + library: str
+  + value: float
+}
+
+class MetricRegistry <<registro a plug-in>> {
+  + register(name: str, cls: type)
+  + create(name: str, **params): Metric
+}
+
+Evaluator o--> "1..*" Metric
+Metric <|.. MapAt50
+Metric <|.. MapAt50_95
+Metric <|.. RecallBySize
+Metric <|.. ExpectedCalibrationError
+Metric <|.. RelativeDrop
+RelativeDrop o--> "1" Metric : base
+Metric ..> MetricResult : produce
+MetricRegistry ..> Metric : crea
+
+note bottom of MapAt50
+  MapAt50, MapAt50_95, RecallBySize: TorchMetrics
+  ExpectedCalibrationError: implementazione del gruppo
+end note
+@enduml

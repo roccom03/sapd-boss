@@ -1,0 +1,43 @@
+@startuml overview
+!include style.iuml
+
+package "Livello applicativo (Command)" {
+  class ConfigLoader
+  class BatchRunner
+  class RunExperiment
+  class Pipeline
+}
+
+package "Livello dati (Adapter)" {
+  interface DatasetAdapter
+  class ClassMap
+}
+
+package "Livello di dominio" {
+  interface Perturbation <<Decorator>>
+  interface DetectorAdapter <<Adapter>>
+  class Evaluator
+  interface Metric <<Strategy>>
+}
+
+package "Livello di uscita (Builder)" {
+  class ReportDirector
+  interface ReportBuilder
+}
+
+class "ResultSet\n(boss.perception/0.1, JSON Lines)" as RS
+
+ConfigLoader ..> RunExperiment : crea dal YAML
+BatchRunner --> RunExperiment : execute()
+RunExperiment --> Pipeline
+Pipeline --> DatasetAdapter : 1. legge
+Pipeline --> Perturbation : 2. perturba
+Pipeline --> DetectorAdapter : 3. inferenza
+Pipeline --> Evaluator : 4. metriche
+Evaluator o--> Metric
+DatasetAdapter ..> ClassMap
+DetectorAdapter ..> ClassMap
+Pipeline ..> RS : 5. scrive
+ReportDirector ..> RS : 6. legge
+ReportDirector o--> ReportBuilder
+@enduml

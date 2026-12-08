@@ -1,0 +1,34 @@
+@startuml command_seq
+!include style.iuml
+
+actor "membro del gruppo" as U
+participant "loader:\nConfigLoader" as L
+participant "runner:\nBatchRunner" as B
+participant "cmd:\nRunExperiment" as C
+participant "pipeline:\nPipeline" as P
+participant "log:\nRunLog" as G
+
+U -> L : load("experiments/yolov8n_coco.yaml")
+L -> L : legge e valida il YAML
+create C
+L -> C : RunExperiment(config, pipeline)
+L --> U : [cmd]
+U -> B : submit(cmd)
+U -> B : run_all()
+activate B
+B -> C : execute()
+activate C
+C -> C : crea dataset, perturbazioni, rete\ne metriche dai registri
+C -> P : run(dataset, perturbation, detector, evaluator)
+P --> C : ResultSet
+C -> C : salva risultati e metadati
+C --> B : RunRecord
+deactivate C
+B -> G : append(record)
+deactivate B
+
+note over B
+  un errore interrompe il batch
+  con messaggio esplicito (RNF8)
+end note
+@enduml

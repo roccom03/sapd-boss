@@ -1,0 +1,31 @@
+@startuml decorator_seq
+!include style.iuml
+
+participant "pipeline:\nPipeline" as P
+participant "registro:\nPerturbationRegistry" as R
+participant "blur:\nMotionBlur" as B
+participant "rain:\nRain" as W
+participant "id:\nIdentity" as I
+
+P -> R : build([rain(3), motion_blur(2)], seed)
+create I
+R -> I : Identity()
+create W
+R -> W : Rain(inner=id, severity=3)
+create B
+R -> B : MotionBlur(inner=rain, severity=2)
+R --> P : blur
+
+P -> B : apply(image, rng)
+activate B
+B -> W : apply(image, rng)
+activate W
+W -> I : apply(image, rng)
+I --> W : image
+W -> W : perturb(image, rng)
+W --> B : image con pioggia
+deactivate W
+B -> B : perturb(image, rng)
+B --> P : image con pioggia e sfocatura
+deactivate B
+@enduml

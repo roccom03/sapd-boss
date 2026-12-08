@@ -1,0 +1,30 @@
+@startuml builder_seq
+!include style.iuml
+
+participant "script di report" as S
+participant "dir:\nReportDirector" as D
+participant "b:\nLatexReportBuilder" as B
+participant "rs:\nResultSet" as R
+
+create B
+S -> B : LatexReportBuilder()
+create D
+S -> D : ReportDirector(b)
+S -> D : construct(rs)
+activate D
+D -> R : metadata()
+D -> B : add_metadata(meta)
+D -> R : metric_table()
+loop per ogni tabella
+  D -> B : add_table(title, rows, source)
+end
+D -> R : curves()
+loop per ogni rete e metrica
+  D -> B : add_degradation_curve(metric, network, points, source)
+end
+D -> B : add_notes(text)
+D -> B : get_report()
+B --> D : RobustnessReport
+D --> S : RobustnessReport
+deactivate D
+@enduml

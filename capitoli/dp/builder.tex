@@ -1,0 +1,47 @@
+\section{Builder: costruzione del report di robustezza}\label{sec:dp-builder}
+
+\subsection{Problema}
+Il report di robustezza si compone di parti diverse:
+  metadati e versioni, tabelle delle metriche per rete, condizione e intensità,
+  curve di degrado e commenti.
+Per ogni tabella e curva deve indicare il file sorgente e il comando che l'ha generata,
+  e deve potersi produrre in più formati di uscita senza duplicare la logica che decide cosa
+  contiene.
+
+\subsection{Struttura}
+Nella Figura~\ref{fig:dp-builder-classi} l'interfaccia \texttt{ReportBuilder} è il Builder e
+  dichiara un metodo per ogni parte:
+  \texttt{add\_metadata}, \texttt{add\_table}, \texttt{add\_degradation\_curve},
+  \texttt{add\_notes} e \texttt{get\_report}.
+I ConcreteBuilder sono \texttt{MarkdownReportBuilder} e \texttt{LatexReportBuilder};
+  entrambi disegnano le curve di degrado con Matplotlib.
+\texttt{ReportDirector} è il Director: legge un \texttt{ResultSet}, cioè i file di risultati
+  prodotti dagli esperimenti, e decide l'ordine dei passi.
+Il Product è \texttt{RobustnessReport}, con il percorso del documento e l'elenco dei file
+  sorgente usati.
+
+\dpfig{builder_class}{Diagramma delle classi del Builder per il report.}{fig:dp-builder-classi}
+
+\subsection{Funzionamento}
+Come mostra la Figura~\ref{fig:dp-builder-seq}, lo script di report sceglie il costruttore
+  concreto e lo passa al \texttt{ReportDirector}.
+Il metodo \texttt{construct} legge dal \texttt{ResultSet} i metadati, le tabelle e le curve e
+  chiama i metodi del costruttore nell'ordine stabilito, passando ogni volta il file sorgente.
+Alla fine chiede il prodotto con \texttt{get\_report}.
+Il Director non sa in quale formato si scrive, e il costruttore non sa quali risultati esistono.
+
+\dpfig{builder_seq}{Diagramma di sequenza: costruzione del report in LaTeX.}{fig:dp-builder-seq}
+
+\subsection{Scopo nell'applicazione e requisiti}
+Il Builder produce il report di robustezza consegnato ai referenti (RF6).
+Poiché ogni tabella e curva passa dal costruttore insieme al suo file sorgente,
+  il report riporta per ogni numero da dove viene (RNF6).
+Il report si costruisce solo dai file di risultati, quindi si rigenera da zero con un solo
+  comando (RNF7).
+Un nuovo formato di uscita è un nuovo costruttore concreto, senza cambiare il Director (RNF4).
+
+\subsection{Alternativa scartata}
+Un costruttore unico con molti parametri, o un modello di documento monolitico,
+  legherebbe il contenuto del report al suo formato:
+  ogni nuovo formato richiederebbe di riscrivere anche la scelta e l'ordine delle parti,
+  e i riferimenti ai file sorgente andrebbero gestiti in più punti.

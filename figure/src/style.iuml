@@ -1,0 +1,13 @@
+' Stile comune dei diagrammi BOSS (incluso da ogni .puml).
+' Layout smetana: nessuna dipendenza da Graphviz.
+!pragma layout smetana
+skinparam dpi 300
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam sequenceMessageAlign left
+hide empty members
+hide circle

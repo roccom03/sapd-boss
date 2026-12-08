@@ -1,0 +1,45 @@
+\documentclass[12pt,oneside]{settingsTemplate}
+\usepackage[italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{skip=7pt,font={stretch=1.0},hypcap=false}
+\captionsetup[table]{position=bottom}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+\begin{document}
+
+\baselineskip=18pt plus1pt
+
+\setcounter{secnumdepth}{3}
+
+\makeatletter
+\renewcommand{\ps@plain}{%
+    \renewcommand{\@oddfoot}{\mbox{}\hfill\thepage}
+    \renewcommand{\@evenfoot}{\mbox{}\hfill\thepage}
+}
+\makeatother
+\pagestyle{plain}
+
+\renewcommand{\contentsname}{\scshape Indice}
+\tableofcontents
+\clearpage
+
+\include{capitoli/chapter1}
+\include{capitoli/chapter_ad}
+
+\renewcommand{\bibname}{\scshape Bibliografia}
+\addcontentsline{toc}{chapter}{\scshape Bibliografia}
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+
+\end{document}

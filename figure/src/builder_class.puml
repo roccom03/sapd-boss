@@ -1,0 +1,41 @@
+@startuml builder_class
+!include style.iuml
+
+class ReportDirector <<Director>> {
+  - builder: ReportBuilder
+  + construct(results: ResultSet): RobustnessReport
+}
+
+interface ReportBuilder <<Builder>> {
+  + add_metadata(meta: dict)
+  + add_table(title: str, rows: list, source: str)
+  + add_degradation_curve(metric: str, network: str, points: list, source: str)
+  + add_notes(text: str)
+  + get_report(): RobustnessReport
+}
+
+class MarkdownReportBuilder <<ConcreteBuilder>>
+class LatexReportBuilder <<ConcreteBuilder>>
+
+class RobustnessReport <<Product>> {
+  + path: str
+  + sources: list[str]
+}
+
+class ResultSet {
+  + metadata(): dict
+  + metric_table(): list
+  + curves(): list
+}
+
+ReportDirector o--> ReportBuilder
+ReportDirector ..> ResultSet : legge
+ReportBuilder <|.. MarkdownReportBuilder
+ReportBuilder <|.. LatexReportBuilder
+MarkdownReportBuilder ..> RobustnessReport : crea
+LatexReportBuilder ..> RobustnessReport : crea
+
+note bottom of LatexReportBuilder
+  curve di degrado disegnate con Matplotlib
+end note
+@enduml

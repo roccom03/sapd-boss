@@ -1,0 +1,49 @@
+\section{Strategy: metriche intercambiabili}\label{sec:dp-strategy}
+
+\subsection{Problema}
+Il toolkit calcola metriche diverse sugli stessi rilevamenti:
+  mAP@.50, mAP@[.5:.95], richiamo per dimensione degli oggetti, errore di calibrazione atteso (ECE)
+  e calo relativo rispetto al riferimento pulito.
+Alcune vengono da TorchMetrics~\cite{torchmetricsmap}, l'ECE è implementato dal gruppo
+  secondo~\cite{guo2017,kuppers2020}.
+Ogni esperimento sceglie le proprie metriche dalla configurazione, e nei lavori precedenti
+  metriche diverse sono state confuse tra loro (sezione~\ref{sec:gestione}).
+
+\subsection{Struttura}
+Nella Figura~\ref{fig:dp-strategy-classi} l'interfaccia \texttt{Metric} è la Strategy:
+  espone il nome esatto della metrica, la libreria che la calcola e il metodo
+  \texttt{compute(predictions, ground\_truth)}, che restituisce un \texttt{MetricResult}
+  con nome, libreria e valore.
+Le ConcreteStrategy sono \texttt{MapAt50}, \texttt{MapAt50\_95}, \texttt{RecallBySize},
+  \texttt{ExpectedCalibrationError} e \texttt{RelativeDrop}.
+\texttt{Evaluator} è il Context: contiene la lista delle metriche richieste e non sa quali siano.
+\texttt{MetricRegistry} crea le metriche a partire dal nome scritto nella configurazione.
+\texttt{RelativeDrop} contiene a sua volta una \texttt{Metric} di base e il valore ottenuto sul
+  riferimento pulito, e calcola il calo relativo della metrica di base.
+
+\dpfig{strategy_class}{Diagramma delle classi dello Strategy per le metriche.}{fig:dp-strategy-classi}
+
+\subsection{Funzionamento}
+Come mostra la Figura~\ref{fig:dp-strategy-seq}, l'esperimento chiede al registro le metriche
+  indicate nel file YAML e le passa a \texttt{Evaluator}.
+Il metodo \texttt{evaluate} chiama \texttt{compute} su ogni metrica con gli stessi rilevamenti e
+  la stessa verità di riferimento, e raccoglie i risultati.
+Poiché ogni \texttt{MetricResult} porta con sé il nome esatto e la libreria,
+  il report non deve indovinare cosa rappresenta un numero.
+
+\dpfig{strategy_seq}{Diagramma di sequenza: valutazione con mAP@.50 ed ECE.}{fig:dp-strategy-seq}
+
+\subsection{Scopo nell'applicazione e requisiti}
+Lo Strategy rende il calcolo delle metriche indipendente dal resto del toolkit (RF4).
+mAP@.50 e mAP@[.5:.95] sono due classi distinte con nomi distinti, quindi non possono essere
+  scambiate nel report, e ogni classe si verifica con test unitari su casi con valore noto
+  (RNF2).
+Una nuova metrica è una nuova classe registrata per nome, senza modificare \texttt{Evaluator}
+  (RNF4).
+
+\subsection{Alternativa scartata}
+Una funzione unica con un parametro testuale e un ramo condizionale per ogni metrica
+  crescerebbe a ogni aggiunta e mescolerebbe librerie e definizioni diverse nello stesso punto.
+Una sottoclasse del toolkit per ogni insieme di metriche moltiplicherebbe le classi,
+  perché ogni esperimento può chiedere una combinazione diversa.
+Con lo Strategy la combinazione si sceglie a tempo di esecuzione dalla configurazione.

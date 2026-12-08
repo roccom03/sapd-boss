@@ -1,0 +1,33 @@
+@startuml adapter_seq
+!include style.iuml
+
+participant "pipeline:\nPipeline" as P
+participant "ds:\nExDarkAdapter" as D
+participant "cmap:\nClassMap" as C
+participant "det:\nUltralyticsDetector" as U
+participant "model:\nYOLO" as Y
+
+P -> D : samples()
+activate D
+D -> D : legge immagine e annotazione VOC
+D -> C : to_common("exdark", "Bicycle")
+C --> D : "bicycle"
+D --> P : Sample
+deactivate D
+
+P -> U : predict(sample.image)
+activate U
+U -> Y : predict(image, imgsz)
+Y --> U : Results (boxes.xyxy, cls, conf)
+loop per ogni riquadro
+  U -> C : to_common("coco", cls)
+  C --> U : etichetta comune
+end
+U --> P : list[Detection]
+deactivate U
+
+note over C
+  classe non mappata:
+  eccezione esplicita (RNF8)
+end note
+@enduml

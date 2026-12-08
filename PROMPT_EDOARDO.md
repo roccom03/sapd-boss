@@ -12,10 +12,11 @@ Prima di scrivere qualsiasi cosa leggi:
 - capitoli/chapter_ad.tex (architettura, requisiti RNF, pattern già scelti)
 - capitoli/chapter1.tex e main.tex (stile e struttura del documento)
 
-La mia parte sono due design pattern: Adapter (dataset e reti) e Strategy (metriche).
-Decorator, Command e Builder li scrive Rocco: non toccarli.
+Il lavoro è tutto mio: i cinque design pattern Decorator (perturbazioni), Adapter (dataset
+e reti), Strategy (metriche), Command (esperimenti) e Builder (report), più l'unione nel
+documento e il PDF finale.
 
-Per ciascuno dei miei due pattern produci:
+Per ciascuno dei cinque pattern produci:
 1. il problema che risolve in BOSS;
 2. un diagramma delle classi con i nostri nomi di classe e i ruoli GoF;
 3. un diagramma di sequenza;
@@ -26,16 +27,20 @@ Per ciascuno dei miei due pattern produci:
 Regole:
 - Scrivi in italiano, nello stesso stile dei capitoli esistenti, salvo istruzioni diverse
   dell'attività su Teams (chiedimele).
-- Testo in capitoli/dp/adapter.tex e capitoli/dp/strategy.tex, come \section, senza preambolo.
+- Un file per pattern in capitoli/dp/ (decorator.tex, adapter.tex, strategy.tex, command.tex,
+  builder.tex), come \section, senza preambolo, raccolti in capitoli/chapter_dp.tex.
 - Sorgenti dei diagrammi in PlantUML in figure/src/, immagini esportate in figure/
   (risoluzione leggibile in stampa).
-- Non modificare main.tex, chapter1.tex o chapter_ad.tex: l'unione la fa Rocco.
+- Aggiungi capitoli/chapter_dp.tex a main.tex. Non modificare chapter1.tex o chapter_ad.tex
+  senza chiedermelo. Se le istruzioni su Teams chiedono solo il capitolo nuovo, adegua main.tex.
+- Aggiungi un diagramma d'insieme che mostra come i cinque pattern collaborano.
 - Resta coerente con il capitolo AD: formato comune boss.perception/0.1, registri a plug-in,
   configurazione YAML, architettura a strati.
 - Non inventare risultati, codice esistente o citazioni. Se il codice della piattaforma non c'è,
   presenta le classi come progettazione. Se qualcosa non è chiaro, chiedimelo.
-- Prima di proporre le classi, elencami nomi e interfacce così li concordo con Rocco.
-- Verifica che i tuoi file compilino (usa un file di prova fuori dalla repo).
+- Prima di disegnare i diagrammi, elencami nomi di classi e interfacce per approvazione.
+- Compila il documento completo senza errori né riferimenti mancanti. Il PDF finale va chiamato
+  11_Design-Pattern_Mitola_BOSS.pdf, salvo nome diverso richiesto su Teams.
 - Lavora sul branch design-pattern-edoardo. Chiedimi conferma prima di fare push,
-  poi apri una pull request. Bozza entro venerdì 11/12.
+  poi apri una pull request. Bozza entro venerdì 11/12, PDF finale entro sabato 12/12.
 ```

@@ -1,5 +1,6 @@
-@startuml adapter_class
+﻿@startuml adapter_class
 !include style.iuml
+left to right direction
 
 package "Livello dati" {
   interface DatasetAdapter <<Target>> {

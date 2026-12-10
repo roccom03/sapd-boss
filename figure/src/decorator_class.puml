@@ -30,8 +30,8 @@ class PerturbationRegistry <<registro a plug-in>> {
 }
 
 Perturbation <|.. Identity
-Perturbation <|.. PerturbationDecorator
-PerturbationDecorator o--> "1" Perturbation : inner
+Perturbation <|.. PerturbationDecorator : "  "
+Perturbation <--o PerturbationDecorator : inner
 PerturbationDecorator <|-- Rain
 PerturbationDecorator <|-- Fog
 PerturbationDecorator <|-- Darkness

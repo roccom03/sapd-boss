@@ -1,0 +1,23 @@
+@startuml strategy_seq
+!include style.iuml
+
+participant "cmd:\nRunExperiment" as X
+participant "registro:\nMetricRegistry" as R
+participant "ev:\nEvaluator" as E
+participant "m1:\nMapAt50" as M1
+participant "m2:\nExpectedCalibrationError" as M2
+
+X -> R : create("map50"), create("ece")
+R --> X : [m1, m2]
+create E
+X -> E : Evaluator([m1, m2])
+
+X -> E : evaluate(predictions, ground_truth)
+activate E
+E -> M1 : compute(predictions, ground_truth)
+M1 --> E : MetricResult("mAP@.50", "torchmetrics", v1)
+E -> M2 : compute(predictions, ground_truth)
+M2 --> E : MetricResult("ECE", "boss", v2)
+E --> X : list[MetricResult]
+deactivate E
+@enduml

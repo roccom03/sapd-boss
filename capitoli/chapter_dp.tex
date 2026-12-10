@@ -1,0 +1,71 @@
+\chapter{Design Pattern: progettazione delle classi}
+\label{chap:dp}
+
+% I nomi di classe in \texttt non vanno a capo: più elasticità tra le parole.
+\setlength{\emergencystretch}{3em}
+
+% Figura di un diagramma PlantUML esportato in figure/<nome>.png.
+% Finché l'immagine non è stata esportata compare un riquadro segnaposto.
+\newcommand{\dpfig}[4][0.95]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{figure/#2.png}%
+    {\includegraphics[width=#1\textwidth,height=0.8\textheight,keepaspectratio]{figure/#2.png}}%
+    {\fbox{\parbox[c][4cm][c]{0.8\textwidth}{\centering Diagramma \texttt{figure/src/\detokenize{#2}.puml}
+      da esportare}}}%
+  \caption{#3}\label{#4}
+  \end{figure}}
+
+Questo capitolo descrive nel dettaglio i cinque design pattern~\cite{gamma1994} dichiarati nella
+  sezione~\ref{sec:pattern}: Decorator per le perturbazioni (sezione~\ref{sec:dp-decorator}),
+  Adapter per dataset e reti (sezione~\ref{sec:dp-adapter}),
+  Strategy per le metriche (sezione~\ref{sec:dp-strategy}),
+  Command per gli esperimenti (sezione~\ref{sec:dp-command})
+  e Builder per il report (sezione~\ref{sec:dp-builder}).
+La sezione~\ref{sec:dp-insieme} mostra come i cinque pattern collaborano.
+
+Per ogni pattern sono riportati il problema che risolve nel banco di prova,
+  il diagramma delle classi con i ruoli di Gamma et al.\ indicati come stereotipi,
+  un diagramma di sequenza, il funzionamento, lo scopo nell'applicazione con i requisiti
+  soddisfatti e l'alternativa scartata.
+Le classi sono una progettazione: i nomi e le firme sono quelli che il codice della piattaforma
+  dovrà usare, ma non descrivono codice già scritto.
+Il linguaggio è Python, quindi i metodi seguono la convenzione \texttt{snake\_case} e le
+  interfacce sono classi astratte.
+I sorgenti PlantUML dei diagrammi sono nella cartella \texttt{figure/src} del repository.
+
+\input{capitoli/dp/decorator}
+\input{capitoli/dp/adapter}
+\input{capitoli/dp/strategy}
+\input{capitoli/dp/command}
+\input{capitoli/dp/builder}
+
+\section{Collaborazione tra i pattern}\label{sec:dp-insieme}
+La Figura~\ref{fig:dp-insieme} riprende l'architettura a strati della sezione~\ref{sec:stili}
+  e mostra dove si colloca ciascun pattern.
+I pattern non si conoscono direttamente: comunicano attraverso le interfacce e il formato comune
+  \texttt{boss.perception/0.1}.
+
+\dpfig{overview}{Collaborazione tra i cinque pattern nei livelli del banco di prova.}{fig:dp-insieme}
+
+Un'esecuzione segue questo percorso:
+\begin{enumerate}
+  \item \texttt{ConfigLoader} legge il file YAML e crea un oggetto \texttt{RunExperiment}
+      (Command), che \texttt{BatchRunner} esegue e registra nel log;
+  \item \texttt{RunExperiment} usa i registri a plug-in per creare l'adattatore del dataset,
+      la catena di perturbazioni, l'adattatore della rete e le metriche indicate nella
+      configurazione;
+  \item \texttt{Pipeline} legge i campioni dall'adattatore del dataset (Adapter),
+      li passa alla catena di perturbazioni (Decorator) e poi all'adattatore della rete (Adapter);
+  \item \texttt{Evaluator} confronta i rilevamenti con la verità di riferimento applicando
+      ogni metrica (Strategy) e i risultati sono salvati in formato comune;
+  \item \texttt{ReportDirector} legge i risultati e guida un \texttt{ReportBuilder} nella
+      costruzione del report di robustezza (Builder).
+\end{enumerate}
+
+Ogni punto di estensione richiesto da RNF4 coincide con un pattern:
+  una nuova perturbazione è un nuovo decoratore,
+  una nuova rete o un nuovo dataset è un nuovo adattatore,
+  una nuova metrica è una nuova strategia
+  e un nuovo formato di report è un nuovo costruttore concreto.
+In tutti i casi basta registrare la classe e aggiungere una voce alla configurazione YAML.

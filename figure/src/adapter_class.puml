@@ -1,0 +1,67 @@
+﻿@startuml adapter_class
+!include style.iuml
+left to right direction
+
+package "Livello dati" {
+  interface DatasetAdapter <<Target>> {
+    + name: str
+    + license: str
+    + samples(): Iterator[Sample]
+  }
+  class CocoAdapter <<Adapter>>
+  class AcdcAdapter <<Adapter>>
+  class FoggyCityscapesAdapter <<Adapter>>
+  class Bdd100kAdapter <<Adapter>>
+  class ExDarkAdapter <<Adapter>>
+  class HomeObjectsAdapter <<Adapter>>
+  class "file di annotazione\n(COCO, BDD100K, VOC, Ultralytics)" as Ann <<Adaptee>>
+  class ClassMap {
+    + to_common(dataset: str, label): str
+  }
+}
+
+package "Livello di dominio" {
+  interface DetectorAdapter <<Target>> {
+    + predict(image: ndarray): list[Detection]
+    + metadata(): dict
+  }
+  class TorchvisionDetector <<Adapter>> {
+    - model: torch.nn.Module
+  }
+  class UltralyticsDetector <<Adapter>> {
+    - model: ultralytics.YOLO
+  }
+  class "Faster R-CNN, SSDlite\n(torchvision)" as TV <<Adaptee>>
+  class "YOLOv8n\n(Ultralytics)" as YO <<Adaptee>>
+}
+
+class Sample <<boss.perception/0.1>> {
+  + image_id: str
+  + image: ndarray
+  + ground_truth: list[Detection]
+}
+class Detection <<boss.perception/0.1>> {
+  + box: [x1, y1, x2, y2]
+  + label: str
+  + score: float
+}
+
+DatasetAdapter <|.. CocoAdapter
+DatasetAdapter <|.. AcdcAdapter
+DatasetAdapter <|.. FoggyCityscapesAdapter
+DatasetAdapter <|.. Bdd100kAdapter
+DatasetAdapter <|.. ExDarkAdapter
+DatasetAdapter <|.. HomeObjectsAdapter
+CocoAdapter ..> Ann : legge
+ExDarkAdapter ..> Ann : legge
+DatasetAdapter ..> ClassMap : usa
+DatasetAdapter ..> Sample : produce
+
+DetectorAdapter <|.. TorchvisionDetector
+DetectorAdapter <|.. UltralyticsDetector
+TorchvisionDetector o--> TV
+UltralyticsDetector o--> YO
+DetectorAdapter ..> ClassMap : usa
+DetectorAdapter ..> Detection : produce
+Sample *-- Detection
+@enduml

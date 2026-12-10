@@ -1,0 +1,62 @@
+\section{Adapter: dataset e reti nel formato comune}\label{sec:dp-adapter}
+
+\subsection{Problema}
+I dataset usati dal banco hanno formati di annotazione diversi:
+  ACDC (poligoni convertiti in formato COCO), Foggy Cityscapes, BDD100K, ExDark in stile
+  PASCAL VOC, COCO e HomeObjects-3K in formato Ultralytics.
+Anche le reti restituiscono strutture diverse:
+  i modelli torchvision producono un dizionario di tensori, Ultralytics un oggetto
+  \texttt{Results}.
+Gli spazi di classi non coincidono (sezione~\ref{sec:gestione}).
+Il resto della pipeline deve invece vedere un solo formato, \texttt{boss.perception/0.1}.
+
+\subsection{Struttura}
+Il pattern è usato due volte, nella variante a oggetti (object adapter), come mostra la
+  Figura~\ref{fig:dp-adapter-classi}.
+Per i dataset il Target è \texttt{DatasetAdapter}, che espone il nome, la licenza e il metodo
+  \texttt{samples()}, un iteratore di oggetti \texttt{Sample} con immagine e verità di
+  riferimento.
+Gli Adapter sono \texttt{CocoAdapter}, \texttt{AcdcAdapter}, \texttt{FoggyCityscapesAdapter},
+  \texttt{Bdd100kAdapter}, \texttt{ExDarkAdapter} e \texttt{HomeObjectsAdapter};
+  gli Adaptee sono i file di annotazione nel formato originale.
+Per le reti il Target è \texttt{DetectorAdapter}, con \texttt{predict(image)}, che restituisce
+  una lista di \texttt{Detection}, e \texttt{metadata()}, che restituisce risoluzione d'ingresso,
+  runtime, decodifica e riscaldamento.
+Gli Adapter sono \texttt{TorchvisionDetector}, che avvolge Faster R-CNN~\cite{ren2015} e
+  SSDlite~\cite{liu2016ssd,sandler2018}, e \texttt{UltralyticsDetector}, che avvolge
+  YOLOv8n~\cite{yolov8}; i modelli delle due librerie sono gli Adaptee.
+Entrambe le famiglie di adattatori usano \texttt{ClassMap}, la tabella di corrispondenza delle
+  classi, per portare ogni etichetta nello spazio di classi comune.
+
+\dpfig{adapter_class}{Diagramma delle classi dell'Adapter per dataset e reti.}{fig:dp-adapter-classi}
+
+\subsection{Funzionamento}
+La Figura~\ref{fig:dp-adapter-seq} mostra un campione di ExDark valutato con YOLOv8n.
+\texttt{ExDarkAdapter} legge l'immagine e l'annotazione originale, traduce ogni etichetta con
+  \texttt{ClassMap} e restituisce un \texttt{Sample}.
+\texttt{UltralyticsDetector} passa l'immagine al modello, legge riquadri, classi e confidenze
+  dall'oggetto \texttt{Results} e li converte in \texttt{Detection} con le etichette comuni.
+Se un'etichetta non compare nella tabella, \texttt{ClassMap} solleva un'eccezione esplicita
+  invece di scartarla in silenzio.
+
+\dpfig{adapter_seq}{Diagramma di sequenza: un campione di ExDark valutato con YOLOv8n.}{fig:dp-adapter-seq}
+
+\subsection{Scopo nell'applicazione e requisiti}
+Gli adattatori isolano tutta la conoscenza dei formati esterni ai bordi della pipeline.
+Le perturbazioni, le metriche e il report lavorano solo su \texttt{Sample} e \texttt{Detection},
+  serializzati in JSON Lines secondo \texttt{boss.perception/0.1} (RF3, RNF5).
+Valutare una nuova rete, anche fornita dai referenti, richiede un nuovo adattatore e una voce di
+  configurazione, senza toccare la valutazione (RF5, RNF4).
+I metadati restituiti da \texttt{metadata()} finiscono in ogni file di risultati e permettono di
+  controllare che il confronto tra reti sia equo (RNF3).
+L'eccezione sulle classi non mappate soddisfa RNF8, e la licenza esposta da ogni adattatore
+  alimenta il datasheet (RNF9).
+
+\subsection{Alternativa scartata}
+L'alternativa è convertire i formati direttamente nel toolkit, con un ramo condizionale per ogni
+  dataset e per ogni rete.
+La conoscenza dei formati si spargerebbe nel codice di valutazione e aggiungere una rete
+  obbligherebbe a modificarlo, contro RNF4.
+Si è preferita la variante a oggetti rispetto a quella a classi (class adapter) perché non
+  richiede di ereditare dalle classi delle librerie esterne e permette di sostituire il modello
+  avvolto senza cambiare l'adattatore~\cite{gamma1994}.

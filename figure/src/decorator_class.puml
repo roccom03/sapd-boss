@@ -1,0 +1,49 @@
+@startuml decorator_class
+!include style.iuml
+
+interface Perturbation <<Component>> {
+  + apply(image: ndarray, rng: Generator): ndarray
+}
+
+class Identity <<ConcreteComponent>> {
+  + apply(image, rng): ndarray
+}
+
+abstract class PerturbationDecorator <<Decorator>> {
+  # inner: Perturbation
+  # severity: int {1..5}
+  + apply(image, rng): ndarray
+  # {abstract} perturb(image, rng): ndarray
+}
+
+class Rain <<ConcreteDecorator>>
+class Fog <<ConcreteDecorator>>
+class Darkness <<ConcreteDecorator>>
+class Backlight <<ConcreteDecorator>>
+class MotionBlur <<ConcreteDecorator>>
+class GaussianNoise <<ConcreteDecorator>>
+class JpegCompression <<ConcreteDecorator>>
+
+class PerturbationRegistry <<registro a plug-in>> {
+  + register(name: str, cls: type)
+  + build(specs: list, seed: int): Perturbation
+}
+
+Perturbation <|.. Identity
+Perturbation <|.. PerturbationDecorator : "  "
+Perturbation <--o PerturbationDecorator : inner
+PerturbationDecorator <|-- Rain
+PerturbationDecorator <|-- Fog
+PerturbationDecorator <|-- Darkness
+PerturbationDecorator <|-- Backlight
+PerturbationDecorator <|-- MotionBlur
+PerturbationDecorator <|-- GaussianNoise
+PerturbationDecorator <|-- JpegCompression
+PerturbationRegistry ..> Perturbation : crea
+
+note bottom of Fog
+  Fog, MotionBlur, GaussianNoise, JpegCompression:
+  imagecorruptions.corrupt(...)
+  Rain, Darkness, Backlight: implementazione del gruppo
+end note
+@enduml

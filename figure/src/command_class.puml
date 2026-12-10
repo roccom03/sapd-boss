@@ -1,0 +1,58 @@
+@startuml command_class
+!include style.iuml
+
+class ConfigLoader <<Client>> {
+  + load(path: str): list[RunExperiment]
+}
+
+class BatchRunner <<Invoker>> {
+  - queue: list[Command]
+  - log: RunLog
+  + submit(cmd: Command)
+  + run_all()
+}
+
+interface Command <<Command>> {
+  + execute(): RunRecord
+}
+
+class RunExperiment <<ConcreteCommand>> {
+  - config: ExperimentConfig
+  - pipeline: Pipeline
+  + execute(): RunRecord
+}
+
+class ExperimentConfig {
+  + network: str
+  + dataset: str
+  + perturbations: list
+  + seed: int
+  + metrics: list[str]
+}
+
+class Pipeline <<Receiver>> {
+  + run(dataset: DatasetAdapter, perturbation: Perturbation,
+        detector: DetectorAdapter, evaluator: Evaluator): ResultSet
+}
+
+class RunLog {
+  + append(record: RunRecord)
+}
+
+class RunRecord {
+  + config_hash: str
+  + seed: int
+  + commit: str
+  + library_versions: dict
+  + results_path: str
+}
+
+ConfigLoader ..> RunExperiment : crea
+ConfigLoader ..> ExperimentConfig : legge YAML
+BatchRunner o--> "*" Command
+BatchRunner --> RunLog
+Command <|.. RunExperiment
+RunExperiment --> ExperimentConfig
+RunExperiment --> Pipeline
+RunLog o--> "*" RunRecord
+@enduml

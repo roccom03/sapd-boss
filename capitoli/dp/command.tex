@@ -1,0 +1,50 @@
+\section{Command: esperimenti eseguibili e ripetibili}\label{sec:dp-command}
+
+\subsection{Problema}
+Il banco esegue almeno 144 valutazioni per dataset (sezione~\ref{sec:gestione}).
+Ogni valutazione è definita da rete, dataset, perturbazioni con intensità, seme e metriche,
+  e deve poter essere rieseguita, messa in coda con le altre e ricondotta al file di
+  configurazione e al commit che l'hanno prodotta.
+Serve quindi trattare un esperimento come un oggetto, separato da chi decide quando eseguirlo.
+
+\subsection{Struttura}
+Nella Figura~\ref{fig:dp-command-classi} l'interfaccia \texttt{Command} dichiara
+  \texttt{execute()}, che restituisce un \texttt{RunRecord}.
+\texttt{RunExperiment} è il ConcreteCommand: contiene un \texttt{ExperimentConfig}, letto dal
+  file YAML, e un riferimento a \texttt{Pipeline}, che è il Receiver e svolge il lavoro.
+\texttt{ConfigLoader} è il Client: legge e valida il file YAML e crea i comandi.
+\texttt{BatchRunner} è l'Invoker: mette i comandi in coda, li esegue in ordine e registra ogni
+  \texttt{RunRecord} in \texttt{RunLog}.
+Il \texttt{RunRecord} contiene l'hash della configurazione, il seme, il commit, le versioni delle
+  librerie e il percorso dei risultati.
+
+\dpfig{command_class}{Diagramma delle classi del Command per gli esperimenti.}{fig:dp-command-classi}
+
+\subsection{Funzionamento}
+La Figura~\ref{fig:dp-command-seq} mostra l'esecuzione di un esperimento.
+Il membro del gruppo lancia il comando unico, che chiede a \texttt{ConfigLoader} di leggere la
+  configurazione e passa i comandi ottenuti a \texttt{BatchRunner}.
+Quando l'Invoker chiama \texttt{execute()}, \texttt{RunExperiment} crea dai registri l'adattatore
+  del dataset, la catena di perturbazioni, l'adattatore della rete e le metriche,
+  li passa a \texttt{Pipeline.run} e salva risultati e metadati.
+\texttt{BatchRunner} non conosce il contenuto dell'esperimento: tratta tutti i comandi allo stesso
+  modo.
+Se un comando fallisce, l'errore interrompe il batch con un messaggio esplicito.
+L'operazione di annullamento prevista da Gamma et al.\ non serve, perché un esperimento non
+  modifica dati esistenti ma scrive solo nuovi file di risultati.
+
+\dpfig{command_seq}{Diagramma di sequenza: esecuzione di un esperimento descritto in YAML.}{fig:dp-command-seq}
+
+\subsection{Scopo nell'applicazione e requisiti}
+Il Command realizza l'approccio guidato dalla configurazione della sezione~\ref{sec:stili}.
+Lo stesso file YAML, alla stessa versione del codice, produce lo stesso comando e quindi gli
+  stessi risultati (RNF1).
+Il \texttt{RunLog} lega ogni file di risultati a configurazione, seme e commit (RNF6).
+L'esecuzione in coda di tutti i comandi permette di rigenerare tutti i risultati con un solo
+  comando (RNF7), e l'interruzione esplicita in caso di errore soddisfa RNF8.
+
+\subsection{Alternativa scartata}
+Uno script con argomenti diversi per ogni esperimento, o un notebook con configurazione non
+  versionata, farebbe perdere la traccia di cosa è stato eseguito e con quali parametri.
+In quel caso la riproducibilità dipenderebbe dalla memoria di chi ha lanciato l'esperimento,
+  contro RNF1 e RNF6.

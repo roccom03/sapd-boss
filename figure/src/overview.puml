@@ -1,5 +1,6 @@
 @startuml overview
 !include style.iuml
+left to right direction
 
 package "Livello applicativo (Command)" {
   class ConfigLoader
@@ -13,11 +14,11 @@ package "Livello dati (Adapter)" {
   class ClassMap
 }
 
-package "Livello di dominio" {
-  interface Perturbation <<Decorator>>
-  interface DetectorAdapter <<Adapter>>
+package "Livello di dominio (Decorator, Adapter, Strategy)" {
+  interface Perturbation
+  interface DetectorAdapter
   class Evaluator
-  interface Metric <<Strategy>>
+  interface Metric
 }
 
 package "Livello di uscita (Builder)" {
@@ -36,8 +37,7 @@ Pipeline --> DetectorAdapter : 3. inferenza
 Pipeline --> Evaluator : 4. metriche
 Evaluator o--> Metric
 DatasetAdapter ..> ClassMap
-DetectorAdapter ..> ClassMap
 Pipeline ..> RS : 5. scrive
-ReportDirector ..> RS : 6. legge
+RS <.. ReportDirector : 6. legge
 ReportDirector o--> ReportBuilder
 @enduml

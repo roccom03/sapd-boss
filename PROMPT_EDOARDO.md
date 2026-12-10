@@ -40,7 +40,7 @@ Regole:
   presenta le classi come progettazione. Se qualcosa non è chiaro, chiedimelo.
 - Prima di disegnare i diagrammi, elencami nomi di classi e interfacce per approvazione.
 - Compila il documento completo senza errori né riferimenti mancanti. Il PDF finale va chiamato
-  11_Design-Pattern_Mitola_BOSS.pdf, salvo nome diverso richiesto su Teams.
+  11_Design-Patterns_Mitola_BOSS.pdf, salvo nome diverso richiesto su Teams.
 - Lavora sul branch design-pattern-edoardo. Chiedimi conferma prima di fare push,
   poi apri una pull request. Bozza entro venerdì 11/12, PDF finale entro sabato 12/12.
 ```

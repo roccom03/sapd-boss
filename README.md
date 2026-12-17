@@ -4,7 +4,7 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 
 Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
-> Stato: in sviluppo. È pronto il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione); livello dati, reti, perturbazioni, metriche e report sono in lavorazione.
+> Stato: in sviluppo. Sono pronti il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione), la tabella delle classi e le quattro reti di rilevamento; adattatori dei dataset, perturbazioni, metriche, pipeline e report sono in lavorazione.
 
 ## Struttura
 
@@ -68,20 +68,33 @@ Le pagine finiscono in `docs/api/_build/html/index.html`.
 
 ## Dataset e pesi
 
-Dataset e pesi sono troppo grandi per git: vanno messi in `data/` e `weights/`, che il repository ignora. Per ciascuno serviranno link di download e hash SHA-256 per verificare il file.
+Dataset e pesi sono troppo grandi per git: vanno in `data/` e `weights/`, che il repository ignora.
 
-| Risorsa | Tipo | Link | SHA-256 |
+### Pesi delle reti
+
+Link e hash SHA-256 sono in `configs/weights.yaml`. Questo comando scarica i file mancanti in `weights/` e verifica l'hash di tutti; se un hash non coincide si ferma con un errore:
+
+```bash
+python scripts/scarica_pesi.py
+```
+
+| Rete | File | Link | SHA-256 |
 |---|---|---|---|
-| COCO | dataset | da aggiungere | da aggiungere |
-| HomeObjects-3K | dataset | da aggiungere | da aggiungere |
-| ACDC | dataset | da aggiungere | da aggiungere |
-| Foggy Cityscapes | dataset | da aggiungere | da aggiungere |
-| BDD100K | dataset | da aggiungere | da aggiungere |
-| ExDark | dataset | da aggiungere | da aggiungere |
-| Faster R-CNN (torchvision) | pesi | da aggiungere | da aggiungere |
-| SSDlite (torchvision) | pesi | da aggiungere | da aggiungere |
-| YOLOv8n (Ultralytics) | pesi | da aggiungere | da aggiungere |
-| YOLO11n (Ultralytics) | pesi | da aggiungere | da aggiungere |
+| Faster R-CNN MobileNetV3-Large 320 FPN (torchvision) | `fasterrcnn_mobilenet_v3_large_320_fpn-907ea3f9.pth` | [download.pytorch.org](https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_320_fpn-907ea3f9.pth) | `907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5` |
+| SSDlite320 MobileNetV3-Large (torchvision) | `ssdlite320_mobilenet_v3_large_coco-a79551df.pth` | [download.pytorch.org](https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth) | `a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2` |
+| YOLOv8n (Ultralytics) | `yolov8n.pt` | [GitHub ultralytics/assets v8.4.0](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt) | `f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36` |
+| YOLO11n (Ultralytics) | `yolo11n.pt` | [GitHub ultralytics/assets v8.4.0](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt) | `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` |
+
+### Dataset
+
+| Dataset | Link | SHA-256 |
+|---|---|---|
+| COCO | da aggiungere | da aggiungere |
+| HomeObjects-3K | da aggiungere | da aggiungere |
+| ACDC | da aggiungere | da aggiungere |
+| Foggy Cityscapes | da aggiungere | da aggiungere |
+| BDD100K | da aggiungere | da aggiungere |
+| ExDark | da aggiungere | da aggiungere |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.
 

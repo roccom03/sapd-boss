@@ -12,10 +12,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "src/boss_bench/data/__init__.py": {
-    "mtime": 1797497770.2455947,
-    "seen": 1797502300.3756995,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+    "mtime": 1797503765.946455,
+    "seen": 1797503997.3869236,
+    "ast_hash": "7cb60fbd83862e90cf59cb3c5237b36b",
+    "semantic_hash": "7cb60fbd83862e90cf59cb3c5237b36b"
   },
   "src/boss_bench/data/adapters/__init__.py": {
     "mtime": 1797497770.254595,
@@ -30,10 +30,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "src/boss_bench/domain/detectors/__init__.py": {
-    "mtime": 1797497770.2775955,
-    "seen": 1797502300.3757093,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+    "mtime": 1797503765.937455,
+    "seen": 1797503997.386945,
+    "ast_hash": "07fb89bcbdb0d4ba60595877b2652b92",
+    "semantic_hash": "07fb89bcbdb0d4ba60595877b2652b92"
   },
   "src/boss_bench/domain/evaluation/__init__.py": {
     "mtime": 1797497770.294596,
@@ -172,5 +172,41 @@
     "seen": 1797502300.3757694,
     "ast_hash": "1d63905d14e06aa54c68a71be2c67dbf",
     "semantic_hash": "1d63905d14e06aa54c68a71be2c67dbf"
+  },
+  "src/boss_bench/data/class_map.py": {
+    "mtime": 1797503661.9327724,
+    "seen": 1797503997.3869355,
+    "ast_hash": "e21ae8c523641d6c9c76187820f41005",
+    "semantic_hash": "e21ae8c523641d6c9c76187820f41005"
+  },
+  "src/boss_bench/domain/detectors/base.py": {
+    "mtime": 1797503734.2581592,
+    "seen": 1797503997.3869483,
+    "ast_hash": "7b8543cf51b90c9e98de826b3e80b3db",
+    "semantic_hash": "7b8543cf51b90c9e98de826b3e80b3db"
+  },
+  "src/boss_bench/domain/detectors/torchvision_detector.py": {
+    "mtime": 1797503800.0375226,
+    "seen": 1797503997.3869543,
+    "ast_hash": "5e2da546bed8fa7e6523e930da090fd1",
+    "semantic_hash": "5e2da546bed8fa7e6523e930da090fd1"
+  },
+  "src/boss_bench/domain/detectors/ultralytics_detector.py": {
+    "mtime": 1797503765.8514543,
+    "seen": 1797503997.3869598,
+    "ast_hash": "ab492d4ceaf5750bfbee81cc61e3628b",
+    "semantic_hash": "ab492d4ceaf5750bfbee81cc61e3628b"
+  },
+  "tests/unit/data/test_class_map.py": {
+    "mtime": 1797503904.2300596,
+    "seen": 1797503997.3870273,
+    "ast_hash": "2395d5027e03cb51be50a6507bf44e8d",
+    "semantic_hash": "2395d5027e03cb51be50a6507bf44e8d"
+  },
+  "tests/unit/domain/test_detectors.py": {
+    "mtime": 1797503920.2934973,
+    "seen": 1797503997.3870327,
+    "ast_hash": "648438fba38a3f963d0d60fa5e9879c9",
+    "semantic_hash": "648438fba38a3f963d0d60fa5e9879c9"
   }
 }

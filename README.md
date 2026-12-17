@@ -115,6 +115,16 @@ Opzioni utili:
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 
+### Risultati nel repository
+
+I file completi di un esperimento contengono tutti i rilevamenti e su BDD100K di notte superano i 100 MB, il limite di GitHub: git li ignora. Dopo una serie si esegue
+
+```bash
+python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
+```
+
+che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
+
 ## Dataset e pesi
 
 Dataset e pesi sono troppo grandi per git: vanno in `data/` e `weights/`, che il repository ignora.

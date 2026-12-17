@@ -228,10 +228,10 @@
     "semantic_hash": "46feb282931de7eecd25103ab3ff84e3"
   },
   "tests/unit/data/test_adapters.py": {
-    "mtime": 1797515065.8681855,
-    "seen": 1797515084.92022,
-    "ast_hash": "951d18d258ac4855964824c89bae33b1",
-    "semantic_hash": "951d18d258ac4855964824c89bae33b1"
+    "mtime": 1797516331.1131861,
+    "seen": 1797516353.1350565,
+    "ast_hash": "73a45850152eb8f8ff144f18dfa759dd",
+    "semantic_hash": ""
   },
   "src/boss_bench/data/adapters/cityscapes.py": {
     "mtime": 1797508909.075753,

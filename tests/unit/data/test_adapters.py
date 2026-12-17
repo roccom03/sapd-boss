@@ -175,6 +175,26 @@ def test_coco_sorgente_assente(tmp_path, cmap_coco):
         _adattatore_coco(tmp_path, cmap_coco, class_source="acdc")
 
 
+COCO = RADICE / "data" / "coco"
+
+
+@pytest.mark.skipif(not (COCO / "val2017").is_dir(), reason=f"COCO val2017 non estratto in {COCO}")
+def test_coco_val2017_vero():
+    """Dati veri: 5000 immagini; 36781 annotazioni, di cui 446 ``iscrowd`` scartate."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    argomenti = dict(version="val2017", license="CC BY 4.0", class_map=cmap)
+    annotazioni = COCO / "annotations" / "instances_val2017.json"
+    adattatore = CocoAdapter(annotazioni, COCO / "val2017", **argomenti)
+    assert len(adattatore) == 5000
+    assert sum(len(v) for v in adattatore._boxes.values()) == 36781 - 446
+    con_folle = CocoAdapter(annotazioni, COCO / "val2017", include_crowd=True, **argomenti)
+    assert sum(len(v) for v in con_folle._boxes.values()) == 36781
+    campione = next(CocoAdapter(annotazioni, COCO / "val2017", max_images=1, **argomenti).samples())
+    assert campione.image_id == "139"
+    assert campione.image.shape == (426, 640, 3)
+    assert len(campione.ground_truth) == 20
+
+
 # --- YoloFormatAdapter -------------------------------------------------------------------
 
 

@@ -89,7 +89,8 @@ python scripts/scarica_pesi.py
 
 | Dataset | Link | SHA-256 |
 |---|---|---|
-| COCO | da aggiungere | da aggiungere |
+| COCO: annotazioni `annotations_trainval2017.zip` (da estrarre `annotations/instances_val2017.json` in `data/coco/`) | [cocodataset.org](http://images.cocodataset.org/annotations/annotations_trainval2017.zip) | `113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268` |
+| COCO: immagini `val2017.zip` (da estrarre in `data/coco/`, cartella `val2017/`) | [cocodataset.org](http://images.cocodataset.org/zips/val2017.zip) | `4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05` |
 | HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
 | ACDC | da aggiungere | da aggiungere |
 | Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |

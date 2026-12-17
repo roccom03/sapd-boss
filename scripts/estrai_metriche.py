@@ -106,18 +106,29 @@ def estrai(completo: Path) -> dict[str, Any]:
     }
 
 
-def archivia(completo: Path, cartella: Path, nome: str) -> Path:
+def archivia(completo: Path, cartella: Path, nome: str, sha256: str) -> Path:
     """Copia un file completo, compresso con gzip, nella cartella d'archivio.
+
+    Se nell'archivio c'è già una copia con lo stesso SHA-256 non la riscrive: comprimere di
+    nuovo una serie intera richiede minuti.
 
     Args:
         completo: File da copiare.
         cartella: Radice dell'archivio.
         nome: Percorso relativo del file, ripetuto sotto ``cartella``.
+        sha256: Impronta del file completo, per riconoscere una copia già archiviata.
 
     Returns:
-        Il file ``.gz`` scritto.
+        Il file ``.gz`` dell'archivio.
     """
     destinazione = cartella / (nome + ".gz")
+    if destinazione.is_file():
+        sha = hashlib.sha256()
+        with gzip.open(destinazione, "rb") as copia:
+            for blocco in iter(lambda: copia.read(1 << 20), b""):
+                sha.update(blocco)
+        if sha.hexdigest() == sha256:
+            return destinazione
     destinazione.parent.mkdir(parents=True, exist_ok=True)
     with completo.open("rb") as sorgente, gzip.open(destinazione, "wb", compresslevel=9) as uscita:
         shutil.copyfileobj(sorgente, uscita)
@@ -143,7 +154,8 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
     for nome in file_dal_registro(risultati / "run_log.jsonl"):
         voce = estrai(args.root / nome)
         if args.archivio is not None:
-            voce["archivio"] = str(archivia(args.root / nome, args.archivio, nome).relative_to(args.archivio))
+            copia = archivia(args.root / nome, args.archivio, nome, voce["sha256"])
+            voce["archivio"] = copia.relative_to(args.archivio).as_posix()
         voci[nome] = voce
         print(f"{nome}: {voce['record'].get('metric', 0)} metriche, {voce['byte']} byte")
     archivio = {

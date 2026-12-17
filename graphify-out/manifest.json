@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "tests/integration/test_estrai_metriche.py": {
-    "mtime": 1797533436.1023552,
-    "seen": 1797536276.8186824,
-    "ast_hash": "6019dd315dc2cab0ab472ff7c70c01f5",
+    "mtime": 1797538491.3949444,
+    "seen": 1797539084.0782547,
+    "ast_hash": "428c5d6a9d9b2cae39d731a5774f529f",
     "semantic_hash": ""
   }
 }

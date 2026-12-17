@@ -73,3 +73,18 @@ def test_file_non_valido_ferma_lo_script(tmp_path):
     with pytest.raises(SchemaValidationError):
         _script().main(["--root", str(radice)])
     assert not (radice / "results" / "archivio.json").exists()
+
+
+def test_copia_gia_archiviata_non_si_riscrive(tmp_path):
+    radice = _repo(tmp_path, "a.jsonl")
+    fuori = tmp_path / "fuori"
+    script = _script()
+    script.main(["--root", str(radice), "--archivio", str(fuori)])
+    copia = fuori / "results" / "serie" / "a.jsonl.gz"
+    prima = copia.stat().st_mtime_ns
+    script.main(["--root", str(radice), "--archivio", str(fuori)])
+    assert copia.stat().st_mtime_ns == prima
+
+    copia.write_bytes(gzip.compress(b"diverso"))
+    script.main(["--root", str(radice), "--archivio", str(fuori)])
+    assert gzip.decompress(copia.read_bytes()) == ESEMPIO.read_bytes()

@@ -97,7 +97,9 @@ python scripts/scarica_pesi.py
 | Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` (da estrarre `leftImg8bit_foggy/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | `08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1` |
 | BDD100K: etichette `bdd100k_labels.zip` (2018; da estrarre `100k/val/` in `data/bdd100k/labels/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_labels.zip), dal portale http://bdd-data.berkeley.edu/ (serve un account) | `7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a` |
 | BDD100K: immagini `bdd100k_images_100k.zip` (da estrarre `100k/val/` in `data/bdd100k/images/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | `afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784` |
-| ExDark | da aggiungere | da aggiungere |
+| ExDark: immagini `ExDark.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark/`) | [Google Drive](https://drive.google.com/file/d/1BHmPgu8EsHoFDDkMGLVoXIlCth2dW6Yx/view), dal [repository ufficiale](https://github.com/cs-chan/Exclusively-Dark-Image-Dataset) | `2d21a1edc004603ef36635e08c5e5aa5b4f41b95863b083883f41ad1dd116779` |
+| ExDark: annotazioni `ExDark_groundtruth.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark_Annno/`) | [Google Drive](https://drive.google.com/file/d/1P3iO3UYn7KoBi5jiUkogJq96N6maZS1i/view) | `37e535b71d2e43942f6dbaad1925dd325aff9873b83b498f823f20c375b7d35d` |
+| ExDark: suddivisioni e illuminazione `imageclasslist.txt` (in `data/exdark/`) | [GitHub, commit 8709ac6](https://raw.githubusercontent.com/cs-chan/Exclusively-Dark-Image-Dataset/8709ac68e386a70067903e932c3e8450a5eb2060/Groundtruth/imageclasslist.txt) | `57eb0a9a7f567f6edbff14d6bb7b65106c55edcde51c02515d4a43f83945a1ad` |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.
 
@@ -107,6 +109,8 @@ Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagin
 
 - **Codice del progetto**: licenza da decidere.
 - **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository.
+- **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
+- **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **Altri dataset e pesi**: licenze da riportare nei datasheet.
 - **Dipendenze principali**, come dichiarato dai pacchetti installati: Ultralytics AGPL-3.0, PyTorch e torchmetrics Apache-2.0, torchvision BSD, pycocotools FreeBSD, imagecorruptions Apache. La licenza AGPL-3.0 di Ultralytics va tenuta presente nella scelta della licenza del codice.
 

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=78.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boss-bench"
+version = "0.1.0"
+description = "Banco di prova riproducibile del degrado delle reti di rilevamento di oggetti con condizioni avverse (progetto SAPD, gruppo 11)."
+readme = "README.md"
+# Verificato con Python 3.14.7, l'ultima versione stabile al 17/12/2026.
+requires-python = ">=3.14"
+authors = [{ name = "Gruppo BOSS (SAPD, gruppo 11)" }]
+# Limiti inferiori pari alle versioni verificate; le versioni esatte sono in requirements.txt.
+dependencies = [
+    "numpy>=2.5.5",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "torchmetrics>=1.9.0",
+    "pycocotools>=2.0.11",
+    "ultralytics>=8.4.244",
+    "imagecorruptions>=1.1.2",
+    # imagecorruptions usa scipy.ndimage.interpolation, che sparisce con SciPy 2.
+    "scipy>=1.18.1,<2",
+    "matplotlib>=3.11.2",
+    "pyyaml>=6.0.5",
+    "jsonschema>=4.26.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9.2.0"]
+docs = ["sphinx>=9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"boss_bench.schema" = ["*.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

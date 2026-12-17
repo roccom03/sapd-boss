@@ -24,3 +24,8 @@ __pycache__/
 /weights/*
 !/data/.gitkeep
 !/weights/.gitkeep
+
+# graphify: il grafo è tracciato; restano locali solo interprete, radice assoluta e cache
+/graphify-out/.graphify_python
+/graphify-out/.graphify_root
+/graphify-out/cache/

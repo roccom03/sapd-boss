@@ -8,5 +8,19 @@ _build/
 *.out
 *.toc
 *.synctex.gz
-/main.pdf
-Da fare/
+/docs/latex/main.pdf
+/docs/assignment/*.png
+/docs/prompt/
+
+# Codice Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Dataset e pesi: troppo grandi, restano fuori dal repo (link e hash nel README)
+/data/*
+/weights/*
+!/data/.gitkeep
+!/weights/.gitkeep

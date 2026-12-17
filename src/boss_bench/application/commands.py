@@ -258,9 +258,9 @@ class RunExperiment(Command):
         path.parent.mkdir(parents=True, exist_ok=True)
         results.to_jsonl(path)
         try:
-            shown = str(path.relative_to(self.root))
+            shown = path.relative_to(self.root).as_posix()
         except ValueError:
-            shown = str(path)
+            shown = path.as_posix()
         return RunRecord(
             run_id=config.run_id,
             config_hash=config.hash(),

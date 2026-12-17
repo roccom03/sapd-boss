@@ -478,7 +478,9 @@ Linguaggio e ambiente
 Reti pre-addestrate
 & PyTorch e torchvision (Faster R-CNN~\cite{ren2015},
   SSDlite~\cite{liu2016ssd,sandler2018})~\cite{torchvision}; Ultralytics per YOLOv8n~\cite{yolov8}
-& Requisito RF5: almeno quattro reti, tra cui YOLOv8n e due reti torchvision
+  e YOLO11n~\cite{yolo11}
+& Requisito RF5: almeno quattro reti, tra cui YOLOv8n e due reti torchvision;
+  la scelta di YOLO11n come quarta rete è motivata sotto
 \\
 \addlinespace
 Perturbazioni
@@ -520,6 +522,29 @@ Versionamento
 \bottomrule
 \caption{Stack tecnologico.}\label{tab:stack}\\
 \end{longtable}}
+
+\paragraph{Scelta della quarta rete.}
+Il requisito fissa tre reti (YOLOv8n, Faster R-CNN e SSDlite) e ne chiede almeno quattro.
+La quarta è YOLO11n~\cite{yolo11}, per quattro motivi.
+\begin{itemize}
+  \item \textbf{Nessun codice nuovo.} YOLO11n usa lo stesso adattatore di YOLOv8n:
+    cambia solo il file dei pesi nella configurazione.
+    È anche una prova concreta di RNF4, perché una rete entra senza toccare il codice di valutazione.
+  \item \textbf{Peso compatibile con il dispositivo.} Con 2,6 milioni di parametri è la più leggera
+    delle quattro (YOLOv8n 3,2 milioni, SSDlite 3,4, Faster R-CNN 19,4),
+    coerente con il computer di bordo senza ventola e con circa 8~GB di RAM.
+  \item \textbf{Confronto tra generazioni.} Due generazioni della stessa famiglia valutate con lo stesso
+    protocollo dicono se una rete più recente regge meglio le condizioni avverse
+    o migliora solo sulle immagini pulite.
+  \item \textbf{Nessuna licenza nuova.} La licenza è AGPL-3.0, la stessa di YOLOv8n.
+\end{itemize}
+L'alternativa scartata è RetinaNet ResNet-50 FPN v2 di torchvision~\cite{lin2017retinanet}:
+  avrebbe aggiunto un'architettura diversa, ma con 38,2 milioni di parametri è circa il doppio
+  di Faster R-CNN, la più pesante delle tre già scelte, e lontana dai limiti del dispositivo.
+Il prezzo della scelta è una minore varietà di architetture: due delle quattro reti sono rilevatori YOLO
+  a uno stadio.
+I numeri di parametri vengono da \texttt{results/parametri\_reti.json},
+  prodotto da \texttt{scripts/conta\_parametri\_reti.py}.
 
 \subsection{Diagramma architetturale di alto livello}
 La Figura~\ref{fig:arch} mostra i componenti principali. I dati seguono questo flusso:

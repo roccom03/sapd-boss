@@ -1,0 +1,37 @@
+{
+  "descrizione": "Numero di parametri delle reti, architettura senza pesi",
+  "data": "2026-12-17T10:27:06+00:00",
+  "python": "3.14.7",
+  "librerie": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "ultralytics": "8.4.244"
+  },
+  "reti": {
+    "YOLOv8n": {
+      "libreria": "ultralytics",
+      "costruttore": "YOLO('yolov8n.yaml')",
+      "parametri": 3157200
+    },
+    "YOLO11n": {
+      "libreria": "ultralytics",
+      "costruttore": "YOLO('yolo11n.yaml')",
+      "parametri": 2624080
+    },
+    "SSDlite": {
+      "libreria": "torchvision",
+      "costruttore": "ssdlite320_mobilenet_v3_large",
+      "parametri": 3440060
+    },
+    "Faster R-CNN": {
+      "libreria": "torchvision",
+      "costruttore": "fasterrcnn_mobilenet_v3_large_320_fpn",
+      "parametri": 19410754
+    },
+    "RetinaNet (scartata)": {
+      "libreria": "torchvision",
+      "costruttore": "retinanet_resnet50_fpn_v2",
+      "parametri": 38198935
+    }
+  }
+}

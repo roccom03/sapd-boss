@@ -1176,6 +1176,62 @@
         "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
       ],
       "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl": {
+      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
+      "sha256": "d28b046d9dacafa3d323dd22729c70b92ebf050221da5452ad91d478e6d9e012",
+      "byte": 2904029,
+      "record": {
+        "metric": 24,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f"
+      ],
+      "archivio": "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl": {
+      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
+      "sha256": "757742ed4dabc469c0d39101b1bfff25cb5f9139c13eef2188fb07672def3029",
+      "byte": 23920528,
+      "record": {
+        "metric": 24,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl": {
+      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
+      "sha256": "e2464fe88f56bcd8c5ad311e2aa78c7b67dab1fda89cf8cd939a04ac3f23167e",
+      "byte": 2329553,
+      "record": {
+        "metric": 24,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl": {
+      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
+      "sha256": "732db7a717385c2e237bce3702ad142a4be81ba893047dbc7817102cd3c95d89",
+      "byte": 2358120,
+      "record": {
+        "metric": 24,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl.gz"
     }
   }
 }

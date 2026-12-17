@@ -99,8 +99,9 @@ Il comando esegue, nell'ordine:
 1. scarica in `weights/` i pesi mancanti e verifica l'hash SHA-256 di tutti;
 2. legge gli esperimenti elencati in `configs/riproduzione.yaml` e controlla che reti e dataset siano definiti;
 3. apre ogni dataset usato e ne legge la prima immagine, così un dato mancante emerge prima delle ore di calcolo;
-4. esegue gli esperimenti e registra ogni esecuzione in `results/run_log.jsonl`;
-5. genera il report in `results/report/`.
+4. crea una volta ogni metrica e ogni catena di perturbazioni chieste, così un nome sbagliato nel YAML ferma tutto subito;
+5. esegue gli esperimenti e registra ogni esecuzione in `results/run_log.jsonl`;
+6. genera il report in `results/report/`.
 
 Ogni `output_dir` degli esperimenti deve stare dentro `results/`, perché ogni numero del report deve venire da un file lì (RNF6). Un errore in qualunque passo interrompe il comando con un messaggio esplicito.
 
@@ -110,7 +111,9 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset) senza metriche; metriche e dataset perturbati si aggiungono con il codice di perturbazioni e metriche.
+*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE); gli esperimenti sui dataset perturbati (COCO, HomeObjects-3K) si aggiungono al piano.
+
+Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 
 ## Dataset e pesi
 

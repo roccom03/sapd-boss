@@ -4,7 +4,14 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 
 Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
-> Stato: in sviluppo. Sono pronti il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione), la tabella delle classi e le quattro reti di rilevamento; adattatori dei dataset, perturbazioni, metriche, pipeline e report sono in lavorazione.
+> Stato: in sviluppo. Sono pronti:
+> - il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione);
+> - la tabella delle classi;
+> - le quattro reti di rilevamento;
+> - gli adattatori di COCO, HomeObjects-3K, Foggy Cityscapes, BDD100K ed ExDark;
+> - il livello applicativo con il comando `boss-bench`.
+>
+> Sono in lavorazione l'adattatore di ACDC, perturbazioni, metriche e report.
 
 ## Struttura
 
@@ -61,6 +68,23 @@ cd docs/api && make html
 ```
 
 Le pagine finiscono in `docs/api/_build/html/index.html`.
+
+## Eseguire un esperimento
+
+Un esperimento si descrive in un file YAML in `configs/experiments/`: reti, dataset, perturbazioni con le intensità, metriche e seme. Reti e dataset si indicano per nome, come sono definiti in `configs/weights.yaml` e `configs/datasets.yaml`. Il formato completo è descritto in `src/boss_bench/application/config.py`.
+
+```bash
+boss-bench run configs/experiments/esempio_exdark.yaml   # oppure: python -m boss_bench run ...
+```
+
+Il comando esegue ogni coppia di rete e dataset, prima sulle immagini pulite e poi in ogni condizione perturbata. Per ogni coppia scrive i risultati in `<output_dir>/<rete>__<dataset>.jsonl` nel formato `boss.perception/0.1`, validato a ogni record, e aggiunge una riga a `<output_dir>/run_log.jsonl` con:
+
+- l'hash della configurazione;
+- il seme;
+- il commit Git (con `-dirty` se ci sono modifiche non registrate);
+- le versioni delle librerie.
+
+Un errore interrompe l'esecuzione con un messaggio esplicito. L'esempio usa YOLOv8n e Faster R-CNN su 5 immagini di ExDark: servono i pesi in `weights/` e ExDark in `data/exdark/`.
 
 ## Riprodurre il report
 

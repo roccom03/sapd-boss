@@ -167,3 +167,9 @@ def test_coco_evaluation_shared_between_metrics(monkeypatch):
     preds[0].append(det((50, 50, 60, 60), 0.95))  # ingressi cambiati: nuova valutazione
     assert MapAt50().compute(preds, GT_A).value == pytest.approx(0.5)
     assert len(calls) == 2
+
+
+def test_recall_per_nome_dal_yaml():
+    # Il livello applicativo crea le metriche solo dal nome (create(name)).
+    r = REGISTRY.create("recall_small").compute(PRED_IOU_062, GT_A)
+    assert (r.name, r.value) == ("AR@[.5:.95]_small", pytest.approx(0.3))

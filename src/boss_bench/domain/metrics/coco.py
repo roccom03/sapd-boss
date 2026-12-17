@@ -141,3 +141,24 @@ class RecallBySize(Metric):
         """
         result = coco_eval(predictions, ground_truth)
         return MetricResult(self.name, self.library, _value(result, f"mar_{self.size}"))
+
+
+class RecallSmall(RecallBySize):
+    """:class:`RecallBySize` per gli oggetti piccoli, creabile dal solo nome nel YAML."""
+
+    def __init__(self) -> None:
+        super().__init__("small")
+
+
+class RecallMedium(RecallBySize):
+    """:class:`RecallBySize` per gli oggetti medi, creabile dal solo nome nel YAML."""
+
+    def __init__(self) -> None:
+        super().__init__("medium")
+
+
+class RecallLarge(RecallBySize):
+    """:class:`RecallBySize` per gli oggetti grandi, creabile dal solo nome nel YAML."""
+
+    def __init__(self) -> None:
+        super().__init__("large")

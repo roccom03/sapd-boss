@@ -952,6 +952,230 @@
         "4eacd505baa1d561f46d62b8fb6c9982495acee5"
       ],
       "archivio": "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "8b728408040a40f98942239e2cddb86c1e8c90c45399a8b44c635ba309a16430",
+      "byte": 5993728,
+      "record": {
+        "metric": 6,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "ec5891e1ad8321fd8f9108edc7705e082398d6519fa92552b5d4210f1bdc1074",
+      "byte": 1377173,
+      "record": {
+        "metric": 6,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "796bcbf9d679d033dd11c41b7a80fe57ad0c19f5d09698907e487dd402132e54",
+      "byte": 1419006,
+      "record": {
+        "metric": 6,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "e5531de3e915bae7e494e5304577bd0cbdba44c3f12d05c07f788d0f7a45a5f1",
+      "byte": 10127612,
+      "record": {
+        "metric": 6,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "53475f2b839a92b7c8fcf328089e28f3fd15f90d3f38163d90251aeeae2d7749",
+      "byte": 56277339,
+      "record": {
+        "metric": 6,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "a5efdd0632619aa7d7de6629ff2c5b053cf987a93ce3810381465ebde2957d99",
+      "byte": 12060367,
+      "record": {
+        "metric": 6,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "e35861573d8c9602357e220fadb491ff6565a56e7e30b397566933e814431409",
+      "byte": 12810856,
+      "record": {
+        "metric": 6,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl": {
+      "metriche": "ssdlite__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "6817b54e885a3dd2e55520aaa5e22a6f90f0ee5e7bf1511b172283a1efe290b5",
+      "byte": 122782810,
+      "record": {
+        "metric": 6,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "3e3165c6ea6ecc5c0cda1c9494fdb1e1fb9ce4b2608253fe2736274f53843f0c",
+      "byte": 5164450,
+      "record": {
+        "metric": 6,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "be4fec1fd758133da3028e45f5ff7fa01a5e9b74d6c751fe837e40c3044cba79",
+      "byte": 1283443,
+      "record": {
+        "metric": 6,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "56e8a8d75f2c4cebd7cc825c9605b913d7dca3412987f3330c5ed9adca15d35f",
+      "byte": 1373254,
+      "record": {
+        "metric": 6,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl": {
+      "metriche": "yolov8n__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "d9a2aaf3a86ad027cf234f2767912a54e5bfc84aeb747a7c6c1b5f066fb6480b",
+      "byte": 10562832,
+      "record": {
+        "metric": 6,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "7edfafa693d155e5976c43bd2ec9bc3aae66a5ec0d8e2368d11ba632da6f4bbd",
+      "byte": 5133124,
+      "record": {
+        "metric": 6,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "ebf4623608d0ad56b2d00f693068500b46042f3d1d20f4aded8e7863c90f9eb7",
+      "byte": 1301734,
+      "record": {
+        "metric": 6,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "215181d5f38a101f891048da62c6b5e489abe7dd286133e5bc2bbd71e5fac256",
+      "byte": 1354375,
+      "record": {
+        "metric": 6,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl": {
+      "metriche": "yolo11n__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "e1abf473ef7f5fdab623ec018dc4f650677d23aa016f62fe483ffd7487128ab7",
+      "byte": 9731807,
+      "record": {
+        "metric": 6,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl.gz"
     }
   }
 }

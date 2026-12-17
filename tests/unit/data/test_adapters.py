@@ -263,3 +263,106 @@ def test_homeobjects_vero():
     assert len(campioni) == 3
     assert all(c.image.dtype == np.uint8 and c.image.shape[2] == 3 for c in campioni)
     assert adattatore.license == "AGPL-3.0"
+
+
+# --- Cityscapes e Foggy Cityscapes ------------------------------------------------------
+
+from boss_bench.data.adapters import (  # noqa: E402
+    FOGGY_BETAS,
+    CityscapesFormatAdapter,
+    FoggyCityscapesAdapter,
+    boxes_from_instance_ids,
+)
+
+
+def test_boxes_from_instance_ids():
+    mappa = np.zeros((6, 8), dtype=np.uint16)
+    mappa[1:3, 2:5] = 26001  # auto, istanza 1
+    mappa[4, 7] = 24000 + 3  # persona di un solo pixel
+    mappa[0, 0] = 26  # gruppo di auto senza istanze: nessun riquadro
+    assert boxes_from_instance_ids(mappa) == [
+        ((7.0, 4.0, 8.0, 5.0), "person"),
+        ((2.0, 1.0, 5.0, 3.0), "car"),
+    ]
+
+
+def test_boxes_from_instance_ids_errori():
+    with pytest.raises(ValueError, match="sconosciuta"):
+        boxes_from_instance_ids(np.full((2, 2), 7001, dtype=np.uint16))
+    with pytest.raises(ValueError):
+        boxes_from_instance_ids(np.zeros((2, 2, 3), dtype=np.uint16))
+
+
+@pytest.fixture
+def cmap_cityscapes() -> ClassMap:
+    return ClassMap({"cityscapes": {"person": "person", "rider": "person", "car": "car", "trailer": None}})
+
+
+def _cityscapes(tmp_path, suffisso="leftImg8bit_foggy_beta_0.02", nomi=("b_000000_000002", "a_000000_000001")):
+    for nome in nomi:
+        citta = nome.split("_")[0]
+        _immagine(tmp_path / "img" / "val" / citta / f"{nome}_{suffisso}.png", 8, 6)
+        mappa = np.zeros((6, 8), dtype=np.uint16)
+        mappa[0:2, 0:3] = 25001  # ciclista
+        mappa[3:5, 4:8] = 30001  # rimorchio, escluso
+        gt = tmp_path / "gt" / "val" / citta / f"{nome}_gtFine_instanceIds.png"
+        gt.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(mappa).save(gt)
+    return tmp_path
+
+
+def test_foggy_cityscapes(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    adattatore = FoggyCityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes)
+    campioni = list(adattatore.samples())
+    assert [c.image_id for c in campioni] == ["a_000000_000001", "b_000000_000002"]
+    (ciclista,) = campioni[0].ground_truth
+    assert (ciclista.box, ciclista.label) == ((0.0, 0.0, 3.0, 2.0), "person")
+    assert adattatore.name == "foggy_cityscapes"
+    assert "0.02" in adattatore.version
+
+
+def test_foggy_cityscapes_beta_non_valido(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    with pytest.raises(ValueError, match="beta"):
+        FoggyCityscapesAdapter(radice / "img", radice / "gt", beta="0.03", class_map=cmap_cityscapes)
+    assert FOGGY_BETAS == ("0.005", "0.01", "0.02")
+
+
+def test_cityscapes_nessuna_immagine_col_suffisso(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    with pytest.raises(FileNotFoundError, match="nessuna immagine"):
+        FoggyCityscapesAdapter(radice / "img", radice / "gt", beta="0.01", class_map=cmap_cityscapes)
+
+
+def test_cityscapes_annotazione_mancante(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    (radice / "gt" / "val" / "a" / "a_000000_000001_gtFine_instanceIds.png").unlink()
+    with pytest.raises(FileNotFoundError, match="annotazione"):
+        list(FoggyCityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes).samples())
+
+
+def test_cityscapes_dimensioni_diverse(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path, nomi=("a_000000_000001",))
+    Image.fromarray(np.zeros((3, 3), dtype=np.uint16)).save(
+        radice / "gt" / "val" / "a" / "a_000000_000001_gtFine_instanceIds.png"
+    )
+    with pytest.raises(ValueError, match="dimensioni"):
+        list(FoggyCityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes).samples())
+
+
+def test_cityscapes_formato_generico_e_max_images(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path, suffisso="leftImg8bit")
+    adattatore = CityscapesFormatAdapter(
+        radice / "img", radice / "gt", "val", image_suffix="leftImg8bit", name="cityscapes",
+        version="v", license="l", class_map=cmap_cityscapes, max_images=1,
+    )
+    assert len(adattatore) == 1
+    assert next(adattatore.samples()).image_id == "a_000000_000001"
+
+
+def test_tabella_cityscapes_copre_le_istanze():
+    from boss_bench.data.adapters.cityscapes import INSTANCE_CLASSES
+
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    assert set(cmap.labels("cityscapes")) == set(INSTANCE_CLASSES.values())

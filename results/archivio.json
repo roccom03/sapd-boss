@@ -1232,6 +1232,62 @@
         "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
       ],
       "archivio": "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl": {
+      "metriche": "faster_rcnn__cityscapes_val.metriche.jsonl",
+      "sha256": "55ed10694e01ddbcb8686fffa1474d9f2c967e9fd623ad9ecdcec180518b1b12",
+      "byte": 2009447,
+      "record": {
+        "metric": 6,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "0d76b30c928d6731011384e966c29e5ca81d7985"
+      ],
+      "archivio": "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl": {
+      "metriche": "ssdlite__cityscapes_val.metriche.jsonl",
+      "sha256": "773247effe898a9a512c63b47f54fcbd93dce8a5eb9b3a0c00b24dd43cfb32e1",
+      "byte": 16991695,
+      "record": {
+        "metric": 6,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl": {
+      "metriche": "yolov8n__cityscapes_val.metriche.jsonl",
+      "sha256": "50b5c0ee9dcdc3588da8f76709d54d1fb44b6598e3f4b20b2ca7c6fcca3b12b9",
+      "byte": 1820612,
+      "record": {
+        "metric": 6,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl": {
+      "metriche": "yolo11n__cityscapes_val.metriche.jsonl",
+      "sha256": "78c8d675440fa0762890b668604de1d59a2f0b56d669e095b0f82d460de677d6",
+      "byte": 1845601,
+      "record": {
+        "metric": 6,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl.gz"
     }
   }
 }

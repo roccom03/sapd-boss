@@ -1,0 +1,12 @@
+# Esempio: YOLOv8n e Faster R-CNN su 5 immagini del test di ExDark, solo il riferimento
+# pulito e solo i rilevamenti (le metriche si collegano con la PR delle metriche).
+#   boss-bench run configs/experiments/esempio_exdark.yaml
+seed: 0
+networks: [yolov8n, faster_rcnn]
+datasets: [exdark_test]
+metrics: []
+perturbations: []
+max_images: 5
+warmup_iterations: 1
+device: cpu
+output_dir: results/esempio

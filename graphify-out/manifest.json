@@ -6,10 +6,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "src/boss_bench/application/__init__.py": {
-    "mtime": 1797497770.302596,
-    "seen": 1797502300.3756914,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+    "mtime": 1797517038.7505693,
+    "seen": 1797517268.8705707,
+    "ast_hash": "53bc62f08bcf261edcac54f2f932e9c4",
+    "semantic_hash": ""
   },
   "src/boss_bench/data/__init__.py": {
     "mtime": 1797503765.946455,
@@ -249,6 +249,84 @@
     "mtime": 1797516519.7184625,
     "seen": 1797516656.2180457,
     "ast_hash": "32bcc664431f73dfebbfae65f7a4412f",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/__main__.py": {
+    "mtime": 1797517038.7555695,
+    "seen": 1797517268.8705635,
+    "ast_hash": "c3627beaadd5f1958f06b93377951906",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/cli.py": {
+    "mtime": 1797517020.6672103,
+    "seen": 1797517268.870574,
+    "ast_hash": "76927441c45098b759c951032655d0da",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/commands.py": {
+    "mtime": 1797517023.8228295,
+    "seen": 1797517268.8705769,
+    "ast_hash": "59aa6c2b5ca7b19ad438be987c1e0f94",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/config.py": {
+    "mtime": 1797517210.652953,
+    "seen": 1797517268.870579,
+    "ast_hash": "9cf4bbdaa90dfe79b86f78940b7e9b11",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/environment.py": {
+    "mtime": 1797516920.8182278,
+    "seen": 1797517268.870581,
+    "ast_hash": "2caf1463cf2f8833d352657589630f41",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/loader.py": {
+    "mtime": 1797517020.6632102,
+    "seen": 1797517268.8705828,
+    "ast_hash": "0aa407be06b54c6c53e7c1e1606c2761",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/pipeline.py": {
+    "mtime": 1797516936.6045413,
+    "seen": 1797517268.8705845,
+    "ast_hash": "019a267e2ceaba259cf28d8129ac635a",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/application/registries.py": {
+    "mtime": 1797516908.0049734,
+    "seen": 1797517268.8705864,
+    "ast_hash": "07375b84b939f7c5d7e745a931d30f86",
+    "semantic_hash": ""
+  },
+  "tests/integration/test_riproducibilita.py": {
+    "mtime": 1797517210.6531868,
+    "seen": 1797517268.8706465,
+    "ast_hash": "6494600b7cd82b2d6305e78781397639",
+    "semantic_hash": ""
+  },
+  "tests/unit/application/finti.py": {
+    "mtime": 1797517099.6497786,
+    "seen": 1797517268.8706536,
+    "ast_hash": "688342667c429364f8c7c9c19be760ea",
+    "semantic_hash": ""
+  },
+  "tests/unit/application/test_config.py": {
+    "mtime": 1797517210.6533856,
+    "seen": 1797517268.8706558,
+    "ast_hash": "be83f9140b69136e06257c68c6a79b2e",
+    "semantic_hash": ""
+  },
+  "tests/unit/application/test_pipeline_commands.py": {
+    "mtime": 1797517170.6506658,
+    "seen": 1797517268.8706574,
+    "ast_hash": "2be9f9b7f9c374e1734915a11862a22c",
+    "semantic_hash": ""
+  },
+  "tests/unit/application/test_registries.py": {
+    "mtime": 1797517117.2191274,
+    "seen": 1797517268.8706594,
+    "ast_hash": "4e9d112ab8b889822b322195fe386cda",
     "semantic_hash": ""
   }
 }

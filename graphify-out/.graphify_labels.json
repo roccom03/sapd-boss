@@ -1,6 +1,4 @@
 {
-  "0": "Codice di test_adapters, test_validation",
-  "2": "Codice di test_detectors, torchvision_detector",
   "3": "Codice di test_class_map, class_map",
   "4": "Codice di test_records, test_result_set",
   "5": "Codice di validation",
@@ -15,7 +13,6 @@
   "14": "Codice di yolo",
   "15": "Codice di records, result_set",
   "18": "Codice di coco",
-  "20": "Pacchetto application",
   "21": "Pacchetto domain/evaluation",
   "22": "Pacchetto domain",
   "23": "Pacchetto domain/metrics",

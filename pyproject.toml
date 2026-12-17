@@ -26,6 +26,10 @@ dependencies = [
     "jsonschema>=4.26.0",
 ]
 
+[project.scripts]
+# Comando unico del banco (RNF7).
+boss-bench = "boss_bench.application.cli:main"
+
 [project.optional-dependencies]
 test = ["pytest>=9.2.0"]
 docs = ["sphinx>=9.2.0"]

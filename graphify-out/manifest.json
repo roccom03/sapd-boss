@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "tests/integration/test_riproducibilita.py": {
-    "mtime": 1797524364.16956,
-    "seen": 1797524368.691467,
-    "ast_hash": "6494600b7cd82b2d6305e78781397639",
+    "mtime": 1797533271.0480256,
+    "seen": 1797533373.7060368,
+    "ast_hash": "ba2072c3a6531e76bfa46b029625938e",
     "semantic_hash": ""
   },
   "tests/unit/application/finti.py": {

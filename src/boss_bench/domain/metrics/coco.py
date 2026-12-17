@@ -16,8 +16,14 @@ from boss_bench._provvisorio import Detection, MetricResult
 from boss_bench.domain.metrics.base import Metric, PerImage, check_inputs
 
 
+# Ultimo risultato, per non rieseguire pycocotools quando più metriche COCO dello stesso
+# Evaluator ricevono gli stessi rilevamenti. La chiave è il contenuto (Detection è immutabile),
+# quindi una lista modificata tra due chiamate non riusa un risultato vecchio.
+_last: tuple[tuple, dict[str, float]] | None = None
+
+
 def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]:
-    """Esegue la valutazione COCO di TorchMetrics.
+    """Esegue la valutazione COCO di TorchMetrics, riusando l'ultimo risultato se gli ingressi sono uguali.
 
     Args:
         predictions: Rilevamenti per immagine.
@@ -27,7 +33,11 @@ def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]
         Il dizionario di ``MeanAveragePrecision.compute()`` con valori ``float``
         (chiavi ``map``, ``map_50``, ``mar_100``, ``mar_small`` e così via).
     """
+    global _last
     check_inputs(predictions, ground_truth)
+    key = (tuple(map(tuple, predictions)), tuple(map(tuple, ground_truth)))
+    if _last is not None and _last[0] == key:
+        return dict(_last[1])
     labels = sorted({d.label for img in (*predictions, *ground_truth) for d in img})
     index = {label: i for i, label in enumerate(labels)}
 
@@ -42,7 +52,9 @@ def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]
 
     metric = MeanAveragePrecision(iou_type="bbox", box_format="xyxy", backend="pycocotools")
     metric.update([to_dict(p, True) for p in predictions], [to_dict(g, False) for g in ground_truth])
-    return {k: float(v) for k, v in metric.compute().items() if v.numel() == 1}
+    result = {k: float(v) for k, v in metric.compute().items() if v.numel() == 1}
+    _last = (key, result)
+    return dict(result)
 
 
 def _value(result: dict[str, float], key: str) -> float:

@@ -145,3 +145,24 @@ def test_new_metric_without_touching_code():
         reg.register("count", CountDetections)
     with pytest.raises(TypeError):
         reg.register("x", int)
+
+
+def test_coco_evaluation_shared_between_metrics(monkeypatch):
+    """Più metriche COCO sugli stessi rilevamenti eseguono pycocotools una volta sola."""
+    import boss_bench.domain.metrics.coco as coco
+
+    calls = []
+    original = coco.MeanAveragePrecision
+
+    def counting(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(coco, "MeanAveragePrecision", counting)
+    monkeypatch.setattr(coco, "_last", None)
+    preds = [[det((0, 0, 10, 10), 0.9)]]
+    Evaluator([MapAt50(), MapAt50_95(), RecallBySize("small")]).evaluate(preds, GT_A)
+    assert len(calls) == 1
+    preds[0].append(det((50, 50, 60, 60), 0.95))  # ingressi cambiati: nuova valutazione
+    assert MapAt50().compute(preds, GT_A).value == pytest.approx(0.5)
+    assert len(calls) == 2

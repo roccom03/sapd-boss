@@ -167,7 +167,8 @@ Le licenze dei dataset possono limitarne l'uso (ACDC e Cityscapes ammettono solo
 ogni dataset ha un datasheet con nome, versione, licenza e link,
   controllato prima di ogni milestone.
 La pioggia e il controluce non sono coperti da librerie esistenti:
-si parte dalla classe \texttt{AdvancedWeatherAugmentation} del progetto precedente.
+il gruppo li ha implementati in NumPy, insieme al buio, con modelli semplici i cui limiti sono
+  descritti nel capitolo~\ref{chap:metodologia}.
 Il materiale aggiuntivo dei referenti potrebbe arrivare in ritardo:
 il piano non ne dipende e, per ogni voce, esiste un'alternativa (reti pre-addestrate
   pubbliche, metriche e dataset già previsti).
@@ -236,7 +237,8 @@ RNF6
 RNF7
 & Rigenerabilità
 & Il report si rigenera da zero con un solo comando.
-& Esecuzione su un ambiente pulito creato da \texttt{requirements.txt} o \texttt{environment.yml}.
+& Esecuzione di \texttt{boss-bench reproduce} su un ambiente pulito creato da
+  \texttt{requirements.txt}.
 \\
 \addlinespace
 RNF8
@@ -470,8 +472,8 @@ La Tabella~\ref{tab:stack} riassume le scelte.
 \textbf{Area} & \textbf{Tecnologia} & \textbf{Motivo}\\
 \midrule\endhead
 Linguaggio e ambiente
-& Python, con versioni delle librerie fissate in \texttt{requirements.txt} o
-  \texttt{environment.yml}
+& Python 3.14, con versioni delle librerie fissate in \texttt{requirements.txt} e
+  pacchetto descritto in \texttt{pyproject.toml}
 & Riproducibilità (RNF1, RNF7); ecosistema delle reti di rilevamento
 \\
 \addlinespace
@@ -486,18 +488,20 @@ Reti pre-addestrate
 Perturbazioni
 & imagecorruptions~\cite{michaelis2019} per nebbia, sfocatura da movimento,
   rumore e compressione JPEG;
-  implementazione propria per pioggia, buio e controluce
-& Le ultime tre non sono coperte da librerie esistenti;
-  si parte da \texttt{AdvancedWeatherAugmentation} del progetto precedente
+  implementazione propria in NumPy per pioggia, buio e controluce
+& Le ultime tre non sono coperte da librerie esistenti
 \\
 \addlinespace
 Metriche
-& TorchMetrics~\cite{torchmetricsmap} per la mAP; ECE implementato dal gruppo
-  secondo~\cite{guo2017,kuppers2020}
+& TorchMetrics~\cite{torchmetricsmap}, con il calcolo di pycocotools, per la mAP e il
+  richiamo per dimensione; ECE implementato dal gruppo secondo~\cite{guo2017,kuppers2020}
 & Libreria già usata nel progetto precedente; ogni metrica con nome e libreria (RNF2)
 \\
 \addlinespace
-Configurazione & File YAML versionati & Esperimenti ripetibili (RNF1, RNF6)\\
+Configurazione ed esecuzione
+& File YAML versionati; comando \texttt{boss-bench} con i sottocomandi \texttt{run} e
+  \texttt{reproduce}
+& Esperimenti ripetibili (RNF1, RNF6, RNF7)\\
 \addlinespace
 Formato dati
 & JSON Lines, schema \texttt{boss.perception/0.1}
@@ -512,6 +516,11 @@ Report
 Test
 & pytest, con test unitari e di integrazione
 & Verifica dei requisiti non funzionali (RNF2, RNF4, RNF8)
+\\
+\addlinespace
+Documentazione del codice
+& Sphinx, generata dalle docstring in stile Google
+& Il codice si consulta senza leggere i sorgenti
 \\
 \addlinespace
 Versionamento

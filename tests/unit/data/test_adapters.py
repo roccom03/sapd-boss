@@ -366,3 +366,175 @@ def test_tabella_cityscapes_copre_le_istanze():
 
     cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
     assert set(cmap.labels("cityscapes")) == set(INSTANCE_CLASSES.values())
+
+
+# --- BDD100K -----------------------------------------------------------------------------
+
+from boss_bench.data.adapters import TIMES_OF_DAY, WEATHERS, Bdd100kAdapter, boxes_from_bdd_label  # noqa: E402
+
+
+@pytest.fixture
+def cmap_bdd() -> ClassMap:
+    return ClassMap({"bdd100k": {"car": "car", "rider": "person", "traffic sign": None}})
+
+
+def _bdd_etichetta(nome, weather="clear", timeofday="daytime", oggetti=None):
+    oggetti = oggetti if oggetti is not None else [
+        {"category": "car", "id": 0, "box2d": {"x1": 1.5, "y1": 2, "x2": 10, "y2": 8}},
+        {"category": "rider", "id": 1, "box2d": {"x1": 0, "y1": 0, "x2": 4, "y2": 4}},
+        {"category": "traffic sign", "id": 2, "box2d": {"x1": 5, "y1": 5, "x2": 6, "y2": 6}},
+        {"category": "lane/crosswalk", "id": 3, "poly2d": [{"vertices": [[0, 0], [1, 1]]}]},
+        {"category": "car", "id": 4, "box2d": {"x1": 3, "y1": 3, "x2": 3, "y2": 9}},  # area nulla
+    ]
+    return {
+        "name": nome,
+        "attributes": {"weather": weather, "scene": "city street", "timeofday": timeofday},
+        "frames": [{"timestamp": 10000, "objects": oggetti}],
+    }
+
+
+def _bdd(tmp_path, etichette, immagini=True):
+    for etichetta in etichette:
+        file = tmp_path / "labels" / "val" / f"{etichetta['name']}.json"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(etichetta), encoding="utf-8")
+        if immagini:
+            _immagine(tmp_path / "images" / "val" / f"{etichetta['name']}.jpg", 16, 12)
+    return tmp_path
+
+
+def test_boxes_from_bdd_label():
+    riquadri, nulli = boxes_from_bdd_label(_bdd_etichetta("a"))
+    assert riquadri == [
+        ((1.5, 2.0, 10.0, 8.0), "car"),
+        ((0.0, 0.0, 4.0, 4.0), "rider"),
+        ((5.0, 5.0, 6.0, 6.0), "traffic sign"),
+    ]
+    assert nulli == 1
+
+
+@pytest.mark.parametrize(
+    "etichetta, messaggio",
+    [
+        ({"name": "a", "attributes": {}, "frames": []}, "un solo fotogramma"),
+        (_bdd_etichetta("a", oggetti=[{"category": "car", "box2d": {"x1": 5, "y1": 0, "x2": 1, "y2": 1}}]),
+         "non ordinate"),
+    ],
+)
+def test_boxes_from_bdd_label_errori(etichetta, messaggio):
+    with pytest.raises(SchemaValidationError, match=messaggio):
+        boxes_from_bdd_label(etichetta)
+
+
+def test_bdd100k_conversione_e_ordine(tmp_path, cmap_bdd):
+    radice = _bdd(tmp_path, [_bdd_etichetta("b"), _bdd_etichetta("a")])
+    adattatore = Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd)
+    campioni = list(adattatore.samples())
+    assert [c.image_id for c in campioni] == ["a", "b"]
+    assert [(d.box, d.label) for d in campioni[0].ground_truth] == [
+        ((1.5, 2.0, 10.0, 8.0), "car"),
+        ((0.0, 0.0, 4.0, 4.0), "person"),
+    ]
+    assert campioni[0].ground_truth[0].score == GROUND_TRUTH_SCORE
+    assert campioni[0].image.shape == (12, 16, 3)
+    assert adattatore.degenerate_boxes == 2
+    assert adattatore.name == "bdd100k"
+
+
+def test_bdd100k_filtri(tmp_path, cmap_bdd):
+    radice = _bdd(tmp_path, [
+        _bdd_etichetta("pioggia_notte", "rainy", "night"),
+        _bdd_etichetta("pioggia_giorno", "rainy", "daytime"),
+        _bdd_etichetta("sereno_notte", "clear", "night"),
+    ])
+    pioggia = Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd, weather={"rainy"})
+    assert [c.image_id for c in pioggia.samples()] == ["pioggia_giorno", "pioggia_notte"]
+    assert "weather=rainy" in pioggia.version
+    entrambi = Bdd100kAdapter(
+        radice / "images", radice / "labels", class_map=cmap_bdd, weather={"rainy"}, time_of_day={"night"},
+    )
+    assert len(entrambi) == 1
+    limitato = Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd, max_images=2)
+    assert len(limitato) == 2
+
+
+@pytest.mark.parametrize(
+    "argomenti, messaggio",
+    [
+        ({"weather": {"sunny"}}, "sconosciuti"),
+        ({"time_of_day": "night"}, "insieme"),
+        ({"weather": set()}, "vuoto"),
+        ({"max_images": 0}, "max_images"),
+    ],
+)
+def test_bdd100k_argomenti_non_validi(tmp_path, cmap_bdd, argomenti, messaggio):
+    radice = _bdd(tmp_path, [_bdd_etichetta("a")])
+    with pytest.raises(ValueError, match=messaggio):
+        Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd, **argomenti)
+
+
+def test_bdd100k_nessuna_immagine_nel_filtro(tmp_path, cmap_bdd):
+    radice = _bdd(tmp_path, [_bdd_etichetta("a")])
+    with pytest.raises(FileNotFoundError, match="filtro"):
+        Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd, weather={"foggy"})
+
+
+def test_bdd100k_classe_non_mappata_subito(tmp_path, cmap_bdd):
+    oggetti = [{"category": "bus", "box2d": {"x1": 0, "y1": 0, "x2": 1, "y2": 1}}]
+    radice = _bdd(tmp_path, [_bdd_etichetta("a", oggetti=oggetti)])
+    with pytest.raises(UnmappedClassError):
+        Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd)
+
+
+def test_bdd100k_nome_e_json_non_validi(tmp_path, cmap_bdd):
+    radice = _bdd(tmp_path, [_bdd_etichetta("a")])
+    (radice / "labels" / "val" / "a.json").write_text(json.dumps(_bdd_etichetta("altro")), encoding="utf-8")
+    with pytest.raises(SchemaValidationError, match="name"):
+        Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd)
+    (radice / "labels" / "val" / "a.json").write_text("{", encoding="utf-8")
+    with pytest.raises(SchemaValidationError, match="JSON"):
+        Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd)
+
+
+def test_bdd100k_immagine_mancante(tmp_path, cmap_bdd):
+    radice = _bdd(tmp_path, [_bdd_etichetta("a")], immagini=False)
+    (radice / "images" / "val").mkdir(parents=True)
+    adattatore = Bdd100kAdapter(radice / "images", radice / "labels", class_map=cmap_bdd)
+    with pytest.raises(FileNotFoundError):
+        list(adattatore.samples())
+
+
+def test_bdd100k_cartelle_mancanti(tmp_path, cmap_bdd):
+    with pytest.raises(FileNotFoundError, match="cartella"):
+        Bdd100kAdapter(tmp_path / "images", tmp_path / "labels", class_map=cmap_bdd)
+
+
+def test_valori_attributi_bdd100k():
+    assert "rainy" in WEATHERS and "foggy" in WEATHERS
+    assert "night" in TIMES_OF_DAY
+
+
+BDD100K = RADICE / "data" / "bdd100k"
+
+
+@pytest.mark.skipif(not (BDD100K / "labels" / "100k" / "val").is_dir(), reason=f"etichette non estratte in {BDD100K}")
+def test_bdd100k_etichette_vere(tmp_path):
+    """Etichette vere di validazione: la tabella copre tutte le categorie con riquadro."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    immagini = BDD100K / "images" / "100k"
+    if not (immagini / "val").is_dir():
+        immagini = tmp_path  # solo etichette: le immagini si leggono in samples()
+        (immagini / "val").mkdir()
+    tutte = Bdd100kAdapter(immagini, BDD100K / "labels" / "100k", class_map=cmap)
+    assert len(tutte) == 10000
+    assert tutte.degenerate_boxes == 52
+    assert len(Bdd100kAdapter(immagini, BDD100K / "labels" / "100k", class_map=cmap, weather={"rainy"})) == 738
+    if immagini != tmp_path:
+        assert next(tutte.samples()).image.shape == (720, 1280, 3)
+
+
+def test_tabella_bdd100k_copre_le_categorie_con_riquadro():
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    assert set(cmap.labels("bdd100k")) == {
+        "person", "rider", "car", "truck", "bus", "train", "motor", "bike", "traffic light", "traffic sign",
+    }

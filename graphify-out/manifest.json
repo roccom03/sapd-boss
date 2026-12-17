@@ -18,10 +18,10 @@
     "semantic_hash": "7cb60fbd83862e90cf59cb3c5237b36b"
   },
   "src/boss_bench/data/adapters/__init__.py": {
-    "mtime": 1797508909.2703192,
-    "seen": 1797510041.7902334,
-    "ast_hash": "0e81d81c5b3863508e797d78b5f52073",
-    "semantic_hash": "0e81d81c5b3863508e797d78b5f52073"
+    "mtime": 1797512671.1819537,
+    "seen": 1797512765.5842962,
+    "ast_hash": "3426379323e57203609f097fbc796810",
+    "semantic_hash": "3426379323e57203609f097fbc796810"
   },
   "src/boss_bench/domain/__init__.py": {
     "mtime": 1797497770.2625952,
@@ -228,15 +228,21 @@
     "semantic_hash": "46feb282931de7eecd25103ab3ff84e3"
   },
   "tests/unit/data/test_adapters.py": {
-    "mtime": 1797508960.844863,
-    "seen": 1797510041.7903416,
-    "ast_hash": "757ff073b1d33100413783c443401a58",
-    "semantic_hash": "757ff073b1d33100413783c443401a58"
+    "mtime": 1797512726.8884556,
+    "seen": 1797512765.5843568,
+    "ast_hash": "623d2bd79e8b9176f7571d9f61ed112d",
+    "semantic_hash": "623d2bd79e8b9176f7571d9f61ed112d"
   },
   "src/boss_bench/data/adapters/cityscapes.py": {
     "mtime": 1797508909.075753,
     "seen": 1797510041.7902534,
     "ast_hash": "f3d69dcf23478af709e0068965b048b2",
     "semantic_hash": "f3d69dcf23478af709e0068965b048b2"
+  },
+  "src/boss_bench/data/adapters/bdd100k.py": {
+    "mtime": 1797512661.6705554,
+    "seen": 1797512765.5843027,
+    "ast_hash": "3fe512e1b7d74404af8e73247a59188d",
+    "semantic_hash": "3fe512e1b7d74404af8e73247a59188d"
   }
 }

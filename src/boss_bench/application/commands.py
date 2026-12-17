@@ -23,6 +23,9 @@ from boss_bench.application.pipeline import Evaluator, Perturbation, Pipeline
 from boss_bench.application.registries import DatasetRegistry, DetectorRegistry
 from boss_bench.data import ClassMap
 from boss_bench.data.adapters import IMAGE_DECODING
+from boss_bench.domain.evaluation import Evaluator as DomainEvaluator
+from boss_bench.domain.metrics import REGISTRY as METRICS
+from boss_bench.domain.perturbations import REGISTRY as PERTURBATIONS
 from boss_bench.schema import ResultSet, RunMetadata
 from boss_bench.schema.records import perturbations_to_list
 
@@ -72,21 +75,30 @@ class Components:
         """Crea i registri con le definizioni del repository.
 
         Legge ``configs/class_maps/``, ``configs/datasets.yaml`` e ``configs/weights.yaml``;
-        i pesi sono in ``weights/``. Perturbazioni e metriche si passano in ``extra``.
+        i pesi sono in ``weights/``. Perturbazioni e metriche sono quelle del livello di
+        dominio (``perturbations.REGISTRY``, ``metrics.REGISTRY`` ed ``Evaluator``), a meno
+        che ``extra`` non ne dia altre, per esempio nei test.
 
         Args:
             root: Radice del repository.
-            **extra: ``perturbations``, ``metrics`` ed ``evaluator_factory``.
+            **extra: ``perturbations``, ``metrics`` ed ``evaluator_factory`` da usare al posto
+                di quelli del dominio; ``None`` lascia il registro scollegato.
 
         Raises:
             FileNotFoundError: Se manca un file di configurazione.
+            TypeError: Se ``extra`` contiene una chiave diversa dalle tre ammesse.
         """
+        unknown = set(extra) - {"perturbations", "metrics", "evaluator_factory"}
+        if unknown:
+            raise TypeError(f"Components.from_directory: parametri sconosciuti {sorted(unknown)}")
         root = Path(root)
         class_map = ClassMap.from_directory(root / "configs" / "class_maps")
         return cls(
             datasets=DatasetRegistry.from_file(root / "configs" / "datasets.yaml", class_map, root),
             detectors=DetectorRegistry.from_file(root / "configs" / "weights.yaml", class_map, root / "weights"),
-            **extra,
+            perturbations=extra.get("perturbations", PERTURBATIONS),
+            metrics=extra.get("metrics", METRICS),
+            evaluator_factory=extra.get("evaluator_factory", DomainEvaluator),
         )
 
     def perturbation(self, condition: Condition, seed: int) -> Perturbation:

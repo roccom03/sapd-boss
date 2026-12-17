@@ -3,7 +3,7 @@
 import pytest
 
 from boss_bench.application import DatasetRegistry, DetectorRegistry, PluginRegistry, UnknownComponentError
-from boss_bench.application.commands import Components
+from boss_bench.application.commands import ComponentNotAvailableError, Components
 from boss_bench.data.adapters import CocoAdapter, ExDarkAdapter
 from boss_bench.domain.detectors import WeightsError
 
@@ -100,3 +100,30 @@ def test_configurazione_del_repository():
     )
     for nome in componenti_veri.datasets.names():
         assert componenti_veri.datasets.definitions[nome]["adapter"] in componenti_veri.datasets.adapters.names()
+
+
+def test_from_directory_collega_perturbazioni_e_metriche_del_dominio():
+    """Senza parametri, i registri sono quelli del livello di dominio."""
+    from boss_bench.domain import metrics, perturbations
+    from boss_bench.domain.evaluation import Evaluator
+
+    comp = Components.from_directory(RADICE)
+    assert comp.perturbations is perturbations.REGISTRY
+    assert comp.metrics is metrics.REGISTRY
+    assert comp.evaluator_factory is Evaluator
+    valutatore = comp.evaluator(["map50", "map50_95", "ece", "recall_small"])
+    assert [m.name for m in valutatore.metrics] == [
+        "mAP@.50", "mAP@[.5:.95]", "ECE[10 bin, IoU>=0.50]", "AR@[.5:.95]_small"
+    ]
+    catena = comp.perturbation((("rain", 3), ("motion_blur", 2)), seed=0)
+    assert type(catena).__name__ == "MotionBlur" and type(catena.inner).__name__ == "Rain"
+
+
+def test_from_directory_registri_sostituiti_o_scollegati():
+    comp = Components.from_directory(RADICE, perturbations=None, metrics=None, evaluator_factory=None)
+    with pytest.raises(ComponentNotAvailableError, match="perturbazioni"):
+        comp.perturbation((("rain", 1),), seed=0)
+    with pytest.raises(ComponentNotAvailableError, match="metriche"):
+        comp.evaluator(["map50"])
+    with pytest.raises(TypeError, match="sconosciuti"):
+        Components.from_directory(RADICE, metriche=None)

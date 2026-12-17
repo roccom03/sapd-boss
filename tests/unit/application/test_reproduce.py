@@ -263,3 +263,34 @@ def test_piano_del_repository_valido():
     for file in piano.experiments:
         for config in read_experiments(file):
             assert (RADICE / config.output_dir).resolve().is_relative_to(piano.results_dir)
+
+
+def test_reproduce_metrica_sconosciuta_si_ferma_prima_degli_esperimenti(radice):
+    """Un nome sbagliato nel YAML ferma tutto prima di caricare reti e immagini (RNF8)."""
+    yaml_esperimento(radice / "configs" / "experiments", "results/finti", metrics=["inesistente"])
+    with pytest.raises(KeyError, match="inesistente"):
+        reproduce("configs/riproduzione.yaml", radice, components=componenti(), skip_report=True,
+                  fetch=Scaricatore(), report=_zitto)
+    assert not (radice / "results").exists()
+
+
+def test_reproduce_perturbazioni_scollegate_si_ferma_prima_degli_esperimenti(radice):
+    with pytest.raises(ComponentNotAvailableError, match="perturbazioni"):
+        reproduce("configs/riproduzione.yaml", radice, components=componenti(perturbazioni=False),
+                  skip_report=True, fetch=Scaricatore(), report=_zitto)
+    assert not (radice / "results").exists()
+
+
+def test_check_components_crea_ogni_combinazione_una_volta(radice):
+    from boss_bench.application import check_components
+    from boss_bench.application.loader import ConfigLoader
+
+    comp = componenti()
+    loader = ConfigLoader(comp, radice)
+    configs = [c.config for c in loader.load(radice / "configs" / "experiments" / "esperimento.yaml")]
+    righe = []
+    check_components(comp, configs, report=righe.append)
+    assert [specs for specs, _ in comp.perturbations.chiamate] == [
+        [{"name": "rumore", "severity": 1}], [{"name": "rumore", "severity": 3}]
+    ]
+    assert righe == ["1 insiemi di metriche e 2 condizioni perturbate verificati"]

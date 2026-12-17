@@ -267,7 +267,7 @@ def _trial_dir(output_dir: str, root: Path, results_dir: Path, max_images: int |
         ) from error
     if max_images is None:
         return output_dir
-    return str(results_dir / f"prova-{max_images}" / relative)
+    return (results_dir / f"prova-{max_images}" / relative).as_posix()
 
 
 def reproduce(

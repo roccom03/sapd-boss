@@ -142,7 +142,7 @@ def test_run_experiment_scrive_risultati_validi(tmp_path):
     comando = RunExperiment(_config(tmp_path), Pipeline(), componenti_finti, RADICE)
     record = comando.execute()
     assert record.run_id == "finta__finto"
-    assert record.results_path == str(tmp_path / "out" / "finta__finto.jsonl")
+    assert record.results_path == (tmp_path / "out" / "finta__finto.jsonl").as_posix()
     assert validate_file(record.results_path) == 1 + 3 * 3 + 3
     rs = ResultSet.from_jsonl(record.results_path)
     (run,) = rs.runs()

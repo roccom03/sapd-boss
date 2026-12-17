@@ -8,3 +8,4 @@ experiments:
   - configs/experiments/exdark_luce.yaml
   - configs/experiments/bdd100k_fattori.yaml
   - configs/experiments/homeobjects_perturbate.yaml
+  - configs/experiments/homeobjects_combinate.yaml

@@ -95,7 +95,7 @@ python scripts/scarica_pesi.py
 | Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
 | Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | da aggiungere |
 | BDD100K: etichette `bdd100k_labels.zip` (2018; da estrarre `100k/val/` in `data/bdd100k/labels/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_labels.zip), dal portale http://bdd-data.berkeley.edu/ (serve un account) | `7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a` |
-| BDD100K: immagini `bdd100k_images_100k.zip` | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | da aggiungere |
+| BDD100K: immagini `bdd100k_images_100k.zip` (da estrarre `100k/val/` in `data/bdd100k/images/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | `afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784` |
 | ExDark | da aggiungere | da aggiungere |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.

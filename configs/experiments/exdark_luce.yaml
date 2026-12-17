@@ -1,0 +1,24 @@
+# ExDark (test) diviso per i 10 tipi di illuminazione del dataset, quattro reti.
+# Immagini per tipo (17/12): low 134, ambient 925, object 144, single 255, weak 232,
+# strong 538, screen 28, window 119, shadow 14, twilight 174. Screen e shadow sono pochi:
+# i loro valori vanno letti con cautela.
+# Niente richiamo per dimensione: in low e screen non ci sono oggetti piccoli, e la metrica
+# non sarebbe definita (il dato complessivo è in reali.yaml).
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets:
+  - exdark_test_low
+  - exdark_test_ambient
+  - exdark_test_object
+  - exdark_test_single
+  - exdark_test_weak
+  - exdark_test_strong
+  - exdark_test_screen
+  - exdark_test_window
+  - exdark_test_shadow
+  - exdark_test_twilight
+metrics: [map50, map50_95, ece]
+perturbations: []
+warmup_iterations: 10
+device: cpu
+output_dir: results/exdark_luce

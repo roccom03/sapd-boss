@@ -107,11 +107,11 @@ Ogni `output_dir` degli esperimenti deve stare dentro `results/`, perché ogni n
 
 Opzioni utili:
 
-- `--max-images N`: prova ridotta, con le prime N immagini di ogni dataset. Risultati e registro vanno in `results/prova-N/`, che git ignora, così non si mescolano con quelli veri.
+- `--max-images N`: prova ridotta, con le prime N immagini di ogni dataset. Risultati e registro vanno in `results/prova-N/`, che git ignora, così non si mescolano con quelli veri. Con N piccolo una metrica può non essere definita, per esempio il richiamo sugli oggetti piccoli se le prime immagini non ne hanno, e il comando si ferma con un messaggio esplicito: con `--max-images 50` il piano attuale gira.
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE); gli esperimenti sui dataset perturbati (COCO, HomeObjects-3K) si aggiungono al piano.
+*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) ed ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli); gli esperimenti sui dataset perturbati (COCO, HomeObjects-3K) si aggiungono al piano.
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 

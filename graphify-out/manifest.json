@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "tests/unit/application/test_registries.py": {
-    "mtime": 1797524727.466076,
-    "seen": 1797524769.4059253,
-    "ast_hash": "a43134b52615efbda5d206d1e6d2c97a",
+    "mtime": 1797526263.0464797,
+    "seen": 1797526284.7991602,
+    "ast_hash": "be300619cca72698098eb294e6fe1143",
     "semantic_hash": ""
   },
   "src/boss_bench/domain/metrics/base.py": {

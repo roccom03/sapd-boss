@@ -127,3 +127,13 @@ def test_from_directory_registri_sostituiti_o_scollegati():
         comp.evaluator(["map50"])
     with pytest.raises(TypeError, match="sconosciuti"):
         Components.from_directory(RADICE, metriche=None)
+
+
+def test_exdark_diviso_per_tipo_di_illuminazione():
+    """Un dataset per ognuno dei dieci tipi di luce di ExDark, tutti sul test del paper."""
+    from boss_bench.data.adapters.exdark import EXDARK_LIGHTING
+
+    definizioni = Components.from_directory(RADICE).datasets.definitions
+    for luce in EXDARK_LIGHTING:
+        voce = definizioni[f"exdark_test_{luce}"]
+        assert (voce["adapter"], voce["split"], voce["lighting"]) == ("exdark", "test", [luce])

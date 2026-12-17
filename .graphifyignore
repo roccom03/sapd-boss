@@ -1,0 +1,4 @@
+# Il grafo del codice (graphify) copre solo src/ e tests/: vedi CLAUDE.md.
+/*
+!/src/
+!/tests/

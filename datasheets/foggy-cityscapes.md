@@ -10,4 +10,5 @@
 | Citazione | Sakaridis et al., IJCV 2018 (`sakaridis2018foggy`); Cordts et al., CVPR 2016 (`cordts2016`) |
 | Formato annotazioni | Ereditate da Cityscapes (poligoni di istanza da convertire in riquadri) |
 | Uso nel banco | Esperimenti su condizioni reali/sintetiche di nebbia (Rocco); `FoggyCityscapesAdapter` |
+| Sottoinsieme usato | Tutte le 500 immagini di validazione, con le tre densità di nebbia (beta 0.005, 0.01, 0.02); le 52 immagini "refined" al più come controllo a parte |
 | Dati personali | Scene stradali con persone e targhe; restano fuori dal repository |

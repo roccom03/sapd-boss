@@ -10,4 +10,6 @@
 | Citazione | Yu et al., CVPR 2020 (`yu2020bdd`) |
 | Formato annotazioni | JSON BDD100K (riquadri `box2d`, attributi `weather` e `timeofday`) |
 | Uso nel banco | Esperimenti su condizioni reali, filtrati per meteo e ora (Rocco); `Bdd100kAdapter` |
+| Sottoinsiemi usati | Solo `weather` pioggia e neve e `timeofday` notte; la nebbia ha solo 13 immagini in validazione ed è esclusa |
+| Pulizia | 52 riquadri ad area zero nella validazione: l'adattatore li scarta e li conta |
 | Dati personali | Scene stradali con persone e targhe; restano fuori dal repository |

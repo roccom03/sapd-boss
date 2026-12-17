@@ -361,6 +361,25 @@ def test_cityscapes_formato_generico_e_max_images(tmp_path, cmap_cityscapes):
     assert next(adattatore.samples()).image_id == "a_000000_000001"
 
 
+CITYSCAPES = RADICE / "data" / "cityscapes"
+
+
+@pytest.mark.skipif(
+    not (CITYSCAPES / "leftImg8bit_foggy" / "val").is_dir(), reason=f"Foggy Cityscapes non estratto in {CITYSCAPES}"
+)
+def test_foggy_cityscapes_vero():
+    """Dati veri: 500 immagini di validazione per ogni beta, tutte con l'annotazione."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    for beta in FOGGY_BETAS:
+        adattatore = FoggyCityscapesAdapter(
+            CITYSCAPES / "leftImg8bit_foggy", CITYSCAPES / "gtFine", beta=beta, class_map=cmap
+        )
+        assert len(adattatore) == 500
+    campione = next(adattatore.samples())
+    assert campione.image.shape == (1024, 2048, 3)
+    assert campione.ground_truth
+
+
 def test_tabella_cityscapes_copre_le_istanze():
     from boss_bench.data.adapters.cityscapes import INSTANCE_CLASSES
 

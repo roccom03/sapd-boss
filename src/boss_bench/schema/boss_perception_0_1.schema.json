@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "boss.perception/0.1",
+  "description": "Un record del formato boss.perception/0.1 (JSON Lines, UTF-8, un record per riga). Il campo record indica il tipo: run (metadati di un'esecuzione), prediction (rilevamenti su un'immagine in una condizione), metric (valore di una metrica in una condizione).",
+  "type": "object",
+  "required": ["schema", "record"],
+  "properties": {
+    "schema": {"const": "boss.perception/0.1"},
+    "record": {"enum": ["run", "prediction", "metric"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"record": {"const": "run"}}, "required": ["record"]}, "then": {"$ref": "#/$defs/run"}},
+    {"if": {"properties": {"record": {"const": "prediction"}}, "required": ["record"]}, "then": {"$ref": "#/$defs/prediction"}},
+    {"if": {"properties": {"record": {"const": "metric"}}, "required": ["record"]}, "then": {"$ref": "#/$defs/metric"}}
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "finite_number": {"type": "number"},
+    "perturbation": {
+      "type": "object",
+      "required": ["name", "severity"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "severity": {"type": "integer", "minimum": 1, "maximum": 5}
+      }
+    },
+    "perturbations": {
+      "description": "Perturbazioni nell'ordine di composizione; lista vuota = riferimento pulito.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/perturbation"}
+    },
+    "detection": {
+      "type": "object",
+      "required": ["box", "label", "score"],
+      "additionalProperties": false,
+      "properties": {
+        "box": {
+          "description": "[x1, y1, x2, y2] in pixel, con x1 <= x2 e y1 <= y2 (controllo fuori dallo schema).",
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/finite_number"}
+        },
+        "label": {"$ref": "#/$defs/text"},
+        "score": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "run": {
+      "description": "Metadati di un'esecuzione (RNF3, RNF6).",
+      "type": "object",
+      "required": [
+        "schema", "record", "run_id", "network", "network_version", "dataset",
+        "dataset_version", "dataset_license", "input_resolution", "runtime",
+        "image_decoding", "warmup_iterations", "seed", "commit", "library_versions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": true,
+        "record": true,
+        "run_id": {"$ref": "#/$defs/text"},
+        "network": {"$ref": "#/$defs/text"},
+        "network_version": {"$ref": "#/$defs/text"},
+        "dataset": {"$ref": "#/$defs/text"},
+        "dataset_version": {"$ref": "#/$defs/text"},
+        "dataset_license": {"$ref": "#/$defs/text"},
+        "input_resolution": {"$ref": "#/$defs/text"},
+        "runtime": {"$ref": "#/$defs/text"},
+        "image_decoding": {"$ref": "#/$defs/text"},
+        "warmup_iterations": {"type": "integer", "minimum": 0},
+        "seed": {"type": "integer", "minimum": 0},
+        "commit": {"$ref": "#/$defs/text"},
+        "library_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"minLength": 1, "pattern": "\\S"},
+          "additionalProperties": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "prediction": {
+      "description": "Rilevamenti di una rete su un'immagine in una condizione.",
+      "type": "object",
+      "required": ["schema", "record", "run_id", "image_id", "perturbations", "detections"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": true,
+        "record": true,
+        "run_id": {"$ref": "#/$defs/text"},
+        "image_id": {"$ref": "#/$defs/text"},
+        "perturbations": {"$ref": "#/$defs/perturbations"},
+        "detections": {"type": "array", "items": {"$ref": "#/$defs/detection"}},
+        "latency_ms": {
+          "description": "Facoltativo (RNF10): tempo in millisecondi per stadio, per esempio {\"inference\": 12.3}.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"minLength": 1, "pattern": "\\S"},
+          "additionalProperties": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "metric": {
+      "description": "Valore di una metrica (MetricResult) in una condizione.",
+      "type": "object",
+      "required": ["schema", "record", "run_id", "perturbations", "name", "library", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": true,
+        "record": true,
+        "run_id": {"$ref": "#/$defs/text"},
+        "perturbations": {"$ref": "#/$defs/perturbations"},
+        "name": {"$ref": "#/$defs/text"},
+        "library": {"$ref": "#/$defs/text"},
+        "value": {"$ref": "#/$defs/finite_number"}
+      }
+    }
+  }
+}

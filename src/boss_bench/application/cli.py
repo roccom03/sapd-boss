@@ -1,4 +1,9 @@
-"""Comando unico del banco (RNF7): ``boss-bench run <esperimenti.yaml>``."""
+"""Comando unico del banco (RNF7).
+
+* ``boss-bench run <esperimenti.yaml>`` esegue gli esperimenti di un file;
+* ``boss-bench reproduce [piano.yaml]`` rigenera tutto: pesi, controllo dei dati,
+  esperimenti del piano e report (:func:`~boss_bench.application.reproduce.reproduce`).
+"""
 
 from __future__ import annotations
 
@@ -9,9 +14,7 @@ from pathlib import Path
 
 from boss_bench.application.commands import BatchRunner, Components, RunLog
 from boss_bench.application.loader import ConfigLoader
-
-#: Nome del registro delle esecuzioni nella cartella dei risultati.
-RUN_LOG_NAME = "run_log.jsonl"
+from boss_bench.application.reproduce import DEFAULT_PLAN, RUN_LOG_NAME, ReportGenerator, reproduce
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -25,6 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("config", type=Path, help="file YAML degli esperimenti, per esempio configs/experiments/esempio.yaml")
     run.add_argument("--root", type=Path, default=Path.cwd(), help="radice del repository (predefinita: cartella corrente)")
     run.add_argument("--log", type=Path, help=f"registro delle esecuzioni (predefinito: <output_dir>/{RUN_LOG_NAME})")
+    again = commands.add_parser("reproduce", help="rigenera pesi, esperimenti e report con un solo comando")
+    again.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN, help=f"piano di riproduzione (predefinito: {DEFAULT_PLAN})")
+    again.add_argument("--root", type=Path, default=Path.cwd(), help="radice del repository (predefinita: cartella corrente)")
+    again.add_argument("--max-images", type=int, help="prova ridotta: solo le prime N immagini, risultati in <results_dir>/prova-N/")
+    again.add_argument("--device", help="dispositivo PyTorch per tutti gli esperimenti, per esempio cuda")
+    again.add_argument("--skip-report", action="store_true", help="si ferma dopo gli esperimenti, senza generare il report")
     return parser
 
 
@@ -51,6 +60,16 @@ def run_experiments(config: Path, root: Path, log: Path | None = None, component
     return runner.run_all()
 
 
+def report_generator() -> ReportGenerator | None:
+    """Restituisce il generatore del report del livello di uscita, se è collegato.
+
+    Returns:
+        ``None`` finché il livello di uscita non offre un generatore: in quel caso
+        ``reproduce`` si ferma, a meno di ``--skip-report``.
+    """
+    return None
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Punto d'ingresso di ``boss-bench``.
 
@@ -64,7 +83,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     root = args.root.resolve()
-    records = run_experiments(args.config, root, args.log)
+    if args.command == "reproduce":
+        result = reproduce(
+            args.plan, root, report_generator=report_generator(), skip_report=args.skip_report,
+            max_images=args.max_images, device=args.device,
+        )
+        records = list(result.records)
+        print(f"registro delle esecuzioni: {result.log_path}")
+        for path in result.report_paths:
+            print(f"report: {path}")
+    else:
+        records = run_experiments(args.config, root, args.log)
     for record in records:
         print(f"{record.run_id}: {record.results_path} (commit {record.commit[:12]}, configurazione {record.config_hash[:12]})")
     return 0

@@ -1,0 +1,51 @@
+# Dataset del banco: nome usato negli esperimenti -> tipo di adattatore e parametri.
+# I percorsi sono relativi alla radice del repository; i dati vanno scaricati ed estratti
+# come indicato nel README (link e SHA-256), perché data/ resta fuori da git.
+
+# Dataset puliti, da perturbare.
+coco_val2017:
+  adapter: coco
+  annotations: data/coco/annotations/instances_val2017.json
+  images_dir: data/coco/val2017
+  version: val2017
+  license: "COCO: annotazioni CC BY 4.0, immagini Flickr con licenze proprie"
+homeobjects_val:
+  adapter: homeobjects
+  root: data/homeobjects-3K
+  split: val
+
+# Dataset a condizioni reali avverse.
+foggy_cityscapes_beta0.005:
+  adapter: foggy_cityscapes
+  images_root: data/cityscapes/leftImg8bit_foggy
+  gt_root: data/cityscapes/gtFine
+  beta: "0.005"
+foggy_cityscapes_beta0.01:
+  adapter: foggy_cityscapes
+  images_root: data/cityscapes/leftImg8bit_foggy
+  gt_root: data/cityscapes/gtFine
+  beta: "0.01"
+foggy_cityscapes_beta0.02:
+  adapter: foggy_cityscapes
+  images_root: data/cityscapes/leftImg8bit_foggy
+  gt_root: data/cityscapes/gtFine
+  beta: "0.02"
+bdd100k_rainy:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [rainy]
+bdd100k_snowy:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [snowy]
+bdd100k_night:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  time_of_day: [night]
+exdark_test:
+  adapter: exdark
+  root: data/exdark
+  split: test

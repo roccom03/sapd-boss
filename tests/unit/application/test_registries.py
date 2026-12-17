@@ -1,0 +1,102 @@
+"""Test dei registri a plug-in di dataset e reti (RNF4, RNF8)."""
+
+import pytest
+
+from boss_bench.application import DatasetRegistry, DetectorRegistry, PluginRegistry, UnknownComponentError
+from boss_bench.application.commands import Components
+from boss_bench.data.adapters import CocoAdapter, ExDarkAdapter
+from boss_bench.domain.detectors import WeightsError
+
+from .finti import CMAP, RADICE, DatasetFinto, componenti
+
+
+def test_plugin_registry():
+    registro = PluginRegistry("cosa")
+    registro.register("b", int)
+    registro.register("a", str)
+    assert registro.names() == ["a", "b"]
+    assert registro.get("a") is str
+    with pytest.raises(ValueError, match="già registrato"):
+        registro.register("a", float)
+    with pytest.raises(ValueError, match="non valido"):
+        registro.register(" ", float)
+    with pytest.raises(ValueError, match="chiamabile"):
+        registro.register("c", 3)
+    with pytest.raises(UnknownComponentError, match="cosa 'z' sconosciuto"):
+        registro.get("z")
+
+
+def test_dataset_registrato_da_fuori_e_max_images():
+    datasets = componenti().datasets
+    assert isinstance(datasets.create("finto"), DatasetFinto)
+    assert len(list(datasets.create("finto", max_images=2).samples())) == 2
+    with pytest.raises(UnknownComponentError, match="non definito"):
+        datasets.create("manca")
+
+
+def test_dataset_percorsi_relativi_alla_radice(tmp_path):
+    ricevuti = {}
+
+    def fabbrica(**kwargs):
+        ricevuti.update(kwargs)
+        return "ok"
+
+    registro = DatasetRegistry(
+        {"d": {"adapter": "f", "images_root": "a/b", "annotations": "c.json", "split": "val", "weather": ["rainy"]}},
+        CMAP, tmp_path,
+    )
+    registro.adapters.register("f", fabbrica)
+    registro.create("d")
+    assert ricevuti["images_root"] == tmp_path / "a" / "b"
+    assert ricevuti["annotations"] == tmp_path / "c.json"
+    assert (ricevuti["split"], ricevuti["weather"]) == ("val", ["rainy"])
+    assert ricevuti["class_map"] is CMAP
+
+
+def test_dataset_senza_adapter_o_con_tipo_ignoto():
+    registro = DatasetRegistry({"d": {"root": "x"}, "e": {"adapter": "boh"}}, CMAP, RADICE)
+    with pytest.raises(ValueError, match="adapter"):
+        registro.create("d")
+    with pytest.raises(UnknownComponentError, match="boh"):
+        registro.create("e")
+    assert {"coco", "homeobjects", "foggy_cityscapes", "bdd100k", "exdark"} <= set(registro.adapters.names())
+    assert registro.adapters.get("coco") is CocoAdapter and registro.adapters.get("exdark") is ExDarkAdapter
+
+
+def test_rete_registrata_da_fuori_ed_errori():
+    reti = componenti().detectors
+    assert reti.create("finta").network == "finta"
+    with pytest.raises(UnknownComponentError, match="non definita"):
+        reti.create("manca")
+    incompleta = DetectorRegistry({"r": {"library": "torchvision"}}, CMAP, RADICE)
+    with pytest.raises(ValueError, match="file"):
+        incompleta.create("r")
+
+
+def test_pesi_con_hash_sbagliato(tmp_path):
+    (tmp_path / "pesi.pt").write_bytes(b"non sono pesi")
+    reti = DetectorRegistry({"r": {"library": "ultralytics", "file": "pesi.pt", "sha256": "0" * 64}}, CMAP, tmp_path)
+    with pytest.raises(WeightsError):
+        reti.create("r")
+
+
+def test_file_di_definizioni(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        DatasetRegistry.from_file(tmp_path / "manca.yaml", CMAP, tmp_path)
+    (tmp_path / "vuoto.yaml").write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="non vuoto"):
+        DetectorRegistry.from_file(tmp_path / "vuoto.yaml", CMAP, tmp_path)
+    (tmp_path / "lista.yaml").write_text("a: [1]\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="dizionario"):
+        DatasetRegistry.from_file(tmp_path / "lista.yaml", CMAP, tmp_path)
+
+
+def test_configurazione_del_repository():
+    """Le definizioni vere: quattro reti e i dataset del banco, con tabelle coerenti."""
+    componenti_veri = Components.from_directory(RADICE)
+    assert componenti_veri.detectors.names() == ["faster_rcnn", "ssdlite", "yolo11n", "yolov8n"]
+    assert {"coco_val2017", "homeobjects_val", "exdark_test", "bdd100k_rainy", "foggy_cityscapes_beta0.02"} <= set(
+        componenti_veri.datasets.names()
+    )
+    for nome in componenti_veri.datasets.names():
+        assert componenti_veri.datasets.definitions[nome]["adapter"] in componenti_veri.datasets.adapters.names()

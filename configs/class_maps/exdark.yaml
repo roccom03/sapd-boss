@@ -1,0 +1,17 @@
+# Le 12 classi di ExDark (nomi dei file bbGt) verso lo spazio comune, per ora uguale ai nomi
+# COCO (provvisorio). Tutte hanno un equivalente COCO.
+source: exdark
+classes:
+  "Bicycle": "bicycle"
+  "Boat": "boat"
+  "Bottle": "bottle"
+  "Bus": "bus"
+  "Car": "car"
+  "Cat": "cat"
+  "Chair": "chair"
+  "Cup": "cup"
+  "Dog": "dog"
+  "Motorbike": "motorcycle"
+  "People": "person"
+  # In COCO il tavolo è "dining table": ExDark annota anche tavoli non da pranzo.
+  "Table": "dining table"

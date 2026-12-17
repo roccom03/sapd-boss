@@ -577,3 +577,213 @@ def test_tabella_bdd100k_copre_le_categorie_con_riquadro():
     assert set(cmap.labels("bdd100k")) == {
         "person", "rider", "car", "truck", "bus", "train", "motor", "bike", "traffic light", "traffic sign",
     }
+
+
+# --- ExDark ------------------------------------------------------------------------------
+
+from boss_bench.data.adapters import (  # noqa: E402
+    EXDARK_CLASSES,
+    EXDARK_LIGHTING,
+    ExDarkAdapter,
+    boxes_from_bbgt,
+    read_image_list,
+)
+
+EXDARK = RADICE / "data" / "exdark"
+_BBGT = "% bbGt version=3\n"
+
+
+def _riga_bbgt(classe, l, t, w, h, ign=0):
+    return f"{classe} {l} {t} {w} {h} 0 0 0 0 0 {ign} 0\n"
+
+
+@pytest.fixture
+def cmap_exdark() -> ClassMap:
+    return ClassMap({"exdark": {"People": "person", "Car": "car", "Table": None}})
+
+
+def _exdark(tmp_path, file: dict, lista: str | None = None) -> Path:
+    """``file``: ``{"Classe/nome immagine": (testo bbGt o None, (larghezza, altezza))}``."""
+    for relativo, (testo, dimensioni) in file.items():
+        _immagine(tmp_path / "ExDark" / relativo, *dimensioni)
+        if testo is not None:
+            annotazione = tmp_path / "ExDark_Annno" / f"{relativo}.txt"
+            annotazione.parent.mkdir(parents=True, exist_ok=True)
+            annotazione.write_text(testo, encoding="utf-8")
+    (tmp_path / "ExDark_Annno").mkdir(exist_ok=True)
+    if lista is not None:
+        (tmp_path / "imageclasslist.txt").write_text(
+            "Name | Class | Light | In/Out | Train/Val/Test\r\n" + lista, encoding="utf-8"
+        )
+    return tmp_path
+
+
+def test_boxes_from_bbgt():
+    testo = _BBGT + _riga_bbgt("People", 1, 2, 3, 4) + "\r\n" + _riga_bbgt("Car", 0, 0, 10, 5)
+    assert boxes_from_bbgt(testo.replace("\n", "\r\n")) == [
+        ((1.0, 2.0, 4.0, 6.0), "People"), ((0.0, 0.0, 10.0, 5.0), "Car"),
+    ]
+    assert boxes_from_bbgt(_BBGT) == []
+
+
+@pytest.mark.parametrize(
+    "testo, messaggio",
+    [
+        ("", "intestazione"),
+        (_riga_bbgt("Car", 0, 0, 1, 1), "intestazione"),
+        (_BBGT + "Car 0 0 1 1\n", "12 campi"),
+        (_BBGT + "Car 0 0 x 1 0 0 0 0 0 0 0\n", "numero non valido"),
+        (_BBGT + _riga_bbgt("Car", 0, 0, 0, 1), "non positiva"),
+        (_BBGT + _riga_bbgt("Car", 0, 0, 1, 1, ign=1), "ign"),
+    ],
+)
+def test_boxes_from_bbgt_errori(testo, messaggio):
+    with pytest.raises(SchemaValidationError, match=messaggio):
+        boxes_from_bbgt(testo, "a.txt")
+
+
+def test_exdark_conversione_ordine_maiuscole_taglio_e_vuoti(tmp_path, cmap_exdark):
+    radice = _exdark(tmp_path, {
+        "People/b_2.jpg": (_BBGT + _riga_bbgt("People", 1, 2, 3, 4) + _riga_bbgt("Table", 0, 0, 5, 5), (40, 20)),
+        "Car/a_1.JPG": (None, (40, 20)),
+        "People/c_3.png": (_BBGT, (40, 20)),
+        "Car/d_4.jpg": (_BBGT + _riga_bbgt("Car", -2, 15, 50, 10), (40, 20)),
+    })
+    (radice / "ExDark_Annno" / "Car").mkdir(exist_ok=True)
+    (radice / "ExDark_Annno" / "Car" / "a_1.jpg.txt").write_text(_BBGT + _riga_bbgt("Car", 0, 0, 4, 4))
+    adattatore = ExDarkAdapter(radice, class_map=cmap_exdark)
+    assert len(adattatore) == 3
+    assert adattatore.empty_annotations == ["c_3"]
+    assert adattatore.clipped_boxes == 1
+    campioni = list(adattatore.samples())
+    assert [c.image_id for c in campioni] == ["a_1", "b_2", "d_4"]
+    assert [d.box for d in campioni[1].ground_truth] == [(1.0, 2.0, 4.0, 6.0)]  # Table esclusa
+    assert campioni[2].ground_truth[0].box == (0.0, 15.0, 40.0, 20.0)
+    assert campioni[2].ground_truth[0].label == "car"
+    assert all(d.score == GROUND_TRUTH_SCORE for c in campioni for d in c.ground_truth)
+    assert (adattatore.name, adattatore.class_source) == ("exdark", "exdark")
+    assert adattatore.version == "ExDark.zip (2022), tutte le immagini"
+
+
+def _exdark_con_lista(tmp_path):
+    righe = _riga_bbgt("People", 0, 0, 4, 4)
+    return _exdark(
+        tmp_path,
+        {f"People/{n}.jpg": (_BBGT + righe, (40, 20)) for n in ("a", "b", "c")},
+        lista="a.jpg 11 1 1 1\r\nB.JPG 11 2 2 3\r\nc.jpg 11 1 2 3\r\n",
+    )
+
+
+def test_exdark_filtri(tmp_path, cmap_exdark):
+    radice = _exdark_con_lista(tmp_path)
+    prova = lambda **k: [i for i, _, _ in ExDarkAdapter(radice, class_map=cmap_exdark, **k)._items]
+    assert prova(split="test") == ["b", "c"]
+    assert prova(lighting={"low"}) == ["a", "c"]
+    assert prova(split="test", lighting={"low"}) == ["c"]
+    assert prova(max_images=2) == ["a", "b"]
+    assert ExDarkAdapter(radice, class_map=cmap_exdark, split="test", lighting={"low"}).version == (
+        "ExDark.zip (2022), test, lighting=low"
+    )
+    with pytest.raises(FileNotFoundError, match="supera il filtro"):
+        ExDarkAdapter(radice, class_map=cmap_exdark, split="val")
+
+
+@pytest.mark.parametrize(
+    "argomenti, messaggio",
+    [
+        ({"split": "prova"}, "split sconosciuto"),
+        ({"lighting": "low"}, "insieme"),
+        ({"lighting": set()}, "vuoto"),
+        ({"lighting": {"buio"}}, "sconosciuti"),
+        ({"max_images": 0}, "positivo"),
+    ],
+)
+def test_exdark_argomenti_non_validi(tmp_path, cmap_exdark, argomenti, messaggio):
+    with pytest.raises(ValueError, match=messaggio):
+        ExDarkAdapter(_exdark_con_lista(tmp_path), class_map=cmap_exdark, **argomenti)
+
+
+def test_exdark_lista_mancante_o_incompleta(tmp_path, cmap_exdark):
+    radice = _exdark_con_lista(tmp_path)
+    with pytest.raises(FileNotFoundError, match="lista"):
+        ExDarkAdapter(radice, class_map=cmap_exdark, split="test", image_list=tmp_path / "manca.txt")
+    (radice / "imageclasslist.txt").write_text("Name\na.jpg 11 1 1 1\n")
+    with pytest.raises(SchemaValidationError, match="non è nella lista"):
+        ExDarkAdapter(radice, class_map=cmap_exdark, split="train")
+
+
+@pytest.mark.parametrize(
+    "righe, messaggio",
+    [
+        ("a.jpg 11 1 1\n", "riga non valida"),
+        ("a.jpg 13 1 1 1\n", "riga non valida"),
+        ("a.jpg 11 0 1 1\n", "riga non valida"),
+        ("a.jpg 11 1 1 4\n", "riga non valida"),
+        ("a.jpg 11 1 1 1\nA.JPG 11 1 1 1\n", "ripetuta"),
+    ],
+)
+def test_read_image_list_errori(tmp_path, righe, messaggio):
+    (tmp_path / "l.txt").write_text("Name\n" + righe)
+    with pytest.raises(SchemaValidationError, match=messaggio):
+        read_image_list(tmp_path / "l.txt")
+
+
+def test_read_image_list(tmp_path):
+    (tmp_path / "l.txt").write_text("Name\nA.JPG 12 10 2 2\n\n")
+    assert read_image_list(tmp_path / "l.txt") == {
+        "a.jpg": {"class": "Table", "lighting": "twilight", "place": "outdoor", "split": "val"}
+    }
+
+
+def test_exdark_file_mancanti(tmp_path, cmap_exdark):
+    with pytest.raises(FileNotFoundError, match="cartella"):
+        ExDarkAdapter(tmp_path, class_map=cmap_exdark)
+    radice = _exdark(tmp_path, {"Car/a.jpg": (_BBGT + _riga_bbgt("Car", 0, 0, 2, 2), (40, 20))})
+    (radice / "ExDark_Annno" / "Car" / "z.jpg.txt").write_text(_BBGT)
+    with pytest.raises(FileNotFoundError, match="immagine dell'annotazione"):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+    (radice / "ExDark_Annno" / "Car" / "z.jpg.txt").unlink()
+    _immagine(radice / "ExDark" / "Car" / "y.jpg")
+    with pytest.raises(FileNotFoundError, match="senza annotazione"):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+    assert len(ExDarkAdapter(radice, class_map=cmap_exdark, max_images=1)) == 1
+
+
+def test_exdark_nomi_ripetuti(tmp_path, cmap_exdark):
+    righe = _BBGT + _riga_bbgt("Car", 0, 0, 2, 2)
+    radice = _exdark(tmp_path, {"Car/a.jpg": (righe, (40, 20)), "People/a.png": (righe, (40, 20))})
+    with pytest.raises(SchemaValidationError, match="ripetuto"):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+    _immagine(radice / "ExDark" / "Car" / "A.JPG")
+    with pytest.raises(SchemaValidationError, match="maiuscole"):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+
+
+def test_exdark_classe_non_mappata_e_riquadro_fuori(tmp_path, cmap_exdark):
+    radice = _exdark(tmp_path, {"Car/a.jpg": (_BBGT + _riga_bbgt("Dog", 0, 0, 2, 2), (40, 20))})
+    with pytest.raises(UnmappedClassError):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+    (radice / "ExDark_Annno" / "Car" / "a.jpg.txt").write_text(_BBGT + _riga_bbgt("Car", 45, 0, 2, 2))
+    with pytest.raises(SchemaValidationError, match="fuori dall'immagine"):
+        ExDarkAdapter(radice, class_map=cmap_exdark)
+
+
+def test_tabella_exdark_copre_le_classi():
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    assert set(cmap.labels("exdark")) == set(EXDARK_CLASSES)
+    assert len(EXDARK_LIGHTING) == 10
+
+
+@pytest.mark.skipif(not (EXDARK / "ExDark").is_dir(), reason=f"ExDark non estratto in {EXDARK}")
+def test_exdark_vero():
+    """Dati veri: 7363 immagini, una con annotazione vuota; 50 riquadri escono dal bordo."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    tutte = ExDarkAdapter(EXDARK, class_map=cmap)
+    assert len(tutte) == 7362
+    assert tutte.empty_annotations == ["2015_05894"]
+    assert tutte.clipped_boxes == 50
+    if (EXDARK / "imageclasslist.txt").is_file():
+        assert len(ExDarkAdapter(EXDARK, class_map=cmap, split="test")) == 2563
+    campione = next(ExDarkAdapter(EXDARK, class_map=cmap, max_images=1).samples())
+    assert campione.image_id == "2015_00001"
+    assert campione.image.dtype == np.uint8 and campione.image.shape[2] == 3

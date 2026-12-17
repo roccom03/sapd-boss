@@ -1,0 +1,20 @@
+# HomeObjects-3K (validazione, 403 immagini) con le sette perturbazioni sintetiche, ciascuna
+# da sola alle cinque intensità: 35 condizioni più il riferimento pulito, per quattro reti.
+# Le combinazioni di perturbazioni restano fuori da questa serie.
+# Il richiamo sugli oggetti piccoli si basa su soli 19 riquadri (conteggio del 17/12): va
+# letto con cautela.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [homeobjects_val]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+perturbations:
+  - {name: rain, severities: [1, 2, 3, 4, 5]}
+  - {name: fog, severities: [1, 2, 3, 4, 5]}
+  - {name: darkness, severities: [1, 2, 3, 4, 5]}
+  - {name: backlight, severities: [1, 2, 3, 4, 5]}
+  - {name: motion_blur, severities: [1, 2, 3, 4, 5]}
+  - {name: gaussian_noise, severities: [1, 2, 3, 4, 5]}
+  - {name: jpeg_compression, severities: [1, 2, 3, 4, 5]}
+warmup_iterations: 10
+device: cpu
+output_dir: results/homeobjects_perturbate

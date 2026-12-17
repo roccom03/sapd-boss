@@ -2,7 +2,7 @@
 
 Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento di oggetti con pioggia, nebbia, buio, controluce, sfocatura, rumore e compressione JPEG. Progetto del corso SAPD, gruppo 11.
 
-Il banco confronta tre reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
+Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
 > Stato: in sviluppo. È pronto il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione); livello dati, reti, perturbazioni, metriche e report sono in lavorazione.
 
@@ -81,6 +81,7 @@ Dataset e pesi sono troppo grandi per git: vanno messi in `data/` e `weights/`, 
 | Faster R-CNN (torchvision) | pesi | da aggiungere | da aggiungere |
 | SSDlite (torchvision) | pesi | da aggiungere | da aggiungere |
 | YOLOv8n (Ultralytics) | pesi | da aggiungere | da aggiungere |
+| YOLO11n (Ultralytics) | pesi | da aggiungere | da aggiungere |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.
 

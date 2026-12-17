@@ -90,7 +90,7 @@ python scripts/scarica_pesi.py
 | Dataset | Link | SHA-256 |
 |---|---|---|
 | COCO | da aggiungere | da aggiungere |
-| HomeObjects-3K | da aggiungere | da aggiungere |
+| HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
 | ACDC | da aggiungere | da aggiungere |
 | Foggy Cityscapes | da aggiungere | da aggiungere |
 | BDD100K | da aggiungere | da aggiungere |

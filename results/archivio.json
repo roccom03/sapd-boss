@@ -1288,6 +1288,62 @@
         "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
       ],
       "archivio": "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl": {
+      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
+      "sha256": "e3abd41f026080c0fbd6e219ebca04e52665c30395b6efce74fa77b5b2ded0a9",
+      "byte": 31900785,
+      "record": {
+        "metric": 216,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "d1ec467d635044c42fc3803f9014f70a505fdb9d"
+      ],
+      "archivio": "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl": {
+      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
+      "sha256": "7a2b6f253f21f568cb655fe2bc9d991fd8d35a30307b8f0eabaf6ef47240ac36",
+      "byte": 237364193,
+      "record": {
+        "metric": 216,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl": {
+      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
+      "sha256": "205ee8e732df9cc8dda05db44e3fb7018e7bf15d59dcca4d8fc88144b2763131",
+      "byte": 28780188,
+      "record": {
+        "metric": 216,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl": {
+      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
+      "sha256": "2b416b8e2d6bfb7b28e36ea9d43bd6d740ca992da47d7103435cf74f8987cd0d",
+      "byte": 27923600,
+      "record": {
+        "metric": 216,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl.gz"
     }
   }
 }

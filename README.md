@@ -125,6 +125,8 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
+I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-17`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-17) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release.
+
 ## Dataset e pesi
 
 Dataset e pesi sono troppo grandi per git: vanno in `data/` e `weights/`, che il repository ignora.

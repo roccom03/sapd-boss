@@ -1,0 +1,17 @@
+# HomeObjects-3K (12 classi) verso lo spazio comune, per ora uguale ai nomi COCO (provvisorio).
+# null = classe senza equivalente COCO: i riquadri si scartano, perché le reti pre-addestrate
+# su COCO non possono riconoscerla.
+source: homeobjects
+classes:
+  "bed": "bed"
+  "sofa": "couch"
+  "chair": "chair"
+  "table": "dining table"
+  "lamp": null
+  "tv": "tv"
+  "laptop": "laptop"
+  "wardrobe": null
+  "window": null
+  "door": null
+  "potted plant": "potted plant"
+  "photo frame": null

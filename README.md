@@ -4,7 +4,7 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 
 Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
-> Stato: in sviluppo. È pronto il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione); livello dati, reti, perturbazioni, metriche e report sono in lavorazione.
+> Stato: in sviluppo. Sono pronti il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione), la tabella delle classi e le quattro reti di rilevamento; adattatori dei dataset, perturbazioni, metriche, pipeline e report sono in lavorazione.
 
 ## Struttura
 
@@ -68,27 +68,49 @@ Le pagine finiscono in `docs/api/_build/html/index.html`.
 
 ## Dataset e pesi
 
-Dataset e pesi sono troppo grandi per git: vanno messi in `data/` e `weights/`, che il repository ignora. Per ciascuno serviranno link di download e hash SHA-256 per verificare il file.
+Dataset e pesi sono troppo grandi per git: vanno in `data/` e `weights/`, che il repository ignora.
 
-| Risorsa | Tipo | Link | SHA-256 |
+### Pesi delle reti
+
+Link e hash SHA-256 sono in `configs/weights.yaml`. Questo comando scarica i file mancanti in `weights/` e verifica l'hash di tutti; se un hash non coincide si ferma con un errore:
+
+```bash
+python scripts/scarica_pesi.py
+```
+
+| Rete | File | Link | SHA-256 |
 |---|---|---|---|
-| COCO | dataset | da aggiungere | da aggiungere |
-| HomeObjects-3K | dataset | da aggiungere | da aggiungere |
-| ACDC | dataset | da aggiungere | da aggiungere |
-| Foggy Cityscapes | dataset | da aggiungere | da aggiungere |
-| BDD100K | dataset | da aggiungere | da aggiungere |
-| ExDark | dataset | da aggiungere | da aggiungere |
-| Faster R-CNN (torchvision) | pesi | da aggiungere | da aggiungere |
-| SSDlite (torchvision) | pesi | da aggiungere | da aggiungere |
-| YOLOv8n (Ultralytics) | pesi | da aggiungere | da aggiungere |
-| YOLO11n (Ultralytics) | pesi | da aggiungere | da aggiungere |
+| Faster R-CNN MobileNetV3-Large 320 FPN (torchvision) | `fasterrcnn_mobilenet_v3_large_320_fpn-907ea3f9.pth` | [download.pytorch.org](https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_320_fpn-907ea3f9.pth) | `907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5` |
+| SSDlite320 MobileNetV3-Large (torchvision) | `ssdlite320_mobilenet_v3_large_coco-a79551df.pth` | [download.pytorch.org](https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth) | `a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2` |
+| YOLOv8n (Ultralytics) | `yolov8n.pt` | [GitHub ultralytics/assets v8.4.0](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8n.pt) | `f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36` |
+| YOLO11n (Ultralytics) | `yolo11n.pt` | [GitHub ultralytics/assets v8.4.0](https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt) | `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` |
+
+### Dataset
+
+| Dataset | Link | SHA-256 |
+|---|---|---|
+| COCO: annotazioni `annotations_trainval2017.zip` (da estrarre `annotations/instances_val2017.json` in `data/coco/`) | [cocodataset.org](http://images.cocodataset.org/annotations/annotations_trainval2017.zip) | `113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268` |
+| COCO: immagini `val2017.zip` (da estrarre in `data/coco/`, cartella `val2017/`) | [cocodataset.org](http://images.cocodataset.org/zips/val2017.zip) | `4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05` |
+| HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
+| ACDC | da aggiungere | da aggiungere |
+| Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
+| Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` (da estrarre `leftImg8bit_foggy/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | `08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1` |
+| BDD100K: etichette `bdd100k_labels.zip` (2018; da estrarre `100k/val/` in `data/bdd100k/labels/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_labels.zip), dal portale http://bdd-data.berkeley.edu/ (serve un account) | `7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a` |
+| BDD100K: immagini `bdd100k_images_100k.zip` (da estrarre `100k/val/` in `data/bdd100k/images/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | `afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784` |
+| ExDark: immagini `ExDark.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark/`) | [Google Drive](https://drive.google.com/file/d/1BHmPgu8EsHoFDDkMGLVoXIlCth2dW6Yx/view), dal [repository ufficiale](https://github.com/cs-chan/Exclusively-Dark-Image-Dataset) | `2d21a1edc004603ef36635e08c5e5aa5b4f41b95863b083883f41ad1dd116779` |
+| ExDark: annotazioni `ExDark_groundtruth.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark_Annno/`) | [Google Drive](https://drive.google.com/file/d/1P3iO3UYn7KoBi5jiUkogJq96N6maZS1i/view) | `37e535b71d2e43942f6dbaad1925dd325aff9873b83b498f823f20c375b7d35d` |
+| ExDark: suddivisioni e illuminazione `imageclasslist.txt` (in `data/exdark/`) | [GitHub, commit 8709ac6](https://raw.githubusercontent.com/cs-chan/Exclusively-Dark-Image-Dataset/8709ac68e386a70067903e932c3e8450a5eb2060/Groundtruth/imageclasslist.txt) | `57eb0a9a7f567f6edbff14d6bb7b65106c55edcde51c02515d4a43f83945a1ad` |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.
+
+Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.
 
 ## Licenze
 
 - **Codice del progetto**: licenza da decidere.
 - **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository.
+- **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
+- **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **Altri dataset e pesi**: licenze da riportare nei datasheet.
 - **Dipendenze principali**, come dichiarato dai pacchetti installati: Ultralytics AGPL-3.0, PyTorch e torchmetrics Apache-2.0, torchvision BSD, pycocotools FreeBSD, imagecorruptions Apache. La licenza AGPL-3.0 di Ultralytics va tenuta presente nella scelta della licenza del codice.
 

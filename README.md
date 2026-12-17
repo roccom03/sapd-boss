@@ -111,7 +111,7 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) ed ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli); gli esperimenti sui dataset perturbati (COCO, HomeObjects-3K) si aggiungono al piano.
+*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) , ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`configs/experiments/bdd100k_fattori.yaml`) e HomeObjects-3K con le sette perturbazioni alle cinque intensità (`configs/experiments/homeobjects_perturbate.yaml`); COCO perturbato si aggiunge al piano.
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 

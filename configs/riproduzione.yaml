@@ -6,4 +6,5 @@ report_dir: results/report
 experiments:
   - configs/experiments/reali.yaml
   - configs/experiments/exdark_luce.yaml
+  - configs/experiments/bdd100k_fattori.yaml
   - configs/experiments/homeobjects_perturbate.yaml

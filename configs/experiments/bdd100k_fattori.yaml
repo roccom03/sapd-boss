@@ -1,0 +1,12 @@
+# BDD100K (validazione) con un fattore alla volta, quattro reti: riferimento di giorno con
+# tempo sereno (1764 immagini), pioggia di giorno (396), neve di giorno (422) e notte serena
+# (3274), conteggi del 17/12 sugli attributi weather e timeofday. Il confronto con il
+# riferimento misura il calo dovuto a una sola condizione reale.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [bdd100k_clear_day, bdd100k_rainy_day, bdd100k_snowy_day, bdd100k_clear_night]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+perturbations: []
+warmup_iterations: 10
+device: cpu
+output_dir: results/bdd100k_fattori

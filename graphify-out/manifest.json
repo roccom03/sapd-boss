@@ -210,10 +210,10 @@
     "semantic_hash": "648438fba38a3f963d0d60fa5e9879c9"
   },
   "src/boss_bench/data/adapters/base.py": {
-    "mtime": 1797524364.1679204,
-    "seen": 1797524368.6913989,
-    "ast_hash": "257baea96ed9f4e5dbc69c9bddeb4d4d",
-    "semantic_hash": "257baea96ed9f4e5dbc69c9bddeb4d4d"
+    "mtime": 1797524821.417176,
+    "seen": 1797524950.5021207,
+    "ast_hash": "557740882417b27c1615903b78974125",
+    "semantic_hash": ""
   },
   "src/boss_bench/data/adapters/coco.py": {
     "mtime": 1797524364.1684425,
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "src/boss_bench/application/pipeline.py": {
-    "mtime": 1797524364.1675243,
-    "seen": 1797524368.6913912,
-    "ast_hash": "019a267e2ceaba259cf28d8129ac635a",
+    "mtime": 1797524821.4182084,
+    "seen": 1797524950.5021074,
+    "ast_hash": "7c78c192987c733e5d75a88c6c5e9890",
     "semantic_hash": ""
   },
   "src/boss_bench/application/registries.py": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "tests/unit/application/test_pipeline_commands.py": {
-    "mtime": 1797524364.169945,
-    "seen": 1797524368.691477,
-    "ast_hash": "2be9f9b7f9c374e1734915a11862a22c",
+    "mtime": 1797524924.4413033,
+    "seen": 1797524950.502201,
+    "ast_hash": "7a6d417836fb994bd9f417443e05fe0d",
     "semantic_hash": ""
   },
   "tests/unit/application/test_registries.py": {

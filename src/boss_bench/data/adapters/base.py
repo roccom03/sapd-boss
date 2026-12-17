@@ -78,6 +78,18 @@ class DatasetAdapter(ABC):
         self.class_source = class_source or name
         class_map.labels(self.class_source)  # errore esplicito subito se la sorgente manca
 
+    @property
+    def annotated_classes(self) -> frozenset[str]:
+        """Etichette comuni che il dataset annota, cioè quelle non escluse nella sua tabella.
+
+        La valutazione confronta le predizioni solo con queste classi: una rete addestrata su
+        COCO che trova una persona in HomeObjects-3K, che non annota persone, non commette
+        un errore (protocollo di valutazione).
+        """
+        source = self.class_source
+        common = (self.class_map.to_common(source, label) for label in self.class_map.labels(source))
+        return frozenset(label for label in common if label is not None)
+
     @abstractmethod
     def samples(self) -> Iterator[Sample]:
         """Restituisce i campioni del dataset, sempre nello stesso ordine.

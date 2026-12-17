@@ -7,8 +7,6 @@ dizionario per predizioni e verità di riferimento.
 """
 from __future__ import annotations
 
-import math
-
 import torch
 from torchmetrics.detection import MeanAveragePrecision
 
@@ -59,9 +57,12 @@ def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]
 
 def _value(result: dict[str, float], key: str) -> float:
     # TorchMetrics usa -1 quando la grandezza non è definita (per esempio nessun oggetto
-    # piccolo): lo rendiamo esplicito come nan invece di riportarlo come numero.
+    # piccolo). Lo schema accetta solo valori finiti e una metrica non calcolabile deve
+    # fermare l'esecuzione con un messaggio esplicito (RNF8), quindi si solleva un errore.
     v = result[key]
-    return math.nan if v == -1.0 else v
+    if v == -1.0:
+        raise ValueError(f"{key} non è definita su questi dati (TorchMetrics ha restituito -1)")
+    return v
 
 
 class MapAt50(Metric):
@@ -109,8 +110,8 @@ class RecallBySize(Metric):
     """Richiamo medio per dimensione degli oggetti (``mar_small``/``mar_medium``/``mar_large``).
 
     È il richiamo medio COCO: mediato sulle soglie di IoU da 0,50 a 0,95 e sulle classi, con
-    al più 100 rilevamenti per immagine. Vale ``nan`` se non ci sono oggetti di quella
-    dimensione.
+    al più 100 rilevamenti per immagine. Se non ci sono oggetti di quella dimensione la
+    metrica non è definita e :meth:`compute` solleva ``ValueError``.
 
     Args:
         size: ``"small"``, ``"medium"`` o ``"large"``.

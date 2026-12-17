@@ -6,10 +6,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "src/boss_bench/_provvisorio.py": {
-    "mtime": 1797501339.1760535,
-    "seen": 1797501666.955801,
-    "ast_hash": "23a02f21d03880a7670f68c87cd56b90",
-    "semantic_hash": "23a02f21d03880a7670f68c87cd56b90"
+    "mtime": 1797512356.287955,
+    "seen": 1797512384.8432014,
+    "ast_hash": "6bf08e67ca520130b89738555f4382b9",
+    "semantic_hash": "6bf08e67ca520130b89738555f4382b9"
   },
   "src/boss_bench/application/__init__.py": {
     "mtime": 1797501126.9062681,
@@ -60,16 +60,16 @@
     "semantic_hash": "cd12334ae0e258521bd1d9acc075b87a"
   },
   "src/boss_bench/domain/metrics/calibration.py": {
-    "mtime": 1797501523.7007601,
-    "seen": 1797501666.9558141,
-    "ast_hash": "37f7ebec76226fad9e9a51f74ffe0766",
-    "semantic_hash": "37f7ebec76226fad9e9a51f74ffe0766"
+    "mtime": 1797512356.2803457,
+    "seen": 1797512384.843219,
+    "ast_hash": "54c0b9433519e0cdfdb8f34d26188302",
+    "semantic_hash": "54c0b9433519e0cdfdb8f34d26188302"
   },
   "src/boss_bench/domain/metrics/coco.py": {
-    "mtime": 1797501789.7084062,
-    "seen": 1797501818.5144823,
-    "ast_hash": "075143ef33a7d5a46296dccbd46e073b",
-    "semantic_hash": "075143ef33a7d5a46296dccbd46e073b"
+    "mtime": 1797512356.2718656,
+    "seen": 1797512384.8432202,
+    "ast_hash": "2512871393eedf0391899abdf8cb62a9",
+    "semantic_hash": "2512871393eedf0391899abdf8cb62a9"
   },
   "src/boss_bench/domain/metrics/registry.py": {
     "mtime": 1797501523.7622309,
@@ -168,10 +168,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "tests/unit/domain/test_metrics.py": {
-    "mtime": 1797501789.7084062,
-    "seen": 1797501818.5145316,
-    "ast_hash": "e511c234d3941fcbca6e36d91baa58f9",
-    "semantic_hash": "e511c234d3941fcbca6e36d91baa58f9"
+    "mtime": 1797512356.290149,
+    "seen": 1797512384.8432436,
+    "ast_hash": "6c82575ca4062d265f7d11f3700edd20",
+    "semantic_hash": "6c82575ca4062d265f7d11f3700edd20"
   },
   "tests/unit/domain/test_perturbations.py": {
     "mtime": 1797501449.182837,

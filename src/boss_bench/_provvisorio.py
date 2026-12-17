@@ -49,7 +49,7 @@ class MetricResult:
     Attributes:
         name: Nome esatto, per esempio ``"mAP@.50"``.
         library: Libreria che calcola il valore, per esempio ``"torchmetrics"``.
-        value: Valore; ``nan`` se la metrica non è definita sui dati (vedi la metrica).
+        value: Valore finito; una metrica non definita solleva un errore invece.
     """
 
     name: str

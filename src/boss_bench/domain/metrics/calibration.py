@@ -12,11 +12,10 @@ Protocollo (da riportare nel documento di protocollo e nel report):
 * **Formula** (Guo et al., 2017): ``ECE = sum_b (n_b / N) * |acc_b - conf_b|``, con ``acc_b``
   frazione di rilevamenti corretti e ``conf_b`` confidenza media nell'intervallo ``b``.
 
-Se non c'è alcun rilevamento l'ECE non è definito e vale ``nan``.
+Se non c'è alcun rilevamento l'ECE non è definito e :meth:`ExpectedCalibrationError.compute`
+solleva ``ValueError`` (RNF8: niente valori speciali al posto di un errore).
 """
 from __future__ import annotations
-
-import math
 
 import numpy as np
 
@@ -82,15 +81,15 @@ class ExpectedCalibrationError(Metric):
             ground_truth: Riquadri di riferimento per immagine.
 
         Returns:
-            ``MetricResult`` con l'ECE in [0, 1], o ``nan`` senza rilevamenti.
+            ``MetricResult`` con l'ECE in [0, 1].
 
         Raises:
-            ValueError: Se una confidenza è fuori da [0, 1].
+            ValueError: Se non c'è alcun rilevamento o una confidenza è fuori da [0, 1].
         """
         check_inputs(predictions, ground_truth)
         pairs = [p for pred, gt in zip(predictions, ground_truth) for p in match_detections(pred, gt, self.iou_threshold)]
         if not pairs:
-            return MetricResult(self.name, self.library, math.nan)
+            raise ValueError(f"{self.name}: nessun rilevamento, l'ECE non è definito")
         conf = np.array([c for c, _ in pairs], dtype=np.float64)
         acc = np.array([ok for _, ok in pairs], dtype=np.float64)
         if conf.min() < 0.0 or conf.max() > 1.0:

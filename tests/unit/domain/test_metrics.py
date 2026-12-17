@@ -42,9 +42,8 @@ def test_map50_and_map50_95_are_different():
     """IoU 0,62 supera le soglie 0,50, 0,55 e 0,60 su dieci: mAP@.50 = 1, mAP@[.5:.95] = 3/10."""
     r50 = MapAt50().compute(PRED_IOU_062, GT_A)
     r = MapAt50_95().compute(PRED_IOU_062, GT_A)
-    assert r50 == MetricResult("mAP@.50", "torchmetrics", pytest.approx(1.0))
-    assert r == MetricResult("mAP@[.5:.95]", "torchmetrics", pytest.approx(0.3))
-    assert r50.name != r.name
+    assert (r50.name, r50.library, r50.value) == ("mAP@.50", "torchmetrics", pytest.approx(1.0))
+    assert (r.name, r.library, r.value) == ("mAP@[.5:.95]", "torchmetrics", pytest.approx(0.3))
 
 
 def test_map50_false_positive_ranked_first():
@@ -70,7 +69,8 @@ def test_map_over_two_images():
 def test_recall_by_size():
     small = RecallBySize("small").compute(PRED_IOU_062, GT_A)
     assert small.name == "AR@[.5:.95]_small" and small.value == pytest.approx(0.3)
-    assert math.isnan(RecallBySize("large").compute(PRED_IOU_062, GT_A).value)
+    with pytest.raises(ValueError, match="mar_large"):
+        RecallBySize("large").compute(PRED_IOU_062, GT_A)  # nessun oggetto grande
     with pytest.raises(ValueError):
         RecallBySize("huge")
 
@@ -97,7 +97,8 @@ def test_ece_by_hand():
 
 def test_ece_perfect_and_undefined():
     assert ExpectedCalibrationError().compute([[det((0, 0, 10, 10), 1.0)]], GT_A).value == pytest.approx(0.0)
-    assert math.isnan(ExpectedCalibrationError().compute([[]], GT_A).value)
+    with pytest.raises(ValueError, match="nessun rilevamento"):
+        ExpectedCalibrationError().compute([[]], GT_A)
     with pytest.raises(ValueError):
         ExpectedCalibrationError().compute([[det((0, 0, 10, 10), 1.5)]], GT_A)
 

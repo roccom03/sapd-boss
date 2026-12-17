@@ -749,11 +749,24 @@ def test_exdark_file_mancanti(tmp_path, cmap_exdark):
     assert len(ExDarkAdapter(radice, class_map=cmap_exdark, max_images=1)) == 1
 
 
+def _distingue_maiuscole(cartella):
+    """Vero se il file system di ``cartella`` distingue i nomi per maiuscole e minuscole."""
+    (cartella / "prova_maiuscole").write_text("")
+    return not (cartella / "PROVA_MAIUSCOLE").exists()
+
+
 def test_exdark_nomi_ripetuti(tmp_path, cmap_exdark):
     righe = _BBGT + _riga_bbgt("Car", 0, 0, 2, 2)
     radice = _exdark(tmp_path, {"Car/a.jpg": (righe, (40, 20)), "People/a.png": (righe, (40, 20))})
     with pytest.raises(SchemaValidationError, match="ripetuto"):
         ExDarkAdapter(radice, class_map=cmap_exdark)
+
+
+def test_exdark_nomi_diversi_solo_per_maiuscole(tmp_path, cmap_exdark):
+    if not _distingue_maiuscole(tmp_path):
+        pytest.skip("il file system non distingue le maiuscole (Windows, macOS): A.JPG sovrascrive a.jpg")
+    righe = _BBGT + _riga_bbgt("Car", 0, 0, 2, 2)
+    radice = _exdark(tmp_path, {"Car/a.jpg": (righe, (40, 20))})
     _immagine(radice / "ExDark" / "Car" / "A.JPG")
     with pytest.raises(SchemaValidationError, match="maiuscole"):
         ExDarkAdapter(radice, class_map=cmap_exdark)

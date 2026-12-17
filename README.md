@@ -92,11 +92,15 @@ python scripts/scarica_pesi.py
 | COCO | da aggiungere | da aggiungere |
 | HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
 | ACDC | da aggiungere | da aggiungere |
-| Foggy Cityscapes | da aggiungere | da aggiungere |
-| BDD100K | da aggiungere | da aggiungere |
+| Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
+| Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | da aggiungere |
+| BDD100K: etichette `bdd100k_labels.zip` (2018; da estrarre `100k/val/` in `data/bdd100k/labels/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_labels.zip), dal portale http://bdd-data.berkeley.edu/ (serve un account) | `7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a` |
+| BDD100K: immagini `bdd100k_images_100k.zip` | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | da aggiungere |
 | ExDark | da aggiungere | da aggiungere |
 
 Le schede complete (versione, licenza, link) saranno in `datasheets/`.
+
+Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.
 
 ## Licenze
 

@@ -1,0 +1,16 @@
+# Categorie di BDD100K con riquadro (etichette 2018 di bdd100k_labels.zip) verso lo spazio
+# comune, per ora uguale ai nomi COCO (provvisorio). null = classe senza equivalente COCO.
+source: bdd100k
+classes:
+  "person": "person"
+  # Come per Cityscapes: in COCO chi va in bici o in moto è etichettato come persona.
+  "rider": "person"
+  "car": "car"
+  "truck": "truck"
+  "bus": "bus"
+  "train": "train"
+  "motor": "motorcycle"
+  "bike": "bicycle"
+  "traffic light": "traffic light"
+  # COCO ha solo "stop sign": gli altri cartelli non avrebbero corrispondenza.
+  "traffic sign": null

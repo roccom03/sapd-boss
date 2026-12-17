@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from boss_bench._provvisorio import MetricResult
+from boss_bench.schema import MetricResult
 from boss_bench.domain.metrics.base import Metric, PerImage
 
 

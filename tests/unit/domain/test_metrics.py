@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from boss_bench._provvisorio import Detection, MetricResult
+from boss_bench.schema import Detection, MetricResult
 from boss_bench.domain.evaluation import Evaluator
 from boss_bench.domain.metrics import (
     REGISTRY,

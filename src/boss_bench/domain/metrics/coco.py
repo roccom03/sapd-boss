@@ -10,7 +10,7 @@ from __future__ import annotations
 import torch
 from torchmetrics.detection import MeanAveragePrecision
 
-from boss_bench._provvisorio import Detection, MetricResult
+from boss_bench.schema import Detection, MetricResult
 from boss_bench.domain.metrics.base import Metric, PerImage, check_inputs
 
 

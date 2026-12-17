@@ -4,7 +4,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
-from boss_bench._provvisorio import Detection, MetricResult
+from boss_bench.schema import Detection, MetricResult
 
 #: Rilevamenti di un insieme di immagini: una lista per immagine, nello stesso ordine
 #: per predizioni e verità di riferimento.

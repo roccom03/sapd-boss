@@ -1,7 +1,7 @@
 """Valutazione: il Context dello Strategy delle metriche."""
 from __future__ import annotations
 
-from boss_bench._provvisorio import MetricResult
+from boss_bench.schema import MetricResult
 from boss_bench.domain.metrics import Metric
 from boss_bench.domain.metrics.base import PerImage
 

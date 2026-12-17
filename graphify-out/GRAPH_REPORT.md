@@ -1,4 +1,4 @@
-# Graph Report - sapd-boss-fix  (2026-12-17)
+# Graph Report - sapd-boss  (2026-12-17)
 
 ## Corpus Check
 - 69 files · ~33,496 words

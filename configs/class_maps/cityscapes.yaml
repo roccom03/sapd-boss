@@ -1,0 +1,15 @@
+# Classi di Cityscapes con istanze (usate anche da Foggy Cityscapes) verso lo spazio comune,
+# per ora uguale ai nomi COCO (provvisorio). null = classe senza equivalente COCO.
+source: cityscapes
+classes:
+  "person": "person"
+  # In COCO chi va in bici o in moto è etichettato come persona.
+  "rider": "person"
+  "car": "car"
+  "truck": "truck"
+  "bus": "bus"
+  "train": "train"
+  "motorcycle": "motorcycle"
+  "bicycle": "bicycle"
+  "caravan": null
+  "trailer": null

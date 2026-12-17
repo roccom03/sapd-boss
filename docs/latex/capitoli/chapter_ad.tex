@@ -361,9 +361,9 @@ Una struttura piatta di moduli renderebbe invece possibili dipendenze circolari,
 Perturbazioni, reti, dataset e metriche sono estensioni registrate per nome e istanziate dalla
   configurazione, un approccio affine allo stile microkernel~\cite{buschmann1996}.
 Il nucleo del banco non conosce le implementazioni concrete.
-Questo soddisfa RNF4:
-il banco deve valutare almeno quattro reti ed eventuali modelli forniti dai referenti,
-  e una nuova rete deve poter entrare senza modificare il codice di valutazione.
+Questo serve a RF5, perché il banco deve valutare almeno quattro reti ed eventuali modelli forniti
+  dai referenti, e soddisfa RNF4, perché una nuova rete entra senza modificare il codice di
+  valutazione.
 L'alternativa scartata è un elenco fisso di classi nel codice,
   che obbligherebbe a modificare il nucleo a ogni aggiunta.
 

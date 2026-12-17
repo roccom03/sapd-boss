@@ -15,6 +15,11 @@ homeobjects_val:
   split: val
 
 # Dataset a condizioni reali avverse.
+# Cityscapes senza nebbia: riferimento pulito delle stesse 500 immagini di Foggy Cityscapes.
+cityscapes_val:
+  adapter: cityscapes
+  images_root: data/cityscapes/leftImg8bit
+  gt_root: data/cityscapes/gtFine
 foggy_cityscapes_beta0.005:
   adapter: foggy_cityscapes
   images_root: data/cityscapes/leftImg8bit_foggy

@@ -1,0 +1,11 @@
+# Cityscapes senza nebbia (validazione, 500 immagini), quattro reti: il riferimento pulito
+# delle stesse scene di Foggy Cityscapes (results/reali). Confrontato con le tre densità
+# di nebbia misura il calo dovuto alla sola nebbia.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [cityscapes_val]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+perturbations: []
+warmup_iterations: 10
+device: cpu
+output_dir: results/cityscapes_riferimento

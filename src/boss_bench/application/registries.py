@@ -16,6 +16,7 @@ import yaml
 from boss_bench.data import ClassMap
 from boss_bench.data.adapters import (
     Bdd100kAdapter,
+    CityscapesAdapter,
     CocoAdapter,
     DatasetAdapter,
     ExDarkAdapter,
@@ -116,6 +117,7 @@ class DatasetRegistry:
         for name, cls in (
             ("coco", CocoAdapter),
             ("homeobjects", HomeObjectsAdapter),
+            ("cityscapes", CityscapesAdapter),
             ("foggy_cityscapes", FoggyCityscapesAdapter),
             ("bdd100k", Bdd100kAdapter),
             ("exdark", ExDarkAdapter),

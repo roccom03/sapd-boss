@@ -3,7 +3,7 @@
 * :class:`Bdd100kAdapter`: BDD100K con le etichette per immagine, filtrabile per meteo e ora;
 * :class:`CocoAdapter`: annotazioni in formato COCO (COCO; ACDC dopo la conversione dei poligoni);
 * :class:`ExDarkAdapter`: ExDark con le annotazioni bbGt, filtrabile per suddivisione e luce;
-* :class:`CityscapesFormatAdapter` e :class:`FoggyCityscapesAdapter`: annotazioni Cityscapes;
+* :class:`CityscapesFormatAdapter`, :class:`CityscapesAdapter` e :class:`FoggyCityscapesAdapter`: annotazioni Cityscapes;
 * :class:`YoloFormatAdapter` e :class:`HomeObjectsAdapter`: formato Ultralytics.
 """
 
@@ -16,6 +16,7 @@ from boss_bench.data.adapters.bdd100k import (
 )
 from boss_bench.data.adapters.cityscapes import (
     FOGGY_BETAS,
+    CityscapesAdapter,
     CityscapesFormatAdapter,
     FoggyCityscapesAdapter,
     boxes_from_instance_ids,
@@ -37,6 +38,7 @@ __all__ = [
     "Bdd100kAdapter",
     "boxes_from_bdd_label",
     "FOGGY_BETAS",
+    "CityscapesAdapter",
     "CityscapesFormatAdapter",
     "FoggyCityscapesAdapter",
     "boxes_from_instance_ids",

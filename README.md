@@ -112,7 +112,13 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset), Cityscapes senza nebbia come riferimento di Foggy Cityscapes (`cityscapes_riferimento.yaml`), ExDark diviso per i dieci tipi di illuminazione (`exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`bdd100k_fattori.yaml`), ACDC a coppie avversa-riferimento (`acdc_coppie.yaml`), HomeObjects-3K con le sette perturbazioni alle cinque intensità e con le loro combinazioni (`homeobjects_perturbate.yaml`, `homeobjects_combinate.yaml`) e COCO val2017, prime 500 immagini per id, con le sette perturbazioni alle cinque intensità (`coco_perturbate.yaml`). Ogni esperimento calcola mAP@.50, mAP@[.5:.95], AP@.50 e quota di mancati sugli oggetti grandi ed ECE; tutti tranne ExDark anche il richiamo per dimensione.
+Il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset), Cityscapes senza nebbia come riferimento di Foggy Cityscapes (`cityscapes_riferimento.yaml`), ExDark diviso per i dieci tipi di illuminazione (`exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`bdd100k_fattori.yaml`), ACDC a coppie avversa-riferimento (`acdc_coppie.yaml`), HomeObjects-3K con le sette perturbazioni alle cinque intensità e con le loro combinazioni (`homeobjects_perturbate.yaml`, `homeobjects_combinate.yaml`) e COCO val2017, prime 500 immagini per id, con le sette perturbazioni alle cinque intensità (`coco_perturbate.yaml`). Ogni esperimento calcola mAP@.50, mAP@[.5:.95], AP@.50 e quota di mancati sugli oggetti grandi ed ECE; tutti tranne ExDark anche il richiamo per dimensione.
+
+Per una prova veloce, per esempio nel video demo, c'è un piano ridotto: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia e buio alle intensità 1, 3 e 5. Su CPU dura circa un minuto e mezzo e scrive risultati e report in `results/demo/`, che git ignora:
+
+```bash
+boss-bench reproduce configs/demo/riproduzione.yaml
+```
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 

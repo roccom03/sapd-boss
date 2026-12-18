@@ -123,11 +123,14 @@ La Tabella~\ref{tab:dataset} ne riassume le caratteristiche rilevanti per un ben
   ciascuna con un'immagine della stessa scena in condizioni normali
 & Annotazioni pixel-level;
   la versione estesa~\cite{sakaridis2025acdcext} dichiara supporto per rilevamento di oggetti,
-    segmentazione di istanza e panottica (poligoni convertiti in formato COCO);
+    segmentazione di istanza e panottica, con i riquadri di rilevamento distribuiti dagli autori
+    in formato COCO;
   etichette del test set non pubbliche
 & Uso non commerciale (ricerca, didattica, pubblicazioni, sperimentazione personale),
   previa accettazione dei termini di licenza~\cite{acdcweb}
-& Solo scene di guida; non scene pedonali o interni
+& Solo scene di guida; non scene pedonali o interni;
+  per il rilevamento le immagini di riferimento sono annotate solo in parte (in validazione 203
+  su 406)
 \\
 \addlinespace
 \textbf{Foggy Cityscapes / Foggy Driving}~\cite{sakaridis2018foggy,cordts2016}

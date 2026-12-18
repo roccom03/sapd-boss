@@ -4,10 +4,15 @@
 Questo capitolo risponde alle due domande poste nell'introduzione (capitolo~\ref{chap:intro}):
 quanto peggiorano le reti leggere in ciascuna condizione avversa, e quali condizioni vanno
 coperte con dati reali. Tutti i numeri vengono dai file in \texttt{results/} e le tabelle sono
-generate da \texttt{scripts/tabelle\_conclusioni.py}. La metrica è la mAP@.50; le altre
-metriche (mAP@[.5:.95], richiamo per dimensione, ECE) sono negli stessi file. Le differenze
-piccole vanno lette insieme agli intervalli di confidenza del capitolo~\ref{chap:validazione}:
-qui si commentano solo le tendenze che valgono per tutte e quattro le reti.
+generate da \texttt{scripts/tabelle\_conclusioni.py}. La metrica principale è la mAP@.50. Per
+BOSS conta però soprattutto la quota di oggetti grandi mancati, cioè gli ostacoli vicini non
+segnalati: oggetti oltre $96^2$ pixel senza una previsione con confidenza almeno 0,25 e IoU
+almeno 0,5. Le altre metriche (mAP@[.5:.95], richiamo per dimensione, ECE) sono negli stessi
+file. Per i confronti con un riferimento si riportano gli intervalli di confidenza al 95\%
+(bootstrap sulle immagini, capitolo~\ref{chap:validazione}; file in
+\texttt{results/intervalli/}): un peggioramento è significativo quando il suo intervallo non
+contiene lo zero. Per il resto si commentano solo le tendenze che valgono per tutte e quattro
+le reti.
 
 \section{Quanto peggiorano le reti}
 
@@ -23,15 +28,46 @@ ma le immagini sono diverse.
 \begin{itemize}
   \item \textbf{Nebbia.} Il calo cresce con la densità per tutte le reti e, alla densità più
     alta ($\beta=0{,}02$), è tra il 23\% e il 35\%. YOLOv8n, la migliore senza nebbia, è
-    quella che perde di più.
+    quella che perde di più. Gli intervalli appaiati escludono lo zero per tutte le reti da
+    $\beta=0{,}01$ in su (a $\beta=0{,}005$ per tutte tranne SSDlite). Alla densità più alta
+    anche la quota di oggetti grandi mancati sale per tutte, di 5--8 punti percentuali.
   \item \textbf{Notte.} È la condizione reale più dannosa: la notte serena di BDD100K costa tra
-    il 25\% e il 36\% rispetto al giorno sereno.
+    il 25\% e il 36\% rispetto al giorno sereno, e la quota di oggetti grandi mancati sale per
+    tutte le reti, tra 9 e 16 punti percentuali, con intervalli che escludono lo zero.
   \item \textbf{Neve.} Il calo è trascurabile (tra $-5\%$ e $+7\%$).
   \item \textbf{Pioggia.} Con la pioggia di giorno le reti fanno \emph{meglio} che con il sereno
     (tra $+24\%$ e $+40\%$). Non è un effetto della pioggia: le 396 immagini con la pioggia sono
     scene diverse dalle 1764 serene, e il risultato mostra quanto pesi la composizione delle
-    scene quando il riferimento non è sulle stesse immagini.
+    scene quando il riferimento non è sulle stesse immagini. Nemmeno gli oggetti grandi mancati
+    aumentano in modo significativo, tranne che per Faster R-CNN (5 punti percentuali).
 \end{itemize}
+
+\subsection{Stesse scene, condizioni diverse: ACDC}
+
+ACDC riprende gli stessi percorsi con buone condizioni e con nebbia, notte, pioggia o neve. Il
+confronto usa le coppie in cui entrambe le versioni sono annotate
+(tabella~\ref{tab:concl-acdc}).
+
+\input{tabelle/conclusioni_acdc}
+
+\begin{itemize}
+  \item \textbf{La mAP@.50 complessiva inganna.} È quasi sempre più alta sulle immagini avverse.
+    Le immagini di riferimento hanno molti più oggetti piccoli annotati, su cui tutte le reti
+    hanno un richiamo quasi nullo, e risultano quindi più difficili: qui la mAP complessiva
+    misura la differenza tra le annotazioni più che l'effetto della condizione.
+  \item \textbf{Sugli oggetti grandi la notte pesa davvero.} Gli oggetti grandi sono quelli
+    vicini, i più importanti per BOSS. Di notte la quota di mancati sale dal 19\% al 53\% per
+    YOLOv8n e dal 24\% al 50\% per YOLO11n. L'aumento è significativo per le due YOLO
+    (34 punti percentuali, intervallo da 14 a 54; 26 punti, da 3 a 47), non per Faster R-CNN
+    (21 punti, da $-4$ a 44) né per SSDlite, che manca già tre quarti degli oggetti grandi
+    nelle immagini di riferimento.
+  \item \textbf{Nebbia, pioggia e neve.} Con la nebbia l'aumento è significativo, di poco, solo
+    per le due YOLO: YOLO11n passa dal 12\% al 28\% (15 punti percentuali, intervallo da 3 a
+    28) e YOLOv8n dal 19\% al 31\% (13 punti, da 0,1 a 26); le differenze sono calcolate sui
+    valori non arrotondati. Con pioggia e neve nessuna rete peggiora in modo significativo.
+\end{itemize}
+Con 50--53 coppie per condizione gli intervalli sono larghi: ACDC indica una tendenza, non una
+misura precisa.
 
 ExDark non ha una controparte con buona luce, quindi la tabella~\ref{tab:concl-exdark} riporta
 solo i valori assoluti per tipo di illuminazione. Le luci forti (\texttt{strong}), deboli
@@ -74,10 +110,13 @@ valgono per tutte le reti.
 \begin{itemize}
   \item Il buio sintetico all'intensità 3 costa meno della notte reale (al più il 19\% contro
     il 25--36\% di BDD100K). La notte reale porta con sé rumore del sensore, sfocatura e luci
-    puntiformi che il solo abbassamento della luminosità non riproduce.
-  \item Per la pioggia i due esperimenti non sono confrontabili: la pioggia sintetica è tra le
-    perturbazioni più dannose, mentre in BDD100K la pioggia di giorno non mostra un calo
-    misurabile con il riferimento disponibile.
+    puntiformi che il solo abbassamento della luminosità non riproduce. Le scene appaiate di
+    ACDC confermano che la notte reale pesa anche a parità di scena, almeno per le due YOLO.
+  \item Per la pioggia sintetico e reale danno risposte opposte: la pioggia sintetica è tra le
+    perturbazioni più dannose, mentre nei dati reali la pioggia non mostra un peggioramento
+    misurabile, né in BDD100K, dove le scene cambiano, né in ACDC, dove le scene sono le stesse.
+    Il secondo confronto esclude che la differenza venga solo dalla composizione delle scene;
+    resta da capire se la pioggia sintetica sia più intensa di quella delle riprese reali.
 \end{itemize}
 Nessuna delle due indicazioni basta a dire se la simulazione sia giusta o sbagliata: servono
 dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
@@ -86,8 +125,8 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
 \label{sec:concl-limiti}
 
 \begin{itemize}
-  \item \textbf{Riferimenti.} Solo Foggy Cityscapes ha un riferimento sulle stesse scene.
-    BDD100K confronta immagini diverse, ExDark non ha riferimento.
+  \item \textbf{Riferimenti.} Solo Foggy Cityscapes e ACDC hanno un riferimento sulle stesse
+    scene. BDD100K confronta immagini diverse, ExDark non ha riferimento.
   \item \textbf{Foggy Cityscapes} ha nebbia sintetica su immagini reali: misura la nebbia
     simulata con un modello fisico, non la nebbia reale.
   \item \textbf{Modelli delle perturbazioni.} Pioggia, buio e controluce sono modelli
@@ -101,8 +140,12 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
     valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
   \item \textbf{Esecuzione su CPU.} Le serie sono state eseguite su CPU; la latenza non è stata
     misurata e non entra nei risultati.
-  \item \textbf{ACDC}, che ha condizioni reali con un riferimento sulle stesse strade, non è
-    stato valutato perché l'accesso al dataset era ancora in attesa.
+  \item \textbf{ACDC} ha solo 50--53 coppie per condizione con il riferimento annotato, e
+    34--91 oggetti grandi per condizione. Le immagini di riferimento hanno molti più oggetti
+    piccoli annotati di quelle avverse, quindi la mAP complessiva non è confrontabile tra le due
+    versioni: il confronto si fa sugli oggetti grandi. Anche tra questi, di notte le immagini
+    avverse ne hanno meno annotati dei riferimenti (34 contro 62): se non si annota ciò che non
+    si vede, la quota di mancati notturna è sottostimata.
 \end{itemize}
 
 \section{Specifica dei dati reali da raccogliere}
@@ -113,7 +156,9 @@ segue il calo misurato e quanto la simulazione è incerta.
 
 \begin{enumerate}
   \item \textbf{Notte e scarsa illuminazione, con il rumore reale del sensore.} È la condizione
-    reale più dannosa (fino a $-36\%$) e quella in cui la simulazione è più lontana dal reale.
+    reale più dannosa (fino a $-36\%$ in BDD100K; nelle stesse scene di ACDC la quota di oggetti
+    grandi mancati dalle due YOLO più che raddoppia) e quella in cui la simulazione è più
+    lontana dal reale.
     Servono le stesse scene di giorno e di notte, riprese con la stessa camera, con esposizione,
     guadagno (ISO) e tempo di posa registrati per ogni immagine, così da poter calibrare il
     modello di buio e rumore.
@@ -137,6 +182,10 @@ Per tutte le condizioni valgono gli stessi requisiti:
     definito il richiamo per dimensione;
   \item un numero di immagini per condizione scelto in modo che l'intervallo di confidenza del
     calo (capitolo~\ref{chap:validazione}) sia abbastanza stretto da distinguere le condizioni;
+  \item nelle immagini avverse, annotare anche gli oggetti presenti ma poco visibili, aiutandosi
+    con l'immagine di riferimento o con la sequenza: se si annota solo ciò che si vede, escono
+    dal conto proprio gli oggetti che la condizione nasconde e il peggioramento viene
+    sottostimato;
   \item i metadati di ogni immagine: condizione, ora, illuminazione, camera ed esposizione;
   \item una licenza che ne permetta l'uso per la ricerca, e volti e targhe oscurati, così che
     nel repository e nei risultati non entri alcun dato personale.
@@ -145,8 +194,6 @@ Per tutte le condizioni valgono gli stessi requisiti:
 \section{Sviluppi futuri}
 
 \begin{itemize}
-  \item Aggiungere ACDC, che ha nebbia, notte, pioggia e neve reali con un riferimento sulle
-    stesse strade, appena l'accesso è disponibile.
   \item Calibrare il modello di rumore in funzione della luminosità, sui dati reali notturni
     descritti sopra.
   \item Eseguire le serie su GPU e misurare la latenza, per cui il formato dei risultati ha già

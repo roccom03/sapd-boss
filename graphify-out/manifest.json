@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "src/boss_bench/output/report.py": {
-    "mtime": 1797617730.7130446,
-    "seen": 1797617808.5158527,
-    "ast_hash": "ff302508bfd2737f10c0d743b4b127de",
+    "mtime": 1797630201.0747225,
+    "seen": 1797630207.0391464,
+    "ast_hash": "a318dc4e4500284a214cc02396cc5e60",
     "semantic_hash": ""
   },
   "tests/unit/output/test_bootstrap.py": {
@@ -438,10 +438,10 @@
     "semantic_hash": ""
   },
   "tests/unit/output/test_report.py": {
-    "mtime": 1797617730.7169592,
-    "seen": 1797617808.5159082,
-    "ast_hash": "38b4eead38563535a8b779876467808e",
-    "semantic_hash": "38b4eead38563535a8b779876467808e"
+    "mtime": 1797630201.0747225,
+    "seen": 1797630207.039273,
+    "ast_hash": "3f76ef7bbcc8675cd3a183a49837bebb",
+    "semantic_hash": ""
   },
   "tests/integration/test_prepara_consegna.py": {
     "mtime": 1797617788.431711,

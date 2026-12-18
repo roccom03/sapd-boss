@@ -10,3 +10,4 @@ experiments:
   - configs/experiments/bdd100k_fattori.yaml
   - configs/experiments/homeobjects_perturbate.yaml
   - configs/experiments/homeobjects_combinate.yaml
+  - configs/experiments/acdc_coppie.yaml

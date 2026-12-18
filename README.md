@@ -8,10 +8,11 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione);
 > - la tabella delle classi;
 > - le quattro reti di rilevamento;
-> - gli adattatori di COCO, HomeObjects-3K, Foggy Cityscapes, BDD100K ed ExDark;
+> - gli adattatori di COCO, HomeObjects-3K, ACDC, Cityscapes, Foggy Cityscapes, BDD100K ed ExDark;
+> - le perturbazioni e le metriche;
 > - il livello applicativo con il comando `boss-bench`.
 >
-> Sono in lavorazione l'adattatore di ACDC, perturbazioni, metriche e report.
+> È in lavorazione il report.
 
 ## Struttura
 
@@ -153,7 +154,9 @@ python scripts/scarica_pesi.py
 | COCO: annotazioni `annotations_trainval2017.zip` (da estrarre `annotations/instances_val2017.json` in `data/coco/`) | [cocodataset.org](http://images.cocodataset.org/annotations/annotations_trainval2017.zip) | `113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268` |
 | COCO: immagini `val2017.zip` (da estrarre in `data/coco/`, cartella `val2017/`) | [cocodataset.org](http://images.cocodataset.org/zips/val2017.zip) | `4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05` |
 | HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
-| ACDC | da aggiungere | da aggiungere |
+| ACDC: annotazioni `gt_detection_trainval.zip` (da estrarre `gt_detection/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `9e9b3157c3e9d1de5bcf492ccbca0e736f888082042f5df051806b9465643e97` |
+| ACDC: annotazioni dei riferimenti `gt_detection_trainval_ref.zip` (da estrarre `gt_detection/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `76d3e66c01b92e24bcaa29db861f0b638215a6afcd7229dc6394dcbc9d0f9781` |
+| ACDC: immagini anonimizzate `rgb_anon_trainvaltest.zip`, 15,6 GB (da estrarre `rgb_anon/*/val/` e `rgb_anon/*/val_ref/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `f1765e65f077b5f33f9b58fe05b802bdecf24c798f8f95e7d217c223e5bb56d3` |
 | Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
 | Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` (da estrarre `leftImg8bit_foggy/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | `08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1` |
 | Cityscapes senza nebbia (riferimento di Foggy Cityscapes): immagini `leftImg8bit_trainvaltest.zip`, 11,6 GB (da estrarre `leftImg8bit/val/` in `data/cityscapes/`) | [Cityscapes, pagina dei download](https://www.cityscapes-dataset.com/downloads/) (serve un account) | `3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525` |

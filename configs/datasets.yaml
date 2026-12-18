@@ -76,6 +76,45 @@ bdd100k_clear_night:
   labels_root: data/bdd100k/labels/100k
   weather: [clear]
   time_of_day: [night]
+# ACDC (validazione): ogni condizione avversa e il riferimento degli stessi luoghi con buona
+# luce e cielo sereno. Solo le coppie con entrambe le versioni annotate (il riferimento è
+# annotato per metà): 50 immagini per nebbia, pioggia e neve, 53 per la notte.
+acdc_fog_val:
+  adapter: acdc
+  root: data/acdc
+  condition: fog
+acdc_fog_val_ref:
+  adapter: acdc
+  root: data/acdc
+  condition: fog
+  reference: true
+acdc_night_val:
+  adapter: acdc
+  root: data/acdc
+  condition: night
+acdc_night_val_ref:
+  adapter: acdc
+  root: data/acdc
+  condition: night
+  reference: true
+acdc_rain_val:
+  adapter: acdc
+  root: data/acdc
+  condition: rain
+acdc_rain_val_ref:
+  adapter: acdc
+  root: data/acdc
+  condition: rain
+  reference: true
+acdc_snow_val:
+  adapter: acdc
+  root: data/acdc
+  condition: snow
+acdc_snow_val_ref:
+  adapter: acdc
+  root: data/acdc
+  condition: snow
+  reference: true
 exdark_test:
   adapter: exdark
   root: data/exdark

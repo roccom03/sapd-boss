@@ -13,8 +13,9 @@ La seconda stima quanto sono solidi i risultati: per ogni confronto riportato ne
 
 La tabella~\ref{tab:val-rnf} riassume, per ogni requisito, la prova che lo verifica e dove si
   trova.
-I test sono in \texttt{tests/}, divisi in unitari, uno per livello, e di integrazione; girano a
-  ogni modifica prima dell'unione in \texttt{main}.
+I test sono in \texttt{tests/}, divisi in unitari, uno per livello, e di integrazione; il
+  repository non ha un'integrazione continua, quindi li esegue chi rivede ogni pull request
+  prima dell'unione in \texttt{main}.
 Le prove sugli esiti reali usano i file della serie completa in \texttt{results/}.
 
 {\footnotesize\renewcommand{\UrlFont}{\ttfamily\footnotesize}\def\UrlBreaks{\do\/\do\_\do\.}
@@ -69,7 +70,10 @@ RNF6 Tracciabilità
 \addlinespace
 RNF7 Rigenerabilità
 & \path{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
-  tutto il piano e rigenera il report; la serie completa è stata prodotta con questo comando.
+  tutto il piano e rigenera il report. È stato eseguito per intero sul piano ridotto della
+  demo; la serie completa è stata prodotta con \path{boss-bench run}, una configurazione del
+  piano alla volta. Verifica parziale: la rigenerazione da zero su un ambiente pulito non è
+  ancora stata fatta.
 & \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml}. \\
 \addlinespace
 RNF8 Gestione degli errori
@@ -118,7 +122,8 @@ Il confronto è appaiato sulle stesse 500 scene, e gli intervalli sono stretti.
 Il calo della mAP@.50 cresce con la densità della nebbia per tutte le reti ed è significativo
   per tutte da $\beta=0{,}01$ in su; alla densità più bassa lo è per tutte tranne SSDlite.
 Anche la quota di oggetti grandi mancati sale con la densità, fino a 5--8 punti percentuali a
-  $\beta=0{,}02$, sempre in modo significativo.
+  $\beta=0{,}02$; l'aumento è significativo per tutte da $\beta=0{,}01$ in su e, alla densità
+  più bassa, per tutte tranne SSDlite, come per la mAP.
 È il risultato più solido sulle condizioni reali, perché qui l'unica differenza tra le due
   immagini di ogni coppia è la nebbia.
 
@@ -138,7 +143,9 @@ Le coppie mostrano le stesse scene, ma sono poche: 50--53 per condizione, con 34
   grandi.
 Gli intervalli sono quindi larghi.
 Il calo relativo della mAP@.50 è quasi sempre negativo, cioè le reti sembrano andare meglio con
-  la condizione avversa, e quasi mai significativo; come spiegato nel
+  la condizione avversa, e quasi mai significativo: le sole due differenze significative,
+  YOLOv8n con la nebbia e YOLO11n con la neve, sono anch'esse miglioramenti apparenti. Come
+  spiegato nel
   capitolo~\ref{chap:conclusioni}, le immagini di riferimento hanno molti più oggetti piccoli
   annotati, quindi la mAP complessiva confronta due compiti diversi.
 La quota di oggetti grandi mancati non ha questo problema.

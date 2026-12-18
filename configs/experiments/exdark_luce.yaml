@@ -17,7 +17,7 @@ datasets:
   - exdark_test_window
   - exdark_test_shadow
   - exdark_test_twilight
-metrics: [map50, map50_95, ece]
+metrics: [map50, map50_95, map50_large, miss_rate_large, ece]
 perturbations: []
 warmup_iterations: 10
 device: cpu

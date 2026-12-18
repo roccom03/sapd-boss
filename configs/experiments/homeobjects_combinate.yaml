@@ -5,7 +5,7 @@
 seed: 0
 networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
 datasets: [homeobjects_val]
-metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, map50_large, miss_rate_large, ece]
 perturbations:
   - compose: [{name: rain, severity: 3}, {name: darkness, severity: 3}]
   - compose: [{name: fog, severity: 3}, {name: darkness, severity: 3}]

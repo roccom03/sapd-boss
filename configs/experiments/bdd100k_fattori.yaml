@@ -5,7 +5,7 @@
 seed: 0
 networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
 datasets: [bdd100k_clear_day, bdd100k_rainy_day, bdd100k_snowy_day, bdd100k_clear_night]
-metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, map50_large, miss_rate_large, ece]
 perturbations: []
 warmup_iterations: 10
 device: cpu

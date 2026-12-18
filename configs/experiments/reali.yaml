@@ -13,7 +13,7 @@ datasets:
   - bdd100k_snowy
   - bdd100k_night
   - exdark_test
-metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, map50_large, miss_rate_large, ece]
 perturbations: []
 warmup_iterations: 10
 device: cpu

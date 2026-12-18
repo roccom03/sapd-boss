@@ -460,5 +460,11 @@
     "seen": 1797621926.9492815,
     "ast_hash": "ba896f1d93d1a504d0d75723fe4d4ba4",
     "semantic_hash": ""
+  },
+  "tests/integration/test_tabelle_validazione.py": {
+    "mtime": 1797626304.7044678,
+    "seen": 1797626313.2134,
+    "ast_hash": "f20b7f000886e8a53d73c86d93fa8428",
+    "semantic_hash": ""
   }
 }

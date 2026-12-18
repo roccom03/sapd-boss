@@ -4,15 +4,15 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 
 Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
-> Stato: in sviluppo. Sono pronti:
+> Stato: completo per la consegna finale del 31/12/2026. Sono pronti:
 > - il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione);
 > - la tabella delle classi;
 > - le quattro reti di rilevamento;
 > - gli adattatori di COCO, HomeObjects-3K, ACDC, Cityscapes, Foggy Cityscapes, BDD100K ed ExDark;
 > - le perturbazioni e le metriche;
-> - il livello applicativo con il comando `boss-bench`.
->
-> È in lavorazione il report.
+> - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
+> - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
+> - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
 
 ## Struttura
 

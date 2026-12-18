@@ -1,0 +1,27 @@
+% Generata da scripts/tabelle_conclusioni.py: non modificare a mano.
+% Comando: python scripts/tabelle_conclusioni.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/acdc_coppie/*.metriche.jsonl
+% Sorgente: results/archivio.json (numero di coppie)
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{ACDC, validazione: le stesse scene con buone condizioni (riferimento) e con la condizione avversa, nella forma riferimento $\to$ avversa; tra parentesi il numero di coppie con entrambe le versioni annotate. Oggetti grandi: area oltre $96^2$ pixel; mancato: nessuna previsione con confidenza almeno 0,25 e IoU almeno 0,5.}
+\label{tab:concl-acdc}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Condizione (coppie)} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{mAP@.50, tutte le dimensioni}}\\
+nebbia (50) & 0,090 $\to$ 0,190 & 0,044 $\to$ 0,194 & 0,161 $\to$ 0,374 & 0,145 $\to$ 0,230\\
+notte (53) & 0,088 $\to$ 0,116 & 0,044 $\to$ 0,058 & 0,192 $\to$ 0,153 & 0,189 $\to$ 0,154\\
+pioggia (50) & 0,110 $\to$ 0,129 & 0,051 $\to$ 0,099 & 0,185 $\to$ 0,214 & 0,150 $\to$ 0,196\\
+neve (50) & 0,099 $\to$ 0,168 & 0,063 $\to$ 0,090 & 0,170 $\to$ 0,265 & 0,136 $\to$ 0,272\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Quota di oggetti grandi mancati}}\\
+nebbia (50) & 22\% $\to$ 33\% & 57\% $\to$ 60\% & 19\% $\to$ 31\% & 12\% $\to$ 28\%\\
+notte (53) & 32\% $\to$ 53\% & 74\% $\to$ 76\% & 19\% $\to$ 53\% & 24\% $\to$ 50\%\\
+pioggia (50) & 36\% $\to$ 27\% & 58\% $\to$ 59\% & 25\% $\to$ 33\% & 33\% $\to$ 34\%\\
+neve (50) & 28\% $\to$ 34\% & 57\% $\to$ 62\% & 20\% $\to$ 25\% & 26\% $\to$ 25\%\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -87,8 +87,8 @@ I nomi delle classi passano per una tabella di corrispondenza esplicita
   un'etichetta che non compare nella tabella ferma l'esecuzione (RNF8), e una classe esclusa
   è segnata come tale.
 
-Le metriche si calcolano solo sulle classi che il dataset annota
-  (\texttt{DatasetAdapter.annotated\_classes}).
+Le metriche si calcolano solo sulle classi che il dataset annota, elencate
+  dall'adattatore nell'attributo \texttt{annotated\_classes}.
 Una rete addestrata su COCO trova anche oggetti di classi che un dataset come Cityscapes non
   annota; contarli come falsi positivi penalizzerebbe la rete per un limite delle annotazioni.
 Il file dei risultati tiene comunque tutti i rilevamenti, così un'analisi diversa resta
@@ -203,8 +203,8 @@ Il ricampionamento segue il disegno della sezione~\ref{sec:met-disegno}:
     sintetiche rispetto al pulito, Foggy Cityscapes rispetto a Cityscapes, le coppie di ACDC.
     Si estraggono gli stessi identificativi nelle due condizioni, e la variabilità dovuta alla
     scelta delle immagini si cancella nel confronto.
-  \item \textbf{indipendente} quando le immagini sono diverse, come i sottoinsiemi di BDD100K:
-    i due insiemi si ricampionano ciascuno per conto proprio.
+  \item \textbf{indipendente} quando le immagini sono diverse, come nei sottoinsiemi di
+    BDD100K; i due insiemi si ricampionano ciascuno per conto proprio.
 \end{itemize}
 Un ricampionamento in cui la statistica non è definita (per esempio senza oggetti grandi) viene
   contato a parte e riportato insieme all'intervallo.
@@ -225,4 +225,5 @@ Il registro \texttt{results/run\_log.jsonl} collega ogni file al commit e all'im
 Il comando \texttt{boss-bench reproduce} riesegue l'intero piano, controlla gli hash dei pesi
   prima di iniziare e rigenera il report (RNF7).
 I file completi, che contengono anche i rilevamenti, sono pubblicati nelle release del
-  repository con il loro hash SHA-256; nel repository restano i file con le sole metriche.
+  repository con il loro hash SHA-256, tranne quelli di ACDC, la cui pubblicazione dipende
+  dalla licenza del dataset; nel repository restano i file con le sole metriche.

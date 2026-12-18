@@ -1,0 +1,14 @@
+# Demo per il video: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia
+# e buio alle intensità 1, 3 e 5. Dura un paio di minuti su CPU.
+#   boss-bench reproduce configs/demo/riproduzione.yaml
+seed: 0
+networks: [yolov8n]
+datasets: [homeobjects_val]
+metrics: [map50, map50_large, miss_rate_large]
+perturbations:
+  - {name: fog, severities: [1, 3, 5]}
+  - {name: darkness, severities: [1, 3, 5]}
+max_images: 20
+warmup_iterations: 3
+device: cpu
+output_dir: results/demo/homeobjects

@@ -86,7 +86,10 @@ RNF8 Gestione degli errori
 \addlinespace
 RNF9 Licenze e privacy
 & Ogni dataset e ogni rete ha un datasheet con nome, versione, licenza e link; dati e pesi non
-  sono nel repository.
+  sono nel repository. Nelle release entrano le predizioni immagine per immagine solo dove la
+  licenza consente i derivati astratti (Cityscapes, Foggy Cityscapes, ACDC); quelle di BDD100K
+  ed ExDark restano fuori, perché le loro licenze non sono verificabili, mentre metriche e
+  intervalli restano in \path{results/}.
 & \path{datasheets/}; \path{.gitignore}. \\
 \addlinespace
 RNF10 Costo (facoltativo)

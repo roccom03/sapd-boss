@@ -54,6 +54,8 @@ def test_generate_usa_i_file_delle_metriche_se_manca_il_completo(tmp_path):
     nomi = {p.relative_to(tmp_path).as_posix() for p in scritti}
     assert {"results/report/finti/report.md", "results/report/finti/report.tex"} <= nomi
     assert "| finto_val | clean | 0.600 | 0.600 |" in (tmp_path / "results/report/finti/report.md").read_text(encoding="utf-8")
+    tex = (tmp_path / "results/report/finti/report.tex").read_text(encoding="utf-8")
+    assert "{../../results/report/finti/curva_yolov8n_mAP_50.png}" in tex
 
 
 def test_comando_report_dal_registro(tmp_path):

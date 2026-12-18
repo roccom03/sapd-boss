@@ -188,6 +188,15 @@ Le schede complete (versione, licenza, link) saranno in `datasheets/`.
 
 Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.
 
+## Consegna finale
+
+`scripts/prepara_consegna.py` costruisce lo zip per Teams, `11_Final-Submission_<Portavoce>_BOSS.zip`, con relazione, presentazione, video demo, il codice del commit indicato (`git archive`, quindi senza dati né pesi) e `Repository.txt` con link e commit. Si ferma se manca un file o se ci sono modifiche non salvate:
+
+```bash
+python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
+    --presentazione ../slide/BOSS_bench_presentazione.pptx --video ../video/demo.mp4 --portavoce Mitola
+```
+
 ## Licenze
 
 - **Codice del progetto**: licenza da decidere.

@@ -830,3 +830,136 @@ def test_exdark_vero():
     campione = next(ExDarkAdapter(EXDARK, class_map=cmap, max_images=1).samples())
     assert campione.image_id == "2015_00001"
     assert campione.image.dtype == np.uint8 and campione.image.shape[2] == 3
+
+
+# --- ACDC --------------------------------------------------------------------------------
+
+from boss_bench.data.adapters import (  # noqa: E402
+    ACDC_CONDITIONS,
+    AcdcAdapter,
+    acdc_base_name,
+)
+
+_CATEGORIE_ACDC = [{"id": 24, "name": "person"}, {"id": 25, "name": "rider"}, {"id": 26, "name": "car"}]
+
+
+def _acdc_json(path: Path, immagini: list[dict], annotazioni: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"images": immagini, "annotations": annotazioni, "categories": _CATEGORIE_ACDC}),
+        encoding="utf-8",
+    )
+
+
+def _acdc(tmp_path) -> Path:
+    """Nebbia con tre immagini avverse, di cui due col riferimento annotato; un riferimento di neve."""
+    radice = tmp_path / "acdc"
+    avverse = []
+    for i, nome in enumerate(("S1_frame_000003", "S1_frame_000001", "S2_frame_000002")):
+        file_name = f"fog/val/{nome[:2]}/{nome}_rgb_anon.png"
+        _immagine(radice / "rgb_anon" / file_name)
+        avverse.append({"id": i, "file_name": file_name})
+    _acdc_json(
+        radice / "gt_detection" / "fog" / "instancesonly_fog_val_gt_detection.json",
+        avverse,
+        [
+            {"id": 1, "image_id": 0, "category_id": 24, "bbox": [1, 2, 3, 4], "iscrowd": 0},
+            {"id": 2, "image_id": 1, "category_id": 26, "bbox": [0, 0, 5, 5], "iscrowd": 1},
+        ],
+    )
+    riferimenti = []
+    for i, file_name in enumerate((
+        "fog/val_ref/S1/S1_frame_000003_rgb_ref_anon.png",
+        "fog/val_ref/S2/S2_frame_000002_rgb_ref_anon.png",
+        "snow/val_ref/S9/S9_frame_000009_rgb_ref_anon.png",
+    )):
+        _immagine(radice / "rgb_anon" / file_name)
+        riferimenti.append({"id": 100 + i, "file_name": file_name})
+    _acdc_json(
+        radice / "gt_detection" / "instancesonly_val_gt_ref_detection.json",
+        riferimenti,
+        [{"id": 9, "image_id": 100, "category_id": 25, "bbox": [2, 2, 2, 2], "iscrowd": 0}],
+    )
+    return radice
+
+
+def test_acdc_base_name():
+    assert acdc_base_name("fog/val/G/G_frame_000130_rgb_anon.png") == "G_frame_000130"
+    assert acdc_base_name("fog/val_ref/G/G_frame_000130_rgb_ref_anon.png") == "G_frame_000130"
+    with pytest.raises(ValueError, match="inatteso"):
+        acdc_base_name("fog/val/G/G_frame_000130_rgb.png")
+
+
+def test_acdc_coppie_e_riferimenti_con_lo_stesso_id(tmp_path, cmap_cityscapes):
+    radice = _acdc(tmp_path)
+    avverse = AcdcAdapter(radice, "fog", class_map=cmap_cityscapes)
+    riferimenti = AcdcAdapter(radice, "fog", reference=True, class_map=cmap_cityscapes)
+    campioni = list(avverse.samples())
+    assert [c.image_id for c in campioni] == ["S1_frame_000003", "S2_frame_000002"]
+    (persona,) = campioni[0].ground_truth
+    assert persona.box == (1, 2, 4, 6) and persona.label == "person"
+    rif = list(riferimenti.samples())
+    assert [c.image_id for c in rif] == ["S1_frame_000003", "S2_frame_000002"]  # niente neve
+    assert rif[0].ground_truth[0].label == "person"  # il ciclista diventa persona
+    assert avverse.name == "acdc" and "coppie" in avverse.version and "val_ref" in riferimenti.version
+
+
+def test_acdc_senza_coppie_e_max_images(tmp_path, cmap_cityscapes):
+    radice = _acdc(tmp_path)
+    tutte = AcdcAdapter(radice, "fog", paired=False, class_map=cmap_cityscapes)
+    assert len(tutte) == 3
+    assert "coppie" not in tutte.version
+    assert len(AcdcAdapter(radice, "fog", max_images=1, class_map=cmap_cityscapes)) == 1
+
+
+@pytest.mark.parametrize(
+    "argomenti, messaggio",
+    [
+        ({"condition": "smog"}, "condizione"),
+        ({"condition": "fog", "split": "test"}, "suddivisione"),
+        ({"condition": "fog", "max_images": 0}, "positivo"),
+    ],
+)
+def test_acdc_argomenti_non_validi(tmp_path, cmap_cityscapes, argomenti, messaggio):
+    with pytest.raises(ValueError, match=messaggio):
+        AcdcAdapter(_acdc(tmp_path), class_map=cmap_cityscapes, **argomenti)
+
+
+def test_acdc_condizione_assente_o_senza_riferimenti(tmp_path, cmap_cityscapes):
+    radice = _acdc(tmp_path)
+    neve = radice / "gt_detection" / "snow" / "instancesonly_snow_val_gt_detection.json"
+    _acdc_json(neve, [{"id": 0, "file_name": "fog/val/S1/S1_frame_000003_rgb_anon.png"}], [])
+    with pytest.raises(SchemaValidationError, match="nessuna immagine di snow/val"):
+        AcdcAdapter(radice, "snow", class_map=cmap_cityscapes)
+    _acdc_json(neve, [{"id": 0, "file_name": "snow/val/S5/S5_frame_000001_rgb_anon.png"}], [])
+    with pytest.raises(SchemaValidationError, match="riferimento annotato"):
+        AcdcAdapter(radice, "snow", class_map=cmap_cityscapes)
+    assert len(AcdcAdapter(radice, "snow", paired=False, class_map=cmap_cityscapes)) == 1
+
+
+def test_acdc_file_mancanti(tmp_path, cmap_cityscapes):
+    radice = _acdc(tmp_path)
+    with pytest.raises(FileNotFoundError, match="annotazioni COCO"):
+        AcdcAdapter(radice, "rain", class_map=cmap_cityscapes)
+    (radice / "gt_detection" / "instancesonly_val_gt_ref_detection.json").unlink()
+    with pytest.raises(FileNotFoundError, match="riferimenti ACDC"):
+        AcdcAdapter(radice, "fog", class_map=cmap_cityscapes)
+
+
+ACDC = RADICE / "data" / "acdc"
+
+
+@pytest.mark.skipif(not (ACDC / "rgb_anon" / "fog" / "val").is_dir(), reason=f"ACDC non estratto in {ACDC}")
+def test_acdc_vero():
+    """Dati veri: 203 coppie di validazione (50 nebbia, 53 notte, 50 pioggia, 50 neve) con gli stessi nomi."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    attese = {"fog": 50, "night": 53, "rain": 50, "snow": 50}
+    for condizione in ACDC_CONDITIONS:
+        avverse = AcdcAdapter(ACDC, condizione, class_map=cmap)
+        riferimenti = AcdcAdapter(ACDC, condizione, reference=True, class_map=cmap)
+        assert len(avverse) == len(riferimenti) == attese[condizione]
+        assert sorted(acdc_base_name(i["file_name"]) for i in avverse._images) == sorted(
+            acdc_base_name(i["file_name"]) for i in riferimenti._images
+        )
+    campione = next(avverse.samples())
+    assert campione.image.shape == (1080, 1920, 3)

@@ -1,4 +1,4 @@
-"""Dataset in formato COCO: COCO e, dopo la conversione dei poligoni, ACDC (Adapter)."""
+"""Dataset in formato COCO: COCO e, con :class:`~boss_bench.data.adapters.acdc.AcdcAdapter`, ACDC (Adapter)."""
 
 from __future__ import annotations
 
@@ -115,11 +115,25 @@ class CocoAdapter(DatasetAdapter):
         """Numero di immagini che :meth:`samples` restituisce."""
         return len(self._images)
 
+    def _image_id(self, image: dict[str, Any]) -> str:
+        """Identificativo del campione per un'immagine del JSON; qui l'``id`` COCO.
+
+        Le sottoclassi lo ridefiniscono quando serve un identificativo diverso.
+
+        Args:
+            image: Voce dell'elenco ``images`` del JSON.
+
+        Returns:
+            L'identificativo come stringa.
+        """
+        return str(image["id"])
+
     def samples(self) -> Iterator[Sample]:
         """Restituisce i campioni in ordine di ``id`` dell'immagine.
 
         Yields:
-            Un :class:`~boss_bench.schema.Sample` per immagine; ``image_id`` è l'``id`` COCO.
+            Un :class:`~boss_bench.schema.Sample` per immagine; ``image_id`` viene da
+            :meth:`_image_id`, cioè l'``id`` COCO salvo ridefinizioni.
 
         Raises:
             FileNotFoundError: Se un'immagine elencata nel JSON manca.
@@ -127,7 +141,7 @@ class CocoAdapter(DatasetAdapter):
         """
         for img in self._images:
             yield Sample(
-                image_id=str(img["id"]),
+                image_id=self._image_id(img),
                 image=load_image(self.images_dir / img["file_name"]),
                 ground_truth=self.ground_truth(self._boxes[img["id"]]),
             )

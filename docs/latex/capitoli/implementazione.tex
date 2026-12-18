@@ -1,0 +1,169 @@
+% Implementazione dei livelli schema, dati, reti e applicativo (parte di Rocco del capitolo 5).
+% Perturbazioni, metriche e livello di uscita sono descritti nelle sezioni dei pattern.
+
+\section{Struttura del codice}\label{sec:impl-struttura}
+Il codice è il pacchetto Python \texttt{boss\_bench}, nella cartella \texttt{src/} del repository,
+  e segue l'architettura a strati della sezione~\ref{sec:stili}:
+\begin{itemize}
+  \item \texttt{schema}: il formato comune \texttt{boss.perception/0.1}, con le classi condivise
+      dai livelli e il validatore dei file;
+  \item \texttt{data}: gli adattatori dei dataset e la tabella di corrispondenza delle classi;
+  \item \texttt{domain}: le reti (\texttt{detectors}), le perturbazioni
+      (\texttt{perturbations}), le metriche (\texttt{metrics}) e la loro valutazione
+      (\texttt{evaluation});
+  \item \texttt{application}: la configurazione, l'esecuzione degli esperimenti e il comando
+      \texttt{boss-bench};
+  \item \texttt{output}: il report e le curve di degrado.
+\end{itemize}
+Le dipendenze vanno in una sola direzione: il livello applicativo usa dominio e dati, il dominio
+  usa i dati, e tutti usano lo schema.
+Nessun livello inferiore importa un livello superiore.
+Ogni classe e funzione pubblica ha una docstring in stile Google, da cui Sphinx genera la
+  documentazione del codice (cartella \texttt{docs/api}).
+Ogni errore interrompe l'esecuzione con un messaggio che dice cosa manca e dove (RNF8): nel codice
+  non ci sono eccezioni silenziate né valori speciali al posto di un errore.
+
+\section{Formato comune dei risultati}\label{sec:impl-formato}
+Tutti i risultati sono file JSON Lines in UTF-8, con un record per riga.
+Ogni record dichiara lo schema (\texttt{"schema": "boss.perception/0.1"}) e il proprio tipo:
+\begin{itemize}
+  \item \texttt{run}: i metadati di un'esecuzione, cioè rete e versione dei pesi, dataset,
+      versione e licenza, risoluzione d'ingresso, runtime, decodifica delle immagini,
+      iterazioni di riscaldamento, seme, commit Git e versioni delle librerie;
+  \item \texttt{prediction}: i rilevamenti di una rete su un'immagine in una condizione, cioè
+      riquadri \texttt{[x1, y1, x2, y2]} in pixel, etichetta comune e confidenza;
+  \item \texttt{metric}: il valore di una metrica in una condizione, con il nome esatto della
+      metrica e la libreria che l'ha calcolata (RNF2).
+\end{itemize}
+Le classi \texttt{Detection}, \texttt{Sample}, \texttt{MetricResult} e \texttt{ResultSet} sono
+  i contratti tra i livelli.
+La funzione \texttt{validate\_file} controlla un file riga per riga e al primo errore indica riga
+  e campo (RNF5).
+Un valore non finito, per esempio una metrica non definita, non può entrare in un file: lo schema
+  lo rifiuta.
+
+\section{Livello dati}\label{sec:impl-dati}
+Ogni dataset è letto da un adattatore che implementa \texttt{DatasetAdapter}
+  (sezione~\ref{sec:dp-adapter}).
+L'adattatore restituisce i campioni sempre nello stesso ordine.
+Ogni campione ha l'immagine \texttt{uint8} RGB di forma \texttt{(H, W, 3)} e i riquadri di
+  riferimento in \texttt{[x1, y1, x2, y2]} in pixel.
+La Tabella~\ref{tab:impl-adattatori} riassume gli adattatori.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Dataset & Adattatore & Formato e note \\
+\midrule
+COCO val2017 & \texttt{CocoAdapter} & COCO JSON; annotazioni \texttt{iscrowd} scartate \\
+HomeObjects-3K & \texttt{HomeObjectsAdapter} & Ultralytics; coordinate normalizzate
+  convertite in pixel \\
+Foggy Cityscapes & \texttt{FoggyCityscapesAdapter} & Cityscapes; riquadri ricavati dai
+  poligoni di \texttt{gtFine}, un dataset per valore di $\beta$ \\
+BDD100K & \texttt{Bdd100kAdapter} & JSON per immagine; filtro su meteo e ora del giorno,
+  solo oggetti con \texttt{box2d} \\
+ExDark & \texttt{ExDarkAdapter} & bbGt; filtro sulla suddivisione del paper e sul tipo di
+  illuminazione \\
+\bottomrule
+\end{tabularx}
+\caption{Adattatori dei dataset.}
+\label{tab:impl-adattatori}
+\end{table}
+
+Ogni dataset ha un nome di classe proprio: ExDark scrive \texttt{People}, Cityscapes
+  \texttt{rider}.
+La classe \texttt{ClassMap} porta tutte le etichette in uno spazio comune, con una tabella YAML
+  per sorgente nella cartella \texttt{configs/class\_maps/}.
+Lo spazio comune usa i nomi delle classi di COCO, su cui sono addestrate tutte e quattro le reti.
+Una classe senza equivalente è esclusa in modo esplicito (\texttt{null} nella tabella) e i suoi
+  riquadri si scartano.
+Un'etichetta che non compare nella tabella interrompe invece la lettura, così nessuna classe
+  sparisce senza che qualcuno l'abbia deciso.
+
+La tabella delle classi dà anche l'insieme delle classi che un dataset annota.
+Le metriche confrontano le predizioni solo con queste classi: una persona trovata in
+  HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso
+  positivo.
+
+I dataset si definiscono per nome in \texttt{configs/datasets.yaml}, con il tipo di adattatore e
+  i suoi parametri, come i percorsi, i filtri e la suddivisione.
+Aggiungere un dataset in un formato già noto richiede solo una voce in questo file; un formato
+  nuovo richiede una classe registrata per nome, senza modificare il resto del codice (RNF4).
+
+\section{Reti}\label{sec:impl-reti}
+Le quattro reti implementano \texttt{DetectorAdapter} (sezione~\ref{sec:dp-adapter}), che
+  riceve un'immagine RGB e restituisce rilevamenti con etichette comuni.
+\texttt{TorchvisionDetector} carica Faster R-CNN (\texttt{fasterrcnn\_mobilenet\_v3\_large\_320\_fpn})
+  e SSDlite (\texttt{ssdlite320\_mobilenet\_v3\_large}) di torchvision.
+\texttt{UltralyticsDetector} carica YOLOv8n e YOLO11n di Ultralytics, con immagini d'ingresso di
+  640 pixel di lato.
+Tutte le reti usano la stessa soglia di confidenza, 0,05, così le curve precisione-richiamo
+  partono dallo stesso punto.
+
+I pesi sono quelli pubblicati per COCO.
+Il file \texttt{configs/weights.yaml} riporta per ogni rete il file, l'indirizzo da cui
+  scaricarlo e l'hash SHA-256.
+Prima di caricare una rete il banco controlla l'hash, e un file diverso ferma l'esecuzione
+  (RNF1).
+Prima delle misure ogni rete esegue alcune iterazioni di riscaldamento su un'immagine nera.
+Il loro numero è scritto nei metadati, insieme a risoluzione d'ingresso, runtime,
+  pre-elaborazione e post-elaborazione (RNF3).
+
+\section{Livello applicativo}\label{sec:impl-applicativo}
+Un esperimento è descritto da un file YAML versionato, come quello del
+  Listato~\ref{lst:impl-yaml}.
+Il file elenca reti, dataset, metriche, perturbazioni con le intensità, seme, dispositivo e
+  cartella dei risultati.
+Una voce \texttt{compose} descrive una condizione composta, applicata nell'ordine scritto:
+  nell'esempio, pioggia e poi sfocatura da movimento.
+Ogni combinazione di rete e dataset diventa un'esecuzione, che valuta il riferimento pulito e
+  tutte le condizioni perturbate.
+
+\begin{figure}[H]
+\small
+\begin{verbatim}
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [coco_val2017]
+metrics: [map50, map50_95, recall_small, ece]
+perturbations:
+  - {name: rain, severities: [1, 2, 3, 4, 5]}
+  - compose: [{name: rain, severity: 3}, {name: motion_blur, severity: 2}]
+device: cpu
+output_dir: results/esempio
+\end{verbatim}
+\caption{Esempio di file di esperimento.}
+\label{lst:impl-yaml}
+\end{figure}
+
+\texttt{ConfigLoader} legge il file e crea un comando \texttt{RunExperiment} per ogni
+  esecuzione (sezione~\ref{sec:dp-command}).
+Il comando crea dataset, rete, perturbazioni e metriche dai registri di \texttt{Components},
+  che associano un nome della configurazione a una classe: il livello applicativo non contiene
+  elenchi fissi di componenti (RNF4).
+\texttt{Pipeline} esegue poi, per ogni immagine, perturbazione, inferenza e registrazione dei
+  rilevamenti, e alla fine passa all'\texttt{Evaluator} predizioni e riferimenti.
+
+La casualità delle perturbazioni dipende solo dal seme dell'esperimento, dalla condizione e
+  dall'identificativo dell'immagine.
+Per ogni immagine si crea un generatore NumPy con questi tre valori, quindi la stessa immagine
+  riceve la stessa pioggia anche se cambia l'ordine di elaborazione o il numero di immagini
+  (RNF1).
+\texttt{BatchRunner} esegue i comandi in ordine e scrive nel registro delle esecuzioni
+  (\texttt{run\_log.jsonl}) una riga per esecuzione.
+La riga contiene il commit Git, con l'indicazione di eventuali modifiche non registrate,
+  l'hash della configurazione, il seme, le versioni delle librerie e il file dei risultati
+  (RNF6).
+
+Il comando \texttt{boss-bench reproduce} rigenera tutti i risultati e il report a partire dal
+  piano \texttt{configs/riproduzione.yaml} (RNF7).
+Prima di qualunque calcolo scarica i pesi mancanti e ne controlla l'hash.
+Poi legge tutti i file di esperimento e controlla che ogni cartella dei risultati stia dentro
+  \texttt{results/}.
+Infine apre ogni dataset e crea una volta ogni metrica e ogni catena di perturbazioni.
+Così un dato mancante o un nome sbagliato nella configurazione fermano il comando subito, e non
+  dopo ore di inferenza.
+L'opzione \texttt{-{}-max-images} esegue una prova ridotta, con i risultati in una cartella
+  separata che git ignora.

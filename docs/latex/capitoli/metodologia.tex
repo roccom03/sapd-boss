@@ -1,0 +1,22 @@
+\chapter{Metodologia}
+\label{chap:metodologia}
+
+% Capitolo di Edoardo: protocollo di valutazione, perturbazioni, metriche, esecuzione.
+% Punti del protocollo già fissati nel codice (17/12), da descrivere qui:
+% - soglia di confidenza 0,05 per tutte le reti (DEFAULT_SCORE_THRESHOLD);
+% - mAP e richiamo con TorchMetrics (backend pycocotools): al più 100 rilevamenti per
+%   immagine, come la valutazione COCO; dimensioni COCO sull'area del riquadro
+%   (piccoli < 32^2, medi < 96^2, grandi oltre);
+% - ECE: abbinamento greedy per confidenza, stessa classe, IoU >= 0,50, 10 intervalli;
+%   i falsi negativi non entrano;
+% - metriche calcolate solo sulle classi che il dataset annota (DatasetAdapter.annotated_classes);
+%   il file dei risultati tiene tutti i rilevamenti;
+% - una metrica non definita (nessun oggetto di una dimensione, nessun rilevamento) ferma
+%   l'esecuzione (RNF8);
+% - COCO: annotazioni iscrowd scartate, 48 immagini senza annotazioni tenute;
+%   ExDark: test del paper, 50 riquadri tagliati al bordo, un'immagine con annotazione vuota
+%   scartata;
+% - modelli approssimati di pioggia, buio e controluce (docstring di custom.py);
+% - casualità delle perturbazioni: generatore per seme, condizione e immagine (image_rng).
+
+\textit{Capitolo in scrittura.}

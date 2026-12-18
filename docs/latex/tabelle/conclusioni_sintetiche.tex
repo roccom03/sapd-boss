@@ -1,0 +1,35 @@
+% Generata da scripts/tabelle_conclusioni.py: non modificare a mano.
+% Comando: python scripts/tabelle_conclusioni.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/homeobjects_perturbate/*.metriche.jsonl
+% Sorgente: results/homeobjects_combinate/*.metriche.jsonl
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{mAP@.50 su HomeObjects-3K (validazione, 403 immagini) con le perturbazioni sintetiche alle intensità 3 e 5 e con tre combinazioni all'intensità 3; tra parentesi il calo relativo rispetto alle stesse immagini pulite. Sfocatura: da movimento; rumore: gaussiano.}
+\label{tab:concl-sintetiche}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Condizione, intensità} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+pulito & 0,499 & 0,431 & 0,614 & 0,614\\
+pioggia, 3 & 0,343 ($-$31\%) & 0,338 ($-$21\%) & 0,364 ($-$41\%) & 0,359 ($-$42\%)\\
+pioggia, 5 & 0,133 ($-$73\%) & 0,128 ($-$70\%) & 0,092 ($-$85\%) & 0,080 ($-$87\%)\\
+nebbia, 3 & 0,428 ($-$14\%) & 0,350 ($-$19\%) & 0,505 ($-$18\%) & 0,504 ($-$18\%)\\
+nebbia, 5 & 0,357 ($-$28\%) & 0,279 ($-$35\%) & 0,464 ($-$24\%) & 0,476 ($-$23\%)\\
+buio, 3 & 0,441 ($-$12\%) & 0,392 ($-$9\%) & 0,501 ($-$19\%) & 0,531 ($-$14\%)\\
+buio, 5 & 0,130 ($-$74\%) & 0,110 ($-$74\%) & 0,122 ($-$80\%) & 0,095 ($-$84\%)\\
+controluce, 3 & 0,469 ($-$6\%) & 0,406 ($-$6\%) & 0,588 ($-$4\%) & 0,552 ($-$10\%)\\
+controluce, 5 & 0,339 ($-$32\%) & 0,261 ($-$39\%) & 0,432 ($-$30\%) & 0,442 ($-$28\%)\\
+sfocatura, 3 & 0,441 ($-$11\%) & 0,403 ($-$6\%) & 0,515 ($-$16\%) & 0,529 ($-$14\%)\\
+sfocatura, 5 & 0,361 ($-$28\%) & 0,351 ($-$19\%) & 0,350 ($-$43\%) & 0,378 ($-$38\%)\\
+rumore, 3 & 0,323 ($-$35\%) & 0,311 ($-$28\%) & 0,315 ($-$49\%) & 0,296 ($-$52\%)\\
+rumore, 5 & 0,136 ($-$73\%) & 0,060 ($-$86\%) & 0,053 ($-$91\%) & 0,029 ($-$95\%)\\
+JPEG, 3 & 0,456 ($-$9\%) & 0,409 ($-$5\%) & 0,547 ($-$11\%) & 0,544 ($-$11\%)\\
+JPEG, 5 & 0,392 ($-$21\%) & 0,329 ($-$24\%) & 0,345 ($-$44\%) & 0,391 ($-$36\%)\\
+\midrule
+pioggia + buio, 3 & 0,345 ($-$31\%) & 0,319 ($-$26\%) & 0,377 ($-$39\%) & 0,369 ($-$40\%)\\
+nebbia + buio, 3 & 0,244 ($-$51\%) & 0,228 ($-$47\%) & 0,297 ($-$52\%) & 0,265 ($-$57\%)\\
+buio + rumore, 3 & 0,037 ($-$93\%) & 0,026 ($-$94\%) & 0,025 ($-$96\%) & 0,013 ($-$98\%)\\
+\bottomrule
+\end{tabularx}
+\end{table}

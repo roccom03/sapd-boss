@@ -1,1797 +1,1853 @@
 {
   "descrizione": "File completi dei risultati, fuori da git; in git ci sono i *.metriche.jsonl",
   "file": {
-    "results/reali/faster_rcnn__foggy_cityscapes_beta0.005.jsonl": {
-      "metriche": "faster_rcnn__foggy_cityscapes_beta0.005.metriche.jsonl",
-      "sha256": "b9605855af57329b637f9931562cbe39d7a10e812d0466a4cada807f01d19da8",
-      "byte": 1946473,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.005.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__foggy_cityscapes_beta0.01.jsonl": {
-      "metriche": "faster_rcnn__foggy_cityscapes_beta0.01.metriche.jsonl",
-      "sha256": "4ec98fa4631dcf8043c0f99084df04e9e4ac08088deecae67eeaadbfc73bd520",
-      "byte": 1832796,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.01.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__foggy_cityscapes_beta0.02.jsonl": {
-      "metriche": "faster_rcnn__foggy_cityscapes_beta0.02.metriche.jsonl",
-      "sha256": "1272edce54f9067bb0a8f89951e6b1bbe864adbe627d9a4321de0ea6a244898e",
-      "byte": 1648174,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.02.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__bdd100k_rainy.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_rainy.metriche.jsonl",
-      "sha256": "98cb51a8afeb77b101237a831e0c0e63a5386680e3335af71cfd422f7ff8e6db",
-      "byte": 2446308,
-      "record": {
-        "metric": 6,
-        "prediction": 738,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__bdd100k_rainy.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__bdd100k_snowy.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_snowy.metriche.jsonl",
-      "sha256": "f538637a23a2721d440366424bc168212a0da1576f1487b632d9f04596abd21a",
-      "byte": 2523084,
-      "record": {
-        "metric": 6,
-        "prediction": 769,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__bdd100k_snowy.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__bdd100k_night.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_night.metriche.jsonl",
-      "sha256": "21d142cb5c2fe25ad89766d36a28c56ce0763639b801a7bc927ea4d02aba3513",
-      "byte": 12102463,
-      "record": {
-        "metric": 6,
-        "prediction": 3929,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__bdd100k_night.jsonl.gz"
-    },
-    "results/reali/faster_rcnn__exdark_test.jsonl": {
-      "metriche": "faster_rcnn__exdark_test.metriche.jsonl",
-      "sha256": "cd8f3a695534ee54274ad62254964c236f03bbeb9e3f7a7db02201b28cb1b241",
-      "byte": 3780258,
-      "record": {
-        "metric": 6,
-        "prediction": 2563,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/faster_rcnn__exdark_test.jsonl.gz"
-    },
-    "results/reali/ssdlite__foggy_cityscapes_beta0.005.jsonl": {
-      "metriche": "ssdlite__foggy_cityscapes_beta0.005.metriche.jsonl",
-      "sha256": "292ecf2ac83f701ffa6a021eaa87a6f6bbd5a5029a500e933aa8685955f3e1f0",
-      "byte": 16240720,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.005.jsonl.gz"
-    },
-    "results/reali/ssdlite__foggy_cityscapes_beta0.01.jsonl": {
-      "metriche": "ssdlite__foggy_cityscapes_beta0.01.metriche.jsonl",
-      "sha256": "06fcee9aa958d4780006f9b4291dfc267940f49d35fdeeba89ff2cbb2cbe0064",
-      "byte": 15722973,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.01.jsonl.gz"
-    },
-    "results/reali/ssdlite__foggy_cityscapes_beta0.02.jsonl": {
-      "metriche": "ssdlite__foggy_cityscapes_beta0.02.metriche.jsonl",
-      "sha256": "f5af3b3434e5c654c4cc25a64841ce736e7895fae0020b0f5d30cb1f6bd883c6",
-      "byte": 15168991,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.02.jsonl.gz"
-    },
-    "results/reali/ssdlite__bdd100k_rainy.jsonl": {
-      "metriche": "ssdlite__bdd100k_rainy.metriche.jsonl",
-      "sha256": "053d854b5f0671cc7dd09350e20af70c30e0f31c12c282278b65198c6cb385cf",
-      "byte": 24564102,
-      "record": {
-        "metric": 6,
-        "prediction": 738,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__bdd100k_rainy.jsonl.gz"
-    },
-    "results/reali/ssdlite__bdd100k_snowy.jsonl": {
-      "metriche": "ssdlite__bdd100k_snowy.metriche.jsonl",
-      "sha256": "f93c81d50a89da5ff2b29252e81f89d819b4c3cbd8dffea8294c1823a7fab6dc",
-      "byte": 25616544,
-      "record": {
-        "metric": 6,
-        "prediction": 769,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__bdd100k_snowy.jsonl.gz"
-    },
-    "results/reali/ssdlite__bdd100k_night.jsonl": {
-      "metriche": "ssdlite__bdd100k_night.metriche.jsonl",
-      "sha256": "fa2f7f1542dc43d2079a8a2538a7cf1efe3f4dc6f96e51bf6e472bd6ceb70c38",
-      "byte": 147052906,
-      "record": {
-        "metric": 6,
-        "prediction": 3929,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__bdd100k_night.jsonl.gz"
-    },
-    "results/reali/ssdlite__exdark_test.jsonl": {
-      "metriche": "ssdlite__exdark_test.metriche.jsonl",
-      "sha256": "c31e679c56f77932dd5c98c9600de671bca07dde5bfaf2c998336c73db6e0a75",
-      "byte": 42802634,
-      "record": {
-        "metric": 6,
-        "prediction": 2563,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/ssdlite__exdark_test.jsonl.gz"
-    },
-    "results/reali/yolov8n__foggy_cityscapes_beta0.005.jsonl": {
-      "metriche": "yolov8n__foggy_cityscapes_beta0.005.metriche.jsonl",
-      "sha256": "a676c717c05c2470250a58b25fa78fa5766cc1c092ad159471681a9b561696b9",
-      "byte": 1694555,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.005.jsonl.gz"
-    },
-    "results/reali/yolov8n__foggy_cityscapes_beta0.01.jsonl": {
-      "metriche": "yolov8n__foggy_cityscapes_beta0.01.metriche.jsonl",
-      "sha256": "b7b337c948e75537a430c7c8512b912b0f3886699214c771f1014dd7d9cbe22c",
-      "byte": 1519305,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.01.jsonl.gz"
-    },
-    "results/reali/yolov8n__foggy_cityscapes_beta0.02.jsonl": {
-      "metriche": "yolov8n__foggy_cityscapes_beta0.02.metriche.jsonl",
-      "sha256": "b2cae6c051299a9ce4d1b58f30a0868e01f2fde7afd3131993f8d803bca6d145",
-      "byte": 1231667,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.02.jsonl.gz"
-    },
-    "results/reali/yolov8n__bdd100k_rainy.jsonl": {
-      "metriche": "yolov8n__bdd100k_rainy.metriche.jsonl",
-      "sha256": "4788a166588ca265dd438982a265646550b363d01173102d6f2bf58c1fdd7a22",
-      "byte": 2367978,
-      "record": {
-        "metric": 6,
-        "prediction": 738,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__bdd100k_rainy.jsonl.gz"
-    },
-    "results/reali/yolov8n__bdd100k_snowy.jsonl": {
-      "metriche": "yolov8n__bdd100k_snowy.metriche.jsonl",
-      "sha256": "399567eb86619811827a3d804a54ed3da096e3d73b038800e13c194a5288c144",
-      "byte": 2537423,
-      "record": {
-        "metric": 6,
-        "prediction": 769,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__bdd100k_snowy.jsonl.gz"
-    },
-    "results/reali/yolov8n__bdd100k_night.jsonl": {
-      "metriche": "yolov8n__bdd100k_night.metriche.jsonl",
-      "sha256": "bf7ed4d07793e32b729811b97aacdd8efc2681e6cc9cb4d93b5acf7af5ab11f7",
-      "byte": 12613381,
-      "record": {
-        "metric": 6,
-        "prediction": 3929,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__bdd100k_night.jsonl.gz"
-    },
-    "results/reali/yolov8n__exdark_test.jsonl": {
-      "metriche": "yolov8n__exdark_test.metriche.jsonl",
-      "sha256": "1bd5e2e900996c5149104c408d5489f68136c5f1d5b7ef8d9d90637819f3858b",
-      "byte": 3280599,
-      "record": {
-        "metric": 6,
-        "prediction": 2563,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolov8n__exdark_test.jsonl.gz"
-    },
-    "results/reali/yolo11n__foggy_cityscapes_beta0.005.jsonl": {
-      "metriche": "yolo11n__foggy_cityscapes_beta0.005.metriche.jsonl",
-      "sha256": "e2ae229bc7ec3fc8dfee76106cdbfa4a6283a2e5f5879ca96164d07520796992",
-      "byte": 1752853,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.005.jsonl.gz"
-    },
-    "results/reali/yolo11n__foggy_cityscapes_beta0.01.jsonl": {
-      "metriche": "yolo11n__foggy_cityscapes_beta0.01.metriche.jsonl",
-      "sha256": "21d9d93d308a6e92c8cabc3d6b1307fc40085ae221de6802ba443812e2c67de7",
-      "byte": 1603477,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.01.jsonl.gz"
-    },
-    "results/reali/yolo11n__foggy_cityscapes_beta0.02.jsonl": {
-      "metriche": "yolo11n__foggy_cityscapes_beta0.02.metriche.jsonl",
-      "sha256": "537b242cf54f55feea62850cfb94d12c0c3f55f520cdf0eb2ef8b3025397ac0c",
-      "byte": 1351565,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.02.jsonl.gz"
-    },
-    "results/reali/yolo11n__bdd100k_rainy.jsonl": {
-      "metriche": "yolo11n__bdd100k_rainy.metriche.jsonl",
-      "sha256": "225d73c521637bfa1038636cb0290851c08060c7c0de5ebaf185bc4b9ee3fb10",
-      "byte": 2391540,
-      "record": {
-        "metric": 6,
-        "prediction": 738,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__bdd100k_rainy.jsonl.gz"
-    },
-    "results/reali/yolo11n__bdd100k_snowy.jsonl": {
-      "metriche": "yolo11n__bdd100k_snowy.metriche.jsonl",
-      "sha256": "67a76615573b45274d679e324b03ce9aa82aa551a85599a8cf7d1f910ab5929b",
-      "byte": 2480086,
-      "record": {
-        "metric": 6,
-        "prediction": 769,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__bdd100k_snowy.jsonl.gz"
-    },
-    "results/reali/yolo11n__bdd100k_night.jsonl": {
-      "metriche": "yolo11n__bdd100k_night.metriche.jsonl",
-      "sha256": "a9d482bea02ccad19e4edf17ada207bbe4dfa73c7d7a2e18c20f1750e6419de5",
-      "byte": 11748195,
-      "record": {
-        "metric": 6,
-        "prediction": 3929,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__bdd100k_night.jsonl.gz"
-    },
-    "results/reali/yolo11n__exdark_test.jsonl": {
-      "metriche": "yolo11n__exdark_test.metriche.jsonl",
-      "sha256": "68d263de6907fa48eceb40730c9d7c76d3c07acd9f1262155b8a48a96a9bffb5",
-      "byte": 3268747,
-      "record": {
-        "metric": 6,
-        "prediction": 2563,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/reali/yolo11n__exdark_test.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_low.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_low.metriche.jsonl",
-      "sha256": "702ed7d14774cff558f78da52a2f621a0471622897aec307b014c3adf9f92be3",
-      "byte": 110944,
-      "record": {
-        "metric": 3,
-        "prediction": 134,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_low.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_ambient.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_ambient.metriche.jsonl",
-      "sha256": "e5ca1ba39b55039c61d3035da5c500699070cacd1987838a45a39585231a28dc",
-      "byte": 1113904,
-      "record": {
-        "metric": 3,
-        "prediction": 925,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_ambient.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_object.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_object.metriche.jsonl",
-      "sha256": "5f0d375434521befa02c81ec99a3c05046fe9a77590005be9ed8a45565c72321",
-      "byte": 235833,
-      "record": {
-        "metric": 3,
-        "prediction": 144,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_object.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_single.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_single.metriche.jsonl",
-      "sha256": "ff8e67309b498da9ef15a95697f0c7b29a0660dc6a496c9d78b9005f86b95bf8",
-      "byte": 333198,
-      "record": {
-        "metric": 3,
-        "prediction": 255,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_single.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_weak.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_weak.metriche.jsonl",
-      "sha256": "73b63cadf1e37eb1504b6706fe229fbbd82b7c904c1ca05d8ede8fabbf7c1a01",
-      "byte": 490074,
-      "record": {
-        "metric": 3,
-        "prediction": 232,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_weak.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_strong.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_strong.metriche.jsonl",
-      "sha256": "bf32e2fb2d64f7963ab2a561d5cb1c3289a3164d8976f3ea3689127b2edd93ec",
-      "byte": 1061573,
-      "record": {
-        "metric": 3,
-        "prediction": 538,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_strong.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_screen.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_screen.metriche.jsonl",
-      "sha256": "e05c5df6614e75e2ab6f6b59e8190564d3dd5cab09f3d4e2e89b81130a8a67d1",
-      "byte": 62150,
-      "record": {
-        "metric": 3,
-        "prediction": 28,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_screen.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_window.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_window.metriche.jsonl",
-      "sha256": "304178a0c39a10677c1f01171cda4e24e2d3d109da7f277a4289330a35bb424a",
-      "byte": 165646,
-      "record": {
-        "metric": 3,
-        "prediction": 119,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_window.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_shadow.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_shadow.metriche.jsonl",
-      "sha256": "e9c26580ee03a44efc0d23a93de63a41ec7dc01139bb7f4438c18b73da1ac641",
-      "byte": 28682,
-      "record": {
-        "metric": 3,
-        "prediction": 14,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_shadow.jsonl.gz"
-    },
-    "results/exdark_luce/faster_rcnn__exdark_test_twilight.jsonl": {
-      "metriche": "faster_rcnn__exdark_test_twilight.metriche.jsonl",
-      "sha256": "3a8141b6ce8e802eafbd02161a8a1f65c7b3f7a6a4776487c65cca72618b4529",
-      "byte": 209434,
-      "record": {
-        "metric": 3,
-        "prediction": 174,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_twilight.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_low.jsonl": {
-      "metriche": "ssdlite__exdark_test_low.metriche.jsonl",
-      "sha256": "b7e36c27019676e9123572092a202d723f55758dfd2f28419c712584706ab1d2",
-      "byte": 948299,
-      "record": {
-        "metric": 3,
-        "prediction": 134,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_low.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_ambient.jsonl": {
-      "metriche": "ssdlite__exdark_test_ambient.metriche.jsonl",
-      "sha256": "b1e6c7fc514df693ee6462b24f5293ca674f4a5bda521fb9065d8d439911c74a",
-      "byte": 9354427,
-      "record": {
-        "metric": 3,
-        "prediction": 925,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_ambient.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_object.jsonl": {
-      "metriche": "ssdlite__exdark_test_object.metriche.jsonl",
-      "sha256": "04c2aa600478f028a7d7f9a3b6e2579eb13a3428ce4283f6ba287d0a6e7d0693",
-      "byte": 1661226,
-      "record": {
-        "metric": 3,
-        "prediction": 144,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_object.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_single.jsonl": {
-      "metriche": "ssdlite__exdark_test_single.metriche.jsonl",
-      "sha256": "1ac56ecbb4786ed2c9aab8e3166e8ca691b121af8b2dd49b095f23d78de78cd5",
-      "byte": 4176788,
-      "record": {
-        "metric": 3,
-        "prediction": 255,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_single.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_weak.jsonl": {
-      "metriche": "ssdlite__exdark_test_weak.metriche.jsonl",
-      "sha256": "bd414c0bb22a8f555bd1e870e399153c2b8d4b246e58f1f7d8ec26ff52b10062",
-      "byte": 6213547,
-      "record": {
-        "metric": 3,
-        "prediction": 232,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_weak.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_strong.jsonl": {
-      "metriche": "ssdlite__exdark_test_strong.metriche.jsonl",
-      "sha256": "3910398f06e1950bc50d14022f37e04693919c542db6b28de24dd8ef4abd2c18",
-      "byte": 14359017,
-      "record": {
-        "metric": 3,
-        "prediction": 538,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_strong.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_screen.jsonl": {
-      "metriche": "ssdlite__exdark_test_screen.metriche.jsonl",
-      "sha256": "7b7e0a181641d41dbe3b744d5d4441d05c8b93e6eb22f662e7048ac185afc35b",
-      "byte": 507526,
-      "record": {
-        "metric": 3,
-        "prediction": 28,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_screen.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_window.jsonl": {
-      "metriche": "ssdlite__exdark_test_window.metriche.jsonl",
-      "sha256": "37dd9a34bc526c73eb6d6c7c4fcf13761c45ce31744e960854f92b46a6903a95",
-      "byte": 1600910,
-      "record": {
-        "metric": 3,
-        "prediction": 119,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_window.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_shadow.jsonl": {
-      "metriche": "ssdlite__exdark_test_shadow.metriche.jsonl",
-      "sha256": "ca3da6318dffe45244d1c2eb8a7558329132074a293c9c6899b3b170e38b73b5",
-      "byte": 344032,
-      "record": {
-        "metric": 3,
-        "prediction": 14,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_shadow.jsonl.gz"
-    },
-    "results/exdark_luce/ssdlite__exdark_test_twilight.jsonl": {
-      "metriche": "ssdlite__exdark_test_twilight.metriche.jsonl",
-      "sha256": "260e96e86fa42f12f4aac0b9b3af0f95ffc63bc0cab44c847c3429d49315dde5",
-      "byte": 3667735,
-      "record": {
-        "metric": 3,
-        "prediction": 174,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/ssdlite__exdark_test_twilight.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_low.jsonl": {
-      "metriche": "yolov8n__exdark_test_low.metriche.jsonl",
-      "sha256": "175f0daaa800dc484d9ba2597badd0fa1d3be532e276e63c1443669e073b2a8f",
-      "byte": 69088,
-      "record": {
-        "metric": 3,
-        "prediction": 134,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_low.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_ambient.jsonl": {
-      "metriche": "yolov8n__exdark_test_ambient.metriche.jsonl",
-      "sha256": "f69f757af9ea7a4affa1d145f83c7a0d3d15bc3ccd0c421373e9d790e883a623",
-      "byte": 859638,
-      "record": {
-        "metric": 3,
-        "prediction": 925,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_ambient.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_object.jsonl": {
-      "metriche": "yolov8n__exdark_test_object.metriche.jsonl",
-      "sha256": "4e0fcfb15584f4cca32b367a645b8014b419b2eb5edd4ee15cec4b258b56e53e",
-      "byte": 225040,
-      "record": {
-        "metric": 3,
-        "prediction": 144,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_object.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_single.jsonl": {
-      "metriche": "yolov8n__exdark_test_single.metriche.jsonl",
-      "sha256": "08f0057ed65321467a2a9515c6e32b9ca6166462052711b391c4ea80fd97f001",
-      "byte": 278983,
-      "record": {
-        "metric": 3,
-        "prediction": 255,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_single.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_weak.jsonl": {
-      "metriche": "yolov8n__exdark_test_weak.metriche.jsonl",
-      "sha256": "f7290053cf4b609baf3fa361a5d76f84f5783467328a88aef3afcb2d4ed6193d",
-      "byte": 419636,
-      "record": {
-        "metric": 3,
-        "prediction": 232,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_weak.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_strong.jsonl": {
-      "metriche": "yolov8n__exdark_test_strong.metriche.jsonl",
-      "sha256": "f0697dd7f1227583084114cb4d2f7e9b1f823c3372115160b99eeead394bc2aa",
-      "byte": 1051149,
-      "record": {
-        "metric": 3,
-        "prediction": 538,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_strong.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_screen.jsonl": {
-      "metriche": "yolov8n__exdark_test_screen.metriche.jsonl",
-      "sha256": "986eaf9a8e787af2af4dfe8a25eaf57a4e556d690e84019d8e94eafe76986a34",
-      "byte": 63400,
-      "record": {
-        "metric": 3,
-        "prediction": 28,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_screen.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_window.jsonl": {
-      "metriche": "yolov8n__exdark_test_window.metriche.jsonl",
-      "sha256": "b5c1b550e729816896f23bc290317cb3428d58f1b28b064f70309107072ca79a",
-      "byte": 135263,
-      "record": {
-        "metric": 3,
-        "prediction": 119,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_window.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_shadow.jsonl": {
-      "metriche": "yolov8n__exdark_test_shadow.metriche.jsonl",
-      "sha256": "6e7bc75cbc95cff3511be5341bba5e895fdf806d140990ca39049e03998f9446",
-      "byte": 26942,
-      "record": {
-        "metric": 3,
-        "prediction": 14,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_shadow.jsonl.gz"
-    },
-    "results/exdark_luce/yolov8n__exdark_test_twilight.jsonl": {
-      "metriche": "yolov8n__exdark_test_twilight.metriche.jsonl",
-      "sha256": "aefcfb2f746838ce62bda78a87ae4846bf3293f0957008afe522cfe4572f7870",
-      "byte": 181964,
-      "record": {
-        "metric": 3,
-        "prediction": 174,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolov8n__exdark_test_twilight.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_low.jsonl": {
-      "metriche": "yolo11n__exdark_test_low.metriche.jsonl",
-      "sha256": "8922fd9ffdcc92e2d4fdfd182cc28f2b9d7504b4d4a54923aa200602dd689e09",
-      "byte": 72720,
-      "record": {
-        "metric": 3,
-        "prediction": 134,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_low.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_ambient.jsonl": {
-      "metriche": "yolo11n__exdark_test_ambient.metriche.jsonl",
-      "sha256": "dd893d379f435ae3656f4c7c030a77f270b1fc5a9c8f661658d45c2a244fd214",
-      "byte": 861884,
-      "record": {
-        "metric": 3,
-        "prediction": 925,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_ambient.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_object.jsonl": {
-      "metriche": "yolo11n__exdark_test_object.metriche.jsonl",
-      "sha256": "31a44d171101cfddc3d1a8fca54387667df636afabc4613d2f6e5067ae25d458",
-      "byte": 205509,
-      "record": {
-        "metric": 3,
-        "prediction": 144,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_object.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_single.jsonl": {
-      "metriche": "yolo11n__exdark_test_single.metriche.jsonl",
-      "sha256": "f53107d45d5f908fbe3f9ddee1c10a53536f39b08b972c859b7cd218f4352b22",
-      "byte": 278841,
-      "record": {
-        "metric": 3,
-        "prediction": 255,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_single.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_weak.jsonl": {
-      "metriche": "yolo11n__exdark_test_weak.metriche.jsonl",
-      "sha256": "62e9c2030b5ad6762eed936faa746b381f10e1c42fa34c9b17c4d2e9f7e71785",
-      "byte": 424772,
-      "record": {
-        "metric": 3,
-        "prediction": 232,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_weak.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_strong.jsonl": {
-      "metriche": "yolo11n__exdark_test_strong.metriche.jsonl",
-      "sha256": "5204b269dbed5285c700fa8bb00b034e0217116caad23fae83b3571cc9c540bc",
-      "byte": 1042048,
-      "record": {
-        "metric": 3,
-        "prediction": 538,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_strong.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_screen.jsonl": {
-      "metriche": "yolo11n__exdark_test_screen.metriche.jsonl",
-      "sha256": "8b12a4e4b91a9cc4d7254103bc49511c7901ca11d65b660d427384343fea955b",
-      "byte": 58230,
-      "record": {
-        "metric": 3,
-        "prediction": 28,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_screen.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_window.jsonl": {
-      "metriche": "yolo11n__exdark_test_window.metriche.jsonl",
-      "sha256": "d5a17506567e7ffacb172b127c8f924625bfeb4d3660263b1d2ef28d4c2b1091",
-      "byte": 150615,
-      "record": {
-        "metric": 3,
-        "prediction": 119,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_window.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_shadow.jsonl": {
-      "metriche": "yolo11n__exdark_test_shadow.metriche.jsonl",
-      "sha256": "4851af11bca8cdc970981b43861337b8ee829f34ceb80c820ce88714ea000347",
-      "byte": 25275,
-      "record": {
-        "metric": 3,
-        "prediction": 14,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_shadow.jsonl.gz"
-    },
-    "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl": {
-      "metriche": "yolo11n__exdark_test_twilight.metriche.jsonl",
-      "sha256": "99fff2782247bd50899ffb4aef508f7b7ed8d461fab3aad2cd9fc977908be893",
-      "byte": 179362,
-      "record": {
-        "metric": 3,
-        "prediction": 174,
-        "run": 1
-      },
-      "commit": [
-        "4eacd505baa1d561f46d62b8fb6c9982495acee5"
-      ],
-      "archivio": "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl.gz"
-    },
-    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_clear_day.metriche.jsonl",
-      "sha256": "8b728408040a40f98942239e2cddb86c1e8c90c45399a8b44c635ba309a16430",
-      "byte": 5993728,
-      "record": {
-        "metric": 6,
-        "prediction": 1764,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d"
-      ],
-      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_rainy_day.metriche.jsonl",
-      "sha256": "ec5891e1ad8321fd8f9108edc7705e082398d6519fa92552b5d4210f1bdc1074",
-      "byte": 1377173,
-      "record": {
-        "metric": 6,
-        "prediction": 396,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_snowy_day.metriche.jsonl",
-      "sha256": "796bcbf9d679d033dd11c41b7a80fe57ad0c19f5d09698907e487dd402132e54",
-      "byte": 1419006,
-      "record": {
-        "metric": 6,
-        "prediction": 422,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl": {
-      "metriche": "faster_rcnn__bdd100k_clear_night.metriche.jsonl",
-      "sha256": "e5531de3e915bae7e494e5304577bd0cbdba44c3f12d05c07f788d0f7a45a5f1",
-      "byte": 10127612,
-      "record": {
-        "metric": 6,
-        "prediction": 3274,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl.gz"
-    },
-    "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl": {
-      "metriche": "ssdlite__bdd100k_clear_day.metriche.jsonl",
-      "sha256": "53475f2b839a92b7c8fcf328089e28f3fd15f90d3f38163d90251aeeae2d7749",
-      "byte": 56277339,
-      "record": {
-        "metric": 6,
-        "prediction": 1764,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl": {
-      "metriche": "ssdlite__bdd100k_rainy_day.metriche.jsonl",
-      "sha256": "a5efdd0632619aa7d7de6629ff2c5b053cf987a93ce3810381465ebde2957d99",
-      "byte": 12060367,
-      "record": {
-        "metric": 6,
-        "prediction": 396,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl": {
-      "metriche": "ssdlite__bdd100k_snowy_day.metriche.jsonl",
-      "sha256": "e35861573d8c9602357e220fadb491ff6565a56e7e30b397566933e814431409",
-      "byte": 12810856,
-      "record": {
-        "metric": 6,
-        "prediction": 422,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl": {
-      "metriche": "ssdlite__bdd100k_clear_night.metriche.jsonl",
-      "sha256": "6817b54e885a3dd2e55520aaa5e22a6f90f0ee5e7bf1511b172283a1efe290b5",
-      "byte": 122782810,
-      "record": {
-        "metric": 6,
-        "prediction": 3274,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl": {
-      "metriche": "yolov8n__bdd100k_clear_day.metriche.jsonl",
-      "sha256": "3e3165c6ea6ecc5c0cda1c9494fdb1e1fb9ce4b2608253fe2736274f53843f0c",
-      "byte": 5164450,
-      "record": {
-        "metric": 6,
-        "prediction": 1764,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl": {
-      "metriche": "yolov8n__bdd100k_rainy_day.metriche.jsonl",
-      "sha256": "be4fec1fd758133da3028e45f5ff7fa01a5e9b74d6c751fe837e40c3044cba79",
-      "byte": 1283443,
-      "record": {
-        "metric": 6,
-        "prediction": 396,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl": {
-      "metriche": "yolov8n__bdd100k_snowy_day.metriche.jsonl",
-      "sha256": "56e8a8d75f2c4cebd7cc825c9605b913d7dca3412987f3330c5ed9adca15d35f",
-      "byte": 1373254,
-      "record": {
-        "metric": 6,
-        "prediction": 422,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl": {
-      "metriche": "yolov8n__bdd100k_clear_night.metriche.jsonl",
-      "sha256": "d9a2aaf3a86ad027cf234f2767912a54e5bfc84aeb747a7c6c1b5f066fb6480b",
-      "byte": 10562832,
-      "record": {
-        "metric": 6,
-        "prediction": 3274,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl": {
-      "metriche": "yolo11n__bdd100k_clear_day.metriche.jsonl",
-      "sha256": "7edfafa693d155e5976c43bd2ec9bc3aae66a5ec0d8e2368d11ba632da6f4bbd",
-      "byte": 5133124,
-      "record": {
-        "metric": 6,
-        "prediction": 1764,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl": {
-      "metriche": "yolo11n__bdd100k_rainy_day.metriche.jsonl",
-      "sha256": "ebf4623608d0ad56b2d00f693068500b46042f3d1d20f4aded8e7863c90f9eb7",
-      "byte": 1301734,
-      "record": {
-        "metric": 6,
-        "prediction": 396,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl": {
-      "metriche": "yolo11n__bdd100k_snowy_day.metriche.jsonl",
-      "sha256": "215181d5f38a101f891048da62c6b5e489abe7dd286133e5bc2bbd71e5fac256",
-      "byte": 1354375,
-      "record": {
-        "metric": 6,
-        "prediction": 422,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl.gz"
-    },
-    "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl": {
-      "metriche": "yolo11n__bdd100k_clear_night.metriche.jsonl",
-      "sha256": "e1abf473ef7f5fdab623ec018dc4f650677d23aa016f62fe483ffd7487128ab7",
-      "byte": 9731807,
-      "record": {
-        "metric": 6,
-        "prediction": 3274,
-        "run": 1
-      },
-      "commit": [
-        "aeef042a0768df6ba5c87c394a0af9f1e42e8b2d-dirty"
-      ],
-      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl.gz"
-    },
-    "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl": {
-      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
-      "sha256": "d28b046d9dacafa3d323dd22729c70b92ebf050221da5452ad91d478e6d9e012",
-      "byte": 2904029,
-      "record": {
-        "metric": 24,
-        "prediction": 1612,
-        "run": 1
-      },
-      "commit": [
-        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f"
-      ],
-      "archivio": "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl": {
-      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
-      "sha256": "757742ed4dabc469c0d39101b1bfff25cb5f9139c13eef2188fb07672def3029",
-      "byte": 23920528,
-      "record": {
-        "metric": 24,
-        "prediction": 1612,
-        "run": 1
-      },
-      "commit": [
-        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
-      ],
-      "archivio": "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl": {
-      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
-      "sha256": "e2464fe88f56bcd8c5ad311e2aa78c7b67dab1fda89cf8cd939a04ac3f23167e",
-      "byte": 2329553,
-      "record": {
-        "metric": 24,
-        "prediction": 1612,
-        "run": 1
-      },
-      "commit": [
-        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
-      ],
-      "archivio": "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl": {
-      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
-      "sha256": "732db7a717385c2e237bce3702ad142a4be81ba893047dbc7817102cd3c95d89",
-      "byte": 2358120,
-      "record": {
-        "metric": 24,
-        "prediction": 1612,
-        "run": 1
-      },
-      "commit": [
-        "c7df753b1d1c9e3fba3ce624cdd44a079b4d036f-dirty"
-      ],
-      "archivio": "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl.gz"
-    },
-    "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl": {
-      "metriche": "faster_rcnn__cityscapes_val.metriche.jsonl",
-      "sha256": "55ed10694e01ddbcb8686fffa1474d9f2c967e9fd623ad9ecdcec180518b1b12",
-      "byte": 2009447,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "0d76b30c928d6731011384e966c29e5ca81d7985"
-      ],
-      "archivio": "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl.gz"
-    },
-    "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl": {
-      "metriche": "ssdlite__cityscapes_val.metriche.jsonl",
-      "sha256": "773247effe898a9a512c63b47f54fcbd93dce8a5eb9b3a0c00b24dd43cfb32e1",
-      "byte": 16991695,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
-      ],
-      "archivio": "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl.gz"
-    },
-    "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl": {
-      "metriche": "yolov8n__cityscapes_val.metriche.jsonl",
-      "sha256": "50b5c0ee9dcdc3588da8f76709d54d1fb44b6598e3f4b20b2ca7c6fcca3b12b9",
-      "byte": 1820612,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
-      ],
-      "archivio": "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl.gz"
-    },
-    "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl": {
-      "metriche": "yolo11n__cityscapes_val.metriche.jsonl",
-      "sha256": "78c8d675440fa0762890b668604de1d59a2f0b56d669e095b0f82d460de677d6",
-      "byte": 1845601,
-      "record": {
-        "metric": 6,
-        "prediction": 500,
-        "run": 1
-      },
-      "commit": [
-        "0d76b30c928d6731011384e966c29e5ca81d7985-dirty"
-      ],
-      "archivio": "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl.gz"
-    },
-    "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl": {
-      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
-      "sha256": "e3abd41f026080c0fbd6e219ebca04e52665c30395b6efce74fa77b5b2ded0a9",
-      "byte": 31900785,
-      "record": {
-        "metric": 216,
-        "prediction": 14508,
-        "run": 1
-      },
-      "commit": [
-        "d1ec467d635044c42fc3803f9014f70a505fdb9d"
-      ],
-      "archivio": "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl": {
-      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
-      "sha256": "7a2b6f253f21f568cb655fe2bc9d991fd8d35a30307b8f0eabaf6ef47240ac36",
-      "byte": 237364193,
-      "record": {
-        "metric": 216,
-        "prediction": 14508,
-        "run": 1
-      },
-      "commit": [
-        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
-      ],
-      "archivio": "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl": {
-      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
-      "sha256": "205ee8e732df9cc8dda05db44e3fb7018e7bf15d59dcca4d8fc88144b2763131",
-      "byte": 28780188,
-      "record": {
-        "metric": 216,
-        "prediction": 14508,
-        "run": 1
-      },
-      "commit": [
-        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
-      ],
-      "archivio": "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl.gz"
-    },
-    "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl": {
-      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
-      "sha256": "2b416b8e2d6bfb7b28e36ea9d43bd6d740ca992da47d7103435cf74f8987cd0d",
-      "byte": 27923600,
-      "record": {
-        "metric": 216,
-        "prediction": 14508,
-        "run": 1
-      },
-      "commit": [
-        "d1ec467d635044c42fc3803f9014f70a505fdb9d-dirty"
-      ],
-      "archivio": "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl.gz"
-    },
     "results/acdc_coppie/faster_rcnn__acdc_fog_val.jsonl": {
       "metriche": "faster_rcnn__acdc_fog_val.metriche.jsonl",
-      "sha256": "d89b09ee83a8a0d459dd14d69313d501adb1cef0844d612aa26d27e4d17760cd",
-      "byte": 134561,
+      "sha256": "a689b42028672c281f8fdc14fe7fc94c3c5e77050a32e62550f8893413a674cc",
+      "byte": 134950,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_fog_val.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_fog_val_ref.jsonl": {
       "metriche": "faster_rcnn__acdc_fog_val_ref.metriche.jsonl",
-      "sha256": "b791fbd8645510a9efa8bedf14a454350f845710aac2a791fc94f885380f6bd3",
-      "byte": 144600,
+      "sha256": "7211b57a63fddbf14638940d96815f794c2fe3dba86b1eb0787fc6160ad28b35",
+      "byte": 144976,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_fog_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_night_val.jsonl": {
       "metriche": "faster_rcnn__acdc_night_val.metriche.jsonl",
-      "sha256": "d240cad15af6640d43167dc516f7a87bc2814055e76b08e6e7c034b4384bd0ad",
-      "byte": 116031,
+      "sha256": "9defaa17c391c605276d6d3fa7023a0eab9fd689e069af9aba8bca55a1904275",
+      "byte": 116417,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_night_val.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_night_val_ref.jsonl": {
       "metriche": "faster_rcnn__acdc_night_val_ref.metriche.jsonl",
-      "sha256": "ecdf9669a89e36d3d7233e1c1a1420ab20a546cf418bf37d3d840a2b9a59baf3",
-      "byte": 168920,
+      "sha256": "6e69edd38bb1c9dcc87ed0bb44cac551a054abc14458cd8580bfea077ba4f43d",
+      "byte": 169314,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_night_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_rain_val.jsonl": {
       "metriche": "faster_rcnn__acdc_rain_val.metriche.jsonl",
-      "sha256": "a876bae033e2348b88d02bab231b2d3eed5e384b3ba518aa48f0db92c2d7d237",
-      "byte": 162293,
+      "sha256": "5c5289c5fccf1f37c4f797f1e87b9ba09b089d055563f76b1a2ba1257598ed3e",
+      "byte": 162678,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_rain_val.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_rain_val_ref.jsonl": {
       "metriche": "faster_rcnn__acdc_rain_val_ref.metriche.jsonl",
-      "sha256": "53b9c9ff5e87a4d884b9b9b9ec008ef617907d28813ae6406436543a86fec3d2",
-      "byte": 168726,
+      "sha256": "742ef7bf7aa7134f888515ce6a170eb7daa28c2ed41d79d4396c909e1bf024ed",
+      "byte": 169120,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_rain_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_snow_val.jsonl": {
       "metriche": "faster_rcnn__acdc_snow_val.metriche.jsonl",
-      "sha256": "515d9ef39050f0d6b63ca60f1c24ef4a484dc954a74023285fee9c539e551788",
-      "byte": 177105,
+      "sha256": "86a44e6090788499d906c153680a0c2055ef2ace433874ee77f9509abe36a5c4",
+      "byte": 177490,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_snow_val.jsonl.gz"
     },
     "results/acdc_coppie/faster_rcnn__acdc_snow_val_ref.jsonl": {
       "metriche": "faster_rcnn__acdc_snow_val_ref.metriche.jsonl",
-      "sha256": "c18c9a0dc5800405bf1af53abff273b93dc90e5c50db2568937e10b625304280",
-      "byte": 147173,
+      "sha256": "67985df5f9041f8202915ef845f53ee779b34c80ff10aa986e85597efff3304d",
+      "byte": 147565,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/faster_rcnn__acdc_snow_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_fog_val.jsonl": {
       "metriche": "ssdlite__acdc_fog_val.metriche.jsonl",
-      "sha256": "d668afc892ef451604b36d4df820de8ae9d6f3af59d98381c2754dbf9e179f19",
-      "byte": 1664739,
+      "sha256": "97f07dc12e3700d849d4f6b79435a9fd38e7a54c38413f6a7271cf15b2d5d286",
+      "byte": 1665114,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_fog_val.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_fog_val_ref.jsonl": {
       "metriche": "ssdlite__acdc_fog_val_ref.metriche.jsonl",
-      "sha256": "de954c237ad8e81af0198955d2b9512d26a391a7eda69793a1bc876f48f1b429",
-      "byte": 1714645,
+      "sha256": "ec44998055a75eed46799ad0be4ad4a99cfdafa8e40a8222271477a5666d745c",
+      "byte": 1715014,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_fog_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_night_val.jsonl": {
       "metriche": "ssdlite__acdc_night_val.metriche.jsonl",
-      "sha256": "2e59c53cb6640857d136b3adab2c5163e89b126167adb159d025d558e304e29a",
-      "byte": 2038429,
+      "sha256": "782041164632d4e0d05aeca81d34795ee1d8b8bec47c2803812a9774c1a7dee8",
+      "byte": 2038808,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_night_val.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_night_val_ref.jsonl": {
       "metriche": "ssdlite__acdc_night_val_ref.metriche.jsonl",
-      "sha256": "69c45e4bd4ced017cc5a0fe60843712fb3a09303c42164ec25cab93a29418178",
-      "byte": 2055128,
+      "sha256": "e1bd0d31d420459b988d09f06fe51ed0d54c726e14233f19e617e8822cad5596",
+      "byte": 2055515,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_night_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_rain_val.jsonl": {
       "metriche": "ssdlite__acdc_rain_val.metriche.jsonl",
-      "sha256": "0ca86273fe0d49fc2761ac406629b410be99d9ead41803461d6c800b43b07598",
-      "byte": 1773238,
+      "sha256": "154ba68c8705e43c4c66911370ffabd503435ec5952b654664aa1a35de1df710",
+      "byte": 1773615,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_rain_val.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_rain_val_ref.jsonl": {
       "metriche": "ssdlite__acdc_rain_val_ref.metriche.jsonl",
-      "sha256": "93f576818c390d952eea25b12be26c34fd960d50ac73aeae2349f1b62739734d",
-      "byte": 1852024,
+      "sha256": "5bc72a561d834dff157b0e70b764367a71e76b1fe5fc933e0e287eb0417f6a60",
+      "byte": 1852409,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_rain_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_snow_val.jsonl": {
       "metriche": "ssdlite__acdc_snow_val.metriche.jsonl",
-      "sha256": "311f423735d6e0e310d0d0ec3b3434e733c830883ef19d1fa946a09398498c77",
-      "byte": 1691152,
+      "sha256": "a6d9ddeeeb2e9d0158542bdc16d5be0fe16102642d63ecbbae80d70bcc8cec4f",
+      "byte": 1691528,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_snow_val.jsonl.gz"
     },
     "results/acdc_coppie/ssdlite__acdc_snow_val_ref.jsonl": {
       "metriche": "ssdlite__acdc_snow_val_ref.metriche.jsonl",
-      "sha256": "b3e0df404fe5ad3de3f55f19253e4765e6dbf2df58a332ed8f8083a8d538f412",
-      "byte": 1883445,
+      "sha256": "4df52c5cb1cc836d0ae70ef5647267262d931bdc37c8b2838b5e0b59647b4cb8",
+      "byte": 1883829,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/ssdlite__acdc_snow_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_fog_val.jsonl": {
       "metriche": "yolov8n__acdc_fog_val.metriche.jsonl",
-      "sha256": "08662b87280932a6ba0ed9010a64ddac29181c46f7fc6eb2b1e3c2333c672ac4",
-      "byte": 96727,
+      "sha256": "99b78d62e23ecb8d206fd8dbeef14189e84f05d3c1e331b94e28bbd426c036a0",
+      "byte": 97100,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_fog_val.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_fog_val_ref.jsonl": {
       "metriche": "yolov8n__acdc_fog_val_ref.metriche.jsonl",
-      "sha256": "dfc8abec33f0c4b1400dd6e79ea73c1d5ba18d24b63d331f94b4ea59c5a6a0f6",
-      "byte": 104713,
+      "sha256": "bcf9aac79537f26ca9fa54758c342327a0d68ae6678e985b83e97856ad39d65f",
+      "byte": 105083,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_fog_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_night_val.jsonl": {
       "metriche": "yolov8n__acdc_night_val.metriche.jsonl",
-      "sha256": "87ee53b8b089734e8dc67d75e7f7b91655495529be2c93a1c6877fbf1aa13032",
-      "byte": 88772,
+      "sha256": "5b45ed0298558e9dd518515ffef81651507664391fa5310da38045cb15e4ed00",
+      "byte": 89150,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_night_val.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_night_val_ref.jsonl": {
       "metriche": "yolov8n__acdc_night_val_ref.metriche.jsonl",
-      "sha256": "af94e3f385d49d506e8da38459297fb0934b8061e435ba3d22c62df22c71642f",
-      "byte": 115067,
+      "sha256": "4e73fa1e718c3fe01a214cd6855a66e5ed3ccde11816f363d635c9aaa2239164",
+      "byte": 115453,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_night_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_rain_val.jsonl": {
       "metriche": "yolov8n__acdc_rain_val.metriche.jsonl",
-      "sha256": "39991f0fce294efbd9061000da645b6370ba0a5077954e2e2cc8affa17788a12",
-      "byte": 119110,
+      "sha256": "212f60640e34e15206adee960be7bd7900f1e60649124724d395618887bc7fa8",
+      "byte": 119488,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_rain_val.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_rain_val_ref.jsonl": {
       "metriche": "yolov8n__acdc_rain_val_ref.metriche.jsonl",
-      "sha256": "89448320270466c3465135df9759db983e94bdd582e454cc1f22833d53d79068",
-      "byte": 104426,
+      "sha256": "1c6c7e9b6bf6e2c81b9e7da00f4b10033f7b2a3da1d2c20cefc9ac3cca86ef36",
+      "byte": 104797,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_rain_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_snow_val.jsonl": {
       "metriche": "yolov8n__acdc_snow_val.metriche.jsonl",
-      "sha256": "33dd2a508624932a21ac0e93b25124ae43cfc9b16084b733b9091b3757553cf2",
-      "byte": 107666,
+      "sha256": "c38d1d89d0a31e01867c233490f654c21214a789bdf72b3f251cb849d0d6347d",
+      "byte": 108043,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_snow_val.jsonl.gz"
     },
     "results/acdc_coppie/yolov8n__acdc_snow_val_ref.jsonl": {
       "metriche": "yolov8n__acdc_snow_val_ref.metriche.jsonl",
-      "sha256": "08c15ce26ae1d49368320568eb8b287d844fde9b98cfb04e42ed99bb6f85834b",
-      "byte": 108181,
+      "sha256": "109cf0d21e4fdae0453867ea6c82bd7628180c0c1917fab7fc21478f45c9b685",
+      "byte": 108566,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolov8n__acdc_snow_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_fog_val.jsonl": {
       "metriche": "yolo11n__acdc_fog_val.metriche.jsonl",
-      "sha256": "8a83cb3a7af2fc5eaa9cb38f5be24ce5a008dc7968051bd1ab2251618a5344cc",
-      "byte": 98614,
+      "sha256": "6fb110dd69c5b8e3ceee308bfe731bbd8b819d4c1fac4b3f2d74f19f14253106",
+      "byte": 98990,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_fog_val.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_fog_val_ref.jsonl": {
       "metriche": "yolo11n__acdc_fog_val_ref.metriche.jsonl",
-      "sha256": "65cb2bc9665f813502863b36ef7386e1478b871f9eed41282390bd2885f28873",
-      "byte": 99054,
+      "sha256": "0096d06e69654e64f24302c2e10cc294054a880f93d721630bf442a11f2d77ad",
+      "byte": 99422,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_fog_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_night_val.jsonl": {
       "metriche": "yolo11n__acdc_night_val.metriche.jsonl",
-      "sha256": "7f3e2b460316d14bab3fa5a653681f9f5c31fa77eff069c092f1cff62e1f033b",
-      "byte": 91768,
+      "sha256": "f4585415e368dcb2be7b2cc47cbc165f7a642f63bce551bfa6154fe09edda811",
+      "byte": 92131,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_night_val.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_night_val_ref.jsonl": {
       "metriche": "yolo11n__acdc_night_val_ref.metriche.jsonl",
-      "sha256": "8de7d22e60545c6b441d8195958ea0d8528c49af00676b628cf4f054db9251b1",
-      "byte": 118463,
+      "sha256": "07cae99ac223e772840e819807be760bc29564eb03cf4a86ba8e557bd504dc71",
+      "byte": 118850,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 53,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_night_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_rain_val.jsonl": {
       "metriche": "yolo11n__acdc_rain_val.metriche.jsonl",
-      "sha256": "b725fed2f090f8a98b1e69ff5144df730470a61e9b74ab3b475af3283c047b00",
-      "byte": 124131,
+      "sha256": "6dac9f49eb14f2058367385ac78a3552ee973eb4febd686f51f24efdc91bb78d",
+      "byte": 124509,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_rain_val.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_rain_val_ref.jsonl": {
       "metriche": "yolo11n__acdc_rain_val_ref.metriche.jsonl",
-      "sha256": "dede529a38533b6c982262d4fd0d94db7a57afde110c78d49a015bd1b71cba1f",
-      "byte": 113821,
+      "sha256": "bd75c58a73f223aa2362acddafa456cba77790cc26978071584695d885e3459e",
+      "byte": 114206,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_rain_val_ref.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_snow_val.jsonl": {
       "metriche": "yolo11n__acdc_snow_val.metriche.jsonl",
-      "sha256": "5a816cc64b7fd5cd5bd536080f035188bae8fa8bb79a5c457f61514ffd583a66",
-      "byte": 119206,
+      "sha256": "c9c4d81e043d01ea0071f5925ae7aaedf967a1d3e998073a9b3139d7eb6be0c2",
+      "byte": 119583,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_snow_val.jsonl.gz"
     },
     "results/acdc_coppie/yolo11n__acdc_snow_val_ref.jsonl": {
       "metriche": "yolo11n__acdc_snow_val_ref.metriche.jsonl",
-      "sha256": "fb8ac7cd49a4c8257eeccb20de77417c1627afc6e62f951fdbd3a73bcbdb5e3d",
-      "byte": 118981,
+      "sha256": "1c095c859b713a16fc98b1f148625df9117fbd9e490b4459504931d5e74eedaf",
+      "byte": 119366,
       "record": {
-        "metric": 6,
+        "metric": 8,
         "prediction": 50,
         "run": 1
       },
       "commit": [
-        "53d82ff7108d07a3cf132b0f86a07cfd8e1e3b02-dirty"
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
       ],
       "archivio": "results/acdc_coppie/yolo11n__acdc_snow_val_ref.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl": {
+      "metriche": "faster_rcnn__cityscapes_val.metriche.jsonl",
+      "sha256": "b34c0a4d7416a46fd99d7d54988bd2f0a9bee1c02ce86dc0e45dffc595130b78",
+      "byte": 2009839,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl": {
+      "metriche": "ssdlite__cityscapes_val.metriche.jsonl",
+      "sha256": "caf13cc7b75bd23a852fb9c0c95103e33b12f3ab5b2d0c8ae2a3ca88747c7f1e",
+      "byte": 16992074,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl": {
+      "metriche": "yolov8n__cityscapes_val.metriche.jsonl",
+      "sha256": "4e625f0d6b8c5681290c4feaeb78ecb71e67691d0b114b331dd0024f336ec249",
+      "byte": 1820991,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl.gz"
+    },
+    "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl": {
+      "metriche": "yolo11n__cityscapes_val.metriche.jsonl",
+      "sha256": "4c7f236b2d5596555fd7532bfe98f09e95d741b477286b21fe465168b6643cf9",
+      "byte": 1845980,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "d8a98b1a13dba72f3a7224a7ef4abd59c0169dca4975a8f520eb68a9efa9ea1a",
+      "byte": 5994126,
+      "record": {
+        "metric": 8,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "524bc721e6f4b996e03ffe098dfa70c8936c301ecf410d29d5603ca7d7145226",
+      "byte": 1377567,
+      "record": {
+        "metric": 8,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "211d5019878e98d4d7b26e2acc4198c5dd4cefd42ba7e683fe448ce899ab54e9",
+      "byte": 1419397,
+      "record": {
+        "metric": 8,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "39371245f4d0c3739e1b3d395c3a8235284af93b4046eda812d78b714284cea5",
+      "byte": 10128008,
+      "record": {
+        "metric": 8,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "9b3a47807c0836c36f1851dbff09f615036b5fd52a71f71d710bbe2b64c8edf5",
+      "byte": 56277724,
+      "record": {
+        "metric": 8,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "fb4758bfb5ebf6e5c9ac56e668af0eb4bcdde0b966ca32ac20f0b777506bf858",
+      "byte": 12060752,
+      "record": {
+        "metric": 8,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl": {
+      "metriche": "ssdlite__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "9363ebe517810153c3d17974c3804fde6cf0ddcd1dab5930a85ac3ed9ca97a6c",
+      "byte": 12811240,
+      "record": {
+        "metric": 8,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl": {
+      "metriche": "ssdlite__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "e2b1e7692f723751bf3a4982a51d66e204aa813f1ad27f5cd8dc0f58d76df1ca",
+      "byte": 122783199,
+      "record": {
+        "metric": 8,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "6d845c21500455afdd151c5fa228b2623475cc77a8fce50f5d3574f4593c9cff",
+      "byte": 5164835,
+      "record": {
+        "metric": 8,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "843172bdb8bb20144614e7a280871f84fd3ba59cbe554ab56bddd2010b01c4fb",
+      "byte": 1283825,
+      "record": {
+        "metric": 8,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl": {
+      "metriche": "yolov8n__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "7d033ed82f1f99540bee72436a08fa892131fa14e12dd88b5305b303bec86700",
+      "byte": 1373639,
+      "record": {
+        "metric": 8,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl": {
+      "metriche": "yolov8n__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "421ee479a5011c336c63c527fece20317fdbdb710c89b4468ccb278ccc57b4ea",
+      "byte": 10563221,
+      "record": {
+        "metric": 8,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_clear_day.metriche.jsonl",
+      "sha256": "322fa8580bd5e38eb79b09665b3480fb13605c35e138493547f3908f34f98abc",
+      "byte": 5133509,
+      "record": {
+        "metric": 8,
+        "prediction": 1764,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_rainy_day.metriche.jsonl",
+      "sha256": "12c775003f9c88607f0e4d8a47fdae9bb1edf0e747c680e6ddc6ce06cdadd340",
+      "byte": 1302119,
+      "record": {
+        "metric": 8,
+        "prediction": 396,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl": {
+      "metriche": "yolo11n__bdd100k_snowy_day.metriche.jsonl",
+      "sha256": "ab56bcbd6ba7126f78c0cea1b86d97554acb71c771211c70e149c095a7dfc1a9",
+      "byte": 1354760,
+      "record": {
+        "metric": 8,
+        "prediction": 422,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl.gz"
+    },
+    "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl": {
+      "metriche": "yolo11n__bdd100k_clear_night.metriche.jsonl",
+      "sha256": "0fa6795d06f7c2fb4d00a5a956e31cd5f6042976ae44b7be3800a19a93bf2553",
+      "byte": 9732195,
+      "record": {
+        "metric": 8,
+        "prediction": 3274,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl.gz"
+    },
+    "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl": {
+      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
+      "sha256": "acbc00b2abb8093d856cd1a543beff264a2b3fa4a66ae92fadbab9f4da443f1b",
+      "byte": 2905973,
+      "record": {
+        "metric": 32,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl": {
+      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
+      "sha256": "6f160a03ca16ea4889c1a64a61cb577ebc13d6c73e049269043d88bcf2587f6f",
+      "byte": 23922435,
+      "record": {
+        "metric": 32,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl": {
+      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
+      "sha256": "07ef027ed30e8bc399b7686807e2b7c9f8a8b926ab5f2894318cf454ca29fbd3",
+      "byte": 2331460,
+      "record": {
+        "metric": 32,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl": {
+      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
+      "sha256": "622f3e617833e4e3f09f8ef9725091cbc9316314110d1edf3b27ace313169ced",
+      "byte": 2360026,
+      "record": {
+        "metric": 32,
+        "prediction": 1612,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__foggy_cityscapes_beta0.005.jsonl": {
+      "metriche": "faster_rcnn__foggy_cityscapes_beta0.005.metriche.jsonl",
+      "sha256": "5a1ab677c98fca82b20c27c4428a582a2003b7947c168e0bcb0ae07e120c9749",
+      "byte": 1946890,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.005.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__foggy_cityscapes_beta0.01.jsonl": {
+      "metriche": "faster_rcnn__foggy_cityscapes_beta0.01.metriche.jsonl",
+      "sha256": "942c3349625563f4e96fd7f40489a044da19a10b0258874aff27f7c6cc8b8f3b",
+      "byte": 1833211,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.01.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__foggy_cityscapes_beta0.02.jsonl": {
+      "metriche": "faster_rcnn__foggy_cityscapes_beta0.02.metriche.jsonl",
+      "sha256": "c57ae00c50a905309000225b275084e0aaaff239710cdef9591bd11372009eb4",
+      "byte": 1648589,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__foggy_cityscapes_beta0.02.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__bdd100k_rainy.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_rainy.metriche.jsonl",
+      "sha256": "21f8a7672ca6b8a65a6808df4673152273c9483a7d9a32e1db63f7486bc008fb",
+      "byte": 2446699,
+      "record": {
+        "metric": 8,
+        "prediction": 738,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__bdd100k_rainy.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__bdd100k_snowy.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_snowy.metriche.jsonl",
+      "sha256": "a234fb5d44924fec495094d9743e437265c78b6599c16a774b0d074d93e71e90",
+      "byte": 2523475,
+      "record": {
+        "metric": 8,
+        "prediction": 769,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__bdd100k_snowy.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__bdd100k_night.jsonl": {
+      "metriche": "faster_rcnn__bdd100k_night.metriche.jsonl",
+      "sha256": "205915ae8ce796714feeedddf9779977f8a25c49a17aed14b48c4e832ce7b96c",
+      "byte": 12102853,
+      "record": {
+        "metric": 8,
+        "prediction": 3929,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__bdd100k_night.jsonl.gz"
+    },
+    "results/reali/faster_rcnn__exdark_test.jsonl": {
+      "metriche": "faster_rcnn__exdark_test.metriche.jsonl",
+      "sha256": "e96748a6cc1a8f01477933fef9b854c534e02df810eeae5ff114aa3cbd137065",
+      "byte": 3780645,
+      "record": {
+        "metric": 8,
+        "prediction": 2563,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/faster_rcnn__exdark_test.jsonl.gz"
+    },
+    "results/reali/ssdlite__foggy_cityscapes_beta0.005.jsonl": {
+      "metriche": "ssdlite__foggy_cityscapes_beta0.005.metriche.jsonl",
+      "sha256": "98a6bb995137fb7bb9ad40c49d68431afe619bcb5c2903fc679528797bd28d4b",
+      "byte": 16241129,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.005.jsonl.gz"
+    },
+    "results/reali/ssdlite__foggy_cityscapes_beta0.01.jsonl": {
+      "metriche": "ssdlite__foggy_cityscapes_beta0.01.metriche.jsonl",
+      "sha256": "8e79fa52bae8c0024294a29b49c3e79cb66f881c97063b04e492cd4404a9e0a3",
+      "byte": 15723379,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.01.jsonl.gz"
+    },
+    "results/reali/ssdlite__foggy_cityscapes_beta0.02.jsonl": {
+      "metriche": "ssdlite__foggy_cityscapes_beta0.02.metriche.jsonl",
+      "sha256": "28db8b3a568b5cf66543a816c4e0ca1b7e8fae3256144a91b058c01de6150934",
+      "byte": 15169398,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__foggy_cityscapes_beta0.02.jsonl.gz"
+    },
+    "results/reali/ssdlite__bdd100k_rainy.jsonl": {
+      "metriche": "ssdlite__bdd100k_rainy.metriche.jsonl",
+      "sha256": "4cb2bc466d275a686fe9aea54fb17d3d290f50112a720b6f3dc34b1ecccd6c5b",
+      "byte": 24564483,
+      "record": {
+        "metric": 8,
+        "prediction": 738,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__bdd100k_rainy.jsonl.gz"
+    },
+    "results/reali/ssdlite__bdd100k_snowy.jsonl": {
+      "metriche": "ssdlite__bdd100k_snowy.metriche.jsonl",
+      "sha256": "dae7480ae2a093c7cea76b9058f22b7e108649235d96b07355e3067470893cee",
+      "byte": 25616925,
+      "record": {
+        "metric": 8,
+        "prediction": 769,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__bdd100k_snowy.jsonl.gz"
+    },
+    "results/reali/ssdlite__bdd100k_night.jsonl": {
+      "metriche": "ssdlite__bdd100k_night.metriche.jsonl",
+      "sha256": "4a32ddfc110b21f49202d124540ef8268bee461c72c80a629c4412160d6782c4",
+      "byte": 147053289,
+      "record": {
+        "metric": 8,
+        "prediction": 3929,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__bdd100k_night.jsonl.gz"
+    },
+    "results/reali/ssdlite__exdark_test.jsonl": {
+      "metriche": "ssdlite__exdark_test.metriche.jsonl",
+      "sha256": "2b61f5701af51d534b9477ed3c9b262be8bcd02b3cadf234ff1133dfaa5178d1",
+      "byte": 42803012,
+      "record": {
+        "metric": 8,
+        "prediction": 2563,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/ssdlite__exdark_test.jsonl.gz"
+    },
+    "results/reali/yolov8n__foggy_cityscapes_beta0.005.jsonl": {
+      "metriche": "yolov8n__foggy_cityscapes_beta0.005.metriche.jsonl",
+      "sha256": "57b926aeb6a9be805e829ce25754cf2dd499bc495fc60b3ca5ab41c882e4d573",
+      "byte": 1694965,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.005.jsonl.gz"
+    },
+    "results/reali/yolov8n__foggy_cityscapes_beta0.01.jsonl": {
+      "metriche": "yolov8n__foggy_cityscapes_beta0.01.metriche.jsonl",
+      "sha256": "8254950fe0d68c61f783531ab143af89cd23d2d1f59448360b2871427dc31e54",
+      "byte": 1519713,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.01.jsonl.gz"
+    },
+    "results/reali/yolov8n__foggy_cityscapes_beta0.02.jsonl": {
+      "metriche": "yolov8n__foggy_cityscapes_beta0.02.metriche.jsonl",
+      "sha256": "06be03343f6d27ff766d1ec3eada2763f283916af6667063a7b6365f5ad613ac",
+      "byte": 1232071,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__foggy_cityscapes_beta0.02.jsonl.gz"
+    },
+    "results/reali/yolov8n__bdd100k_rainy.jsonl": {
+      "metriche": "yolov8n__bdd100k_rainy.metriche.jsonl",
+      "sha256": "90044a4d8dfb098874c7dae95fdf8229ecda4f24f76b811623a50ee545c6c1ca",
+      "byte": 2368361,
+      "record": {
+        "metric": 8,
+        "prediction": 738,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__bdd100k_rainy.jsonl.gz"
+    },
+    "results/reali/yolov8n__bdd100k_snowy.jsonl": {
+      "metriche": "yolov8n__bdd100k_snowy.metriche.jsonl",
+      "sha256": "215d88622d6dfca2a1c5e09ddf621feac1815f19c5b6d757f3399c7a6c899873",
+      "byte": 2537806,
+      "record": {
+        "metric": 8,
+        "prediction": 769,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__bdd100k_snowy.jsonl.gz"
+    },
+    "results/reali/yolov8n__bdd100k_night.jsonl": {
+      "metriche": "yolov8n__bdd100k_night.metriche.jsonl",
+      "sha256": "44e95d1c4965e8ce784ccdc3b4b14eec0ed5ae98b659e87a75be864ffe696567",
+      "byte": 12613764,
+      "record": {
+        "metric": 8,
+        "prediction": 3929,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__bdd100k_night.jsonl.gz"
+    },
+    "results/reali/yolov8n__exdark_test.jsonl": {
+      "metriche": "yolov8n__exdark_test.metriche.jsonl",
+      "sha256": "af037cff30d54dc72cc6fe03cbf8713d54612af0bf35d42bcaa23a925c2550be",
+      "byte": 3280978,
+      "record": {
+        "metric": 8,
+        "prediction": 2563,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolov8n__exdark_test.jsonl.gz"
+    },
+    "results/reali/yolo11n__foggy_cityscapes_beta0.005.jsonl": {
+      "metriche": "yolo11n__foggy_cityscapes_beta0.005.metriche.jsonl",
+      "sha256": "ccab7464a1d1b7268a2ac65daf8d5601b6a0a32e134c426c55d18985f27ebf04",
+      "byte": 1753262,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.005.jsonl.gz"
+    },
+    "results/reali/yolo11n__foggy_cityscapes_beta0.01.jsonl": {
+      "metriche": "yolo11n__foggy_cityscapes_beta0.01.metriche.jsonl",
+      "sha256": "abec0d384f2ff442ffeeb3b3cc1051138747ad25b9589bc87b7e89867242f0c3",
+      "byte": 1603882,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.01.jsonl.gz"
+    },
+    "results/reali/yolo11n__foggy_cityscapes_beta0.02.jsonl": {
+      "metriche": "yolo11n__foggy_cityscapes_beta0.02.metriche.jsonl",
+      "sha256": "519f702c150c2591413c583027821ba6d9712e88e9d3d58bb2ea93e215125a88",
+      "byte": 1351973,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__foggy_cityscapes_beta0.02.jsonl.gz"
+    },
+    "results/reali/yolo11n__bdd100k_rainy.jsonl": {
+      "metriche": "yolo11n__bdd100k_rainy.metriche.jsonl",
+      "sha256": "35021ad903b2f28de8f3e42c0975b59a1c1bac3459783872766fa4297fea930a",
+      "byte": 2391923,
+      "record": {
+        "metric": 8,
+        "prediction": 738,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__bdd100k_rainy.jsonl.gz"
+    },
+    "results/reali/yolo11n__bdd100k_snowy.jsonl": {
+      "metriche": "yolo11n__bdd100k_snowy.metriche.jsonl",
+      "sha256": "5038ae8e6ce76c9d56f7b9fee5ca330d7065da7ab402da6777204f77ed9d4504",
+      "byte": 2480469,
+      "record": {
+        "metric": 8,
+        "prediction": 769,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__bdd100k_snowy.jsonl.gz"
+    },
+    "results/reali/yolo11n__bdd100k_night.jsonl": {
+      "metriche": "yolo11n__bdd100k_night.metriche.jsonl",
+      "sha256": "11235668efa7ff654bd85525f049480bb3fc9b1a55b0b3df97ad85c10ea7a71d",
+      "byte": 11748577,
+      "record": {
+        "metric": 8,
+        "prediction": 3929,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__bdd100k_night.jsonl.gz"
+    },
+    "results/reali/yolo11n__exdark_test.jsonl": {
+      "metriche": "yolo11n__exdark_test.metriche.jsonl",
+      "sha256": "b250f944ece1566834ea514932dba3a7f6ca10bc4e223a28258f8b9693fe8b82",
+      "byte": 3269125,
+      "record": {
+        "metric": 8,
+        "prediction": 2563,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/reali/yolo11n__exdark_test.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_low.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_low.metriche.jsonl",
+      "sha256": "6a09431f43617caef460c62c761a3f8a71e650f52ac651a66eebb589395b71e5",
+      "byte": 111344,
+      "record": {
+        "metric": 5,
+        "prediction": 134,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_low.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_ambient.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_ambient.metriche.jsonl",
+      "sha256": "62c9b8120e4f2039ee1c1936f8e9c688ab9c0eeee71ee4223fc9e3e0bd736e93",
+      "byte": 1114304,
+      "record": {
+        "metric": 5,
+        "prediction": 925,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_ambient.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_object.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_object.metriche.jsonl",
+      "sha256": "84f3cec9afaabd1b4dd34377bc9ae3ca13841ac5170c1e7fb177005e487876dc",
+      "byte": 236233,
+      "record": {
+        "metric": 5,
+        "prediction": 144,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_object.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_single.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_single.metriche.jsonl",
+      "sha256": "072f1b81efb9d93c4bd6d34b4f4aba602363fcb729fdf149196c3af06c328fdd",
+      "byte": 333599,
+      "record": {
+        "metric": 5,
+        "prediction": 255,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_single.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_weak.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_weak.metriche.jsonl",
+      "sha256": "d92cae50c8276b0039ed8a7961d738b1b98a12758c707f3cdb243d748be13a7c",
+      "byte": 490470,
+      "record": {
+        "metric": 5,
+        "prediction": 232,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_weak.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_strong.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_strong.metriche.jsonl",
+      "sha256": "ba8504684a8c712a87e1e3d4d24cedc0f56beb91369ac80438f9245ccdf4a789",
+      "byte": 1061973,
+      "record": {
+        "metric": 5,
+        "prediction": 538,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_strong.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_screen.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_screen.metriche.jsonl",
+      "sha256": "8f719c0e48db0158036eaf8648c6dd9a1d27e843bb4ba6995413a2fe786c02d5",
+      "byte": 62549,
+      "record": {
+        "metric": 5,
+        "prediction": 28,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_screen.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_window.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_window.metriche.jsonl",
+      "sha256": "2f2a5759b38b1ed54b47bfc8e2ea5cb62178982ddbc0dcb07387bd4e17ebb185",
+      "byte": 166046,
+      "record": {
+        "metric": 5,
+        "prediction": 119,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_window.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_shadow.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_shadow.metriche.jsonl",
+      "sha256": "7b197ff1db4af34e78fc574d80c1c8e9ad17af564ed117390331b99f6b80f90e",
+      "byte": 29068,
+      "record": {
+        "metric": 5,
+        "prediction": 14,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_shadow.jsonl.gz"
+    },
+    "results/exdark_luce/faster_rcnn__exdark_test_twilight.jsonl": {
+      "metriche": "faster_rcnn__exdark_test_twilight.metriche.jsonl",
+      "sha256": "a285cd02ce89e186efab15569974bd6d22d94218752c9487b63b9bb65c173ada",
+      "byte": 209837,
+      "record": {
+        "metric": 5,
+        "prediction": 174,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/faster_rcnn__exdark_test_twilight.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_low.jsonl": {
+      "metriche": "ssdlite__exdark_test_low.metriche.jsonl",
+      "sha256": "4b72ec1aef531564dc6f155e167f2435af5c2858ee4b69745098467950ded211",
+      "byte": 948685,
+      "record": {
+        "metric": 5,
+        "prediction": 134,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_low.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_ambient.jsonl": {
+      "metriche": "ssdlite__exdark_test_ambient.metriche.jsonl",
+      "sha256": "2c2c2ffd44c209b88b86fea77c7a7c2441d70be636bceb6aa33cf368e046deb6",
+      "byte": 9354820,
+      "record": {
+        "metric": 5,
+        "prediction": 925,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_ambient.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_object.jsonl": {
+      "metriche": "ssdlite__exdark_test_object.metriche.jsonl",
+      "sha256": "7b2fda6cc62a8789d02c69171eba1402c47a9344af09f62e8e2805ab8bc32db4",
+      "byte": 1661618,
+      "record": {
+        "metric": 5,
+        "prediction": 144,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_object.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_single.jsonl": {
+      "metriche": "ssdlite__exdark_test_single.metriche.jsonl",
+      "sha256": "93a760f57ce939431094e637770772550a6d7527ee414fa9aa8c322a0861fca7",
+      "byte": 4177181,
+      "record": {
+        "metric": 5,
+        "prediction": 255,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_single.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_weak.jsonl": {
+      "metriche": "ssdlite__exdark_test_weak.metriche.jsonl",
+      "sha256": "48a4b13f34f9eb40934d33afdd6ef37ee6dbf58d6c854b9e7d1d00f3e903253a",
+      "byte": 6213935,
+      "record": {
+        "metric": 5,
+        "prediction": 232,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_weak.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_strong.jsonl": {
+      "metriche": "ssdlite__exdark_test_strong.metriche.jsonl",
+      "sha256": "058b552b10bc768cdf2c3bcbb56eee68192d268847854044d059e9cc9bc5fe82",
+      "byte": 14359409,
+      "record": {
+        "metric": 5,
+        "prediction": 538,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_strong.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_screen.jsonl": {
+      "metriche": "ssdlite__exdark_test_screen.metriche.jsonl",
+      "sha256": "b832ef14e86740ae8973ea00ead4e6708735cee4421ec09b20700ce43aa2544d",
+      "byte": 507918,
+      "record": {
+        "metric": 5,
+        "prediction": 28,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_screen.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_window.jsonl": {
+      "metriche": "ssdlite__exdark_test_window.metriche.jsonl",
+      "sha256": "43db4989548c606fa4dcfa9ca4a035581cfc4058d6eda6ba4ff252c4e51aa02a",
+      "byte": 1601303,
+      "record": {
+        "metric": 5,
+        "prediction": 119,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_window.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_shadow.jsonl": {
+      "metriche": "ssdlite__exdark_test_shadow.metriche.jsonl",
+      "sha256": "577d9b35b69909a08e9a5e5c76c8fe150b4661d85af72012551a8daf209f8068",
+      "byte": 344410,
+      "record": {
+        "metric": 5,
+        "prediction": 14,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_shadow.jsonl.gz"
+    },
+    "results/exdark_luce/ssdlite__exdark_test_twilight.jsonl": {
+      "metriche": "ssdlite__exdark_test_twilight.metriche.jsonl",
+      "sha256": "50a38aa21b98c31ad2d886bfcfecc0bf5014465cdd1f853c1b2a9d61d9981524",
+      "byte": 3668132,
+      "record": {
+        "metric": 5,
+        "prediction": 174,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/ssdlite__exdark_test_twilight.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_low.jsonl": {
+      "metriche": "yolov8n__exdark_test_low.metriche.jsonl",
+      "sha256": "15958b6aa138493c54b6838ec0d4855564202d8d6c922db0380a3cbb0080ad5b",
+      "byte": 69474,
+      "record": {
+        "metric": 5,
+        "prediction": 134,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_low.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_ambient.jsonl": {
+      "metriche": "yolov8n__exdark_test_ambient.metriche.jsonl",
+      "sha256": "fad33cfc328f8a29b69591f9dc73700641148ba987a088b104a87e6212176c4a",
+      "byte": 860032,
+      "record": {
+        "metric": 5,
+        "prediction": 925,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_ambient.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_object.jsonl": {
+      "metriche": "yolov8n__exdark_test_object.metriche.jsonl",
+      "sha256": "7b40c8aa3e380a2150ae43faf92a79949ece07ee643ddbf0740889f3f4403057",
+      "byte": 225432,
+      "record": {
+        "metric": 5,
+        "prediction": 144,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_object.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_single.jsonl": {
+      "metriche": "yolov8n__exdark_test_single.metriche.jsonl",
+      "sha256": "fe342e08501e60dcfdb47cdd5ab11fad355813858a076cea8fd45c64c7164d0d",
+      "byte": 279376,
+      "record": {
+        "metric": 5,
+        "prediction": 255,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_single.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_weak.jsonl": {
+      "metriche": "yolov8n__exdark_test_weak.metriche.jsonl",
+      "sha256": "6a48143b907266638b254f3b0840e4752ff3232806dcd16c80f22c9b1ad3171a",
+      "byte": 420025,
+      "record": {
+        "metric": 5,
+        "prediction": 232,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_weak.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_strong.jsonl": {
+      "metriche": "yolov8n__exdark_test_strong.metriche.jsonl",
+      "sha256": "358ab707af55d5311e6e47e71edca4ce1a126557b32fbcada5cba3eeb7500f35",
+      "byte": 1051542,
+      "record": {
+        "metric": 5,
+        "prediction": 538,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_strong.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_screen.jsonl": {
+      "metriche": "yolov8n__exdark_test_screen.metriche.jsonl",
+      "sha256": "b2cd1a62b005eb92e2f0ad84a1f16e6501e99109938964fc3f19f624c126ad34",
+      "byte": 63792,
+      "record": {
+        "metric": 5,
+        "prediction": 28,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_screen.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_window.jsonl": {
+      "metriche": "yolov8n__exdark_test_window.metriche.jsonl",
+      "sha256": "1ce9233bbfcbaf6a9c5805e6b8cbf073691f74c80e6097f61a5484b8401bb605",
+      "byte": 135654,
+      "record": {
+        "metric": 5,
+        "prediction": 119,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_window.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_shadow.jsonl": {
+      "metriche": "yolov8n__exdark_test_shadow.metriche.jsonl",
+      "sha256": "9a55bf900dd9aa330ebc22961531d01b1f05f594d7f1f323d725480efda4af11",
+      "byte": 27319,
+      "record": {
+        "metric": 5,
+        "prediction": 14,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_shadow.jsonl.gz"
+    },
+    "results/exdark_luce/yolov8n__exdark_test_twilight.jsonl": {
+      "metriche": "yolov8n__exdark_test_twilight.metriche.jsonl",
+      "sha256": "ef5efa279af82ea8e4e9641bb8824bd3b2e6ac17865b34aca4f458595ada6a45",
+      "byte": 182360,
+      "record": {
+        "metric": 5,
+        "prediction": 174,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolov8n__exdark_test_twilight.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_low.jsonl": {
+      "metriche": "yolo11n__exdark_test_low.metriche.jsonl",
+      "sha256": "998a02f71a05fed5d0ebea82e27b60378293632de88f663277b1c294423fe3f9",
+      "byte": 73105,
+      "record": {
+        "metric": 5,
+        "prediction": 134,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_low.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_ambient.jsonl": {
+      "metriche": "yolo11n__exdark_test_ambient.metriche.jsonl",
+      "sha256": "c32edeb41b51640b0d88de6a9bc72af0785b226b5708b9526bc8c54b432abc3f",
+      "byte": 862279,
+      "record": {
+        "metric": 5,
+        "prediction": 925,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_ambient.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_object.jsonl": {
+      "metriche": "yolo11n__exdark_test_object.metriche.jsonl",
+      "sha256": "faf55038fc282af4a7717b2333c02f2b7c38124092c438629840dfa758b5f268",
+      "byte": 205902,
+      "record": {
+        "metric": 5,
+        "prediction": 144,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_object.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_single.jsonl": {
+      "metriche": "yolo11n__exdark_test_single.metriche.jsonl",
+      "sha256": "76e15f5c53069b572c1c9a22bd0b075a86fdd2cf26bf73a1027293a408ef5431",
+      "byte": 279233,
+      "record": {
+        "metric": 5,
+        "prediction": 255,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_single.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_weak.jsonl": {
+      "metriche": "yolo11n__exdark_test_weak.metriche.jsonl",
+      "sha256": "969182c99ce40414c6e81cf82eb2d77bce167bb62c5d653c1cc566d3e32a246c",
+      "byte": 425161,
+      "record": {
+        "metric": 5,
+        "prediction": 232,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_weak.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_strong.jsonl": {
+      "metriche": "yolo11n__exdark_test_strong.metriche.jsonl",
+      "sha256": "87fa0b9e1aec961de6d8932a098703fcfde19698e0b733410c3154de762eda1f",
+      "byte": 1042439,
+      "record": {
+        "metric": 5,
+        "prediction": 538,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_strong.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_screen.jsonl": {
+      "metriche": "yolo11n__exdark_test_screen.metriche.jsonl",
+      "sha256": "c71c2fe799ade8344e853baa8835cd6cbb95d0369729a43c1a0a13f946da419d",
+      "byte": 58622,
+      "record": {
+        "metric": 5,
+        "prediction": 28,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_screen.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_window.jsonl": {
+      "metriche": "yolo11n__exdark_test_window.metriche.jsonl",
+      "sha256": "ae8f0bc3749c76f7d011d9efd3a010fc90520716b8ade35b635f801a71205615",
+      "byte": 151008,
+      "record": {
+        "metric": 5,
+        "prediction": 119,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_window.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_shadow.jsonl": {
+      "metriche": "yolo11n__exdark_test_shadow.metriche.jsonl",
+      "sha256": "21e49be4c279ba75151078ab72d4518eb88ff8cab34f52db6178c665e094956b",
+      "byte": 25653,
+      "record": {
+        "metric": 5,
+        "prediction": 14,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_shadow.jsonl.gz"
+    },
+    "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl": {
+      "metriche": "yolo11n__exdark_test_twilight.metriche.jsonl",
+      "sha256": "24ff0988d147f6a4d7eeffa7f4d9d057b720677c62a048e50c212fc110c51a02",
+      "byte": 179758,
+      "record": {
+        "metric": 5,
+        "prediction": 174,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl": {
+      "metriche": "faster_rcnn__homeobjects_val.metriche.jsonl",
+      "sha256": "cb90428f28437a010aad89f9b3c9b8f3a1ca7899abe005dbf3fe44017be625b7",
+      "byte": 31917099,
+      "record": {
+        "metric": 288,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl": {
+      "metriche": "ssdlite__homeobjects_val.metriche.jsonl",
+      "sha256": "578deb767b2bcea7d52ed6a07621fa1e1f801b862dd83b2547fab4da6a68bedb",
+      "byte": 237380213,
+      "record": {
+        "metric": 288,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl": {
+      "metriche": "yolov8n__homeobjects_val.metriche.jsonl",
+      "sha256": "f40c5afd2f0c7e9470d189fb7bceb76311ab2d184882222d8a50282261e0eb6b",
+      "byte": 28796194,
+      "record": {
+        "metric": 288,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl.gz"
+    },
+    "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl": {
+      "metriche": "yolo11n__homeobjects_val.metriche.jsonl",
+      "sha256": "cf6965b5a5dbde6a3c82ce57fcafa45212bdbd277aa438314f1f282229109fad",
+      "byte": 27939616,
+      "record": {
+        "metric": 288,
+        "prediction": 14508,
+        "run": 1
+      },
+      "commit": [
+        "500009cc435b7fb403525871f624bd68b6a53ae3-dirty"
+      ],
+      "archivio": "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl.gz"
+    },
+    "results/coco_perturbate/faster_rcnn__coco_val2017.jsonl": {
+      "metriche": "faster_rcnn__coco_val2017.metriche.jsonl",
+      "sha256": "7254e12e0898e83dbd41f7a39073b72321a07a925f2cf0329bf8b92213fd97d7",
+      "byte": 32607579,
+      "record": {
+        "metric": 288,
+        "prediction": 18000,
+        "run": 1
+      },
+      "commit": [
+        "99a56b742adcd20f0d846110fef42011cd3019b0-dirty"
+      ],
+      "archivio": "results/coco_perturbate/faster_rcnn__coco_val2017.jsonl.gz"
+    },
+    "results/coco_perturbate/ssdlite__coco_val2017.jsonl": {
+      "metriche": "ssdlite__coco_val2017.metriche.jsonl",
+      "sha256": "4ff3360293d60b2918a5033e72c57438661ed4bfb2e53b98dd893f014d14542f",
+      "byte": 236074957,
+      "record": {
+        "metric": 288,
+        "prediction": 18000,
+        "run": 1
+      },
+      "commit": [
+        "99a56b742adcd20f0d846110fef42011cd3019b0-dirty"
+      ],
+      "archivio": "results/coco_perturbate/ssdlite__coco_val2017.jsonl.gz"
+    },
+    "results/coco_perturbate/yolov8n__coco_val2017.jsonl": {
+      "metriche": "yolov8n__coco_val2017.metriche.jsonl",
+      "sha256": "1841fcecdf4972f7afc81e2d8771d1bfb43e0bc7cbf4bb527e52a867de815032",
+      "byte": 29579971,
+      "record": {
+        "metric": 288,
+        "prediction": 18000,
+        "run": 1
+      },
+      "commit": [
+        "99a56b742adcd20f0d846110fef42011cd3019b0-dirty"
+      ],
+      "archivio": "results/coco_perturbate/yolov8n__coco_val2017.jsonl.gz"
+    },
+    "results/coco_perturbate/yolo11n__coco_val2017.jsonl": {
+      "metriche": "yolo11n__coco_val2017.metriche.jsonl",
+      "sha256": "0c57dfe101ca2056ccfcd16eca59927a276abb36d974deef6d5c8d06470de978",
+      "byte": 29141675,
+      "record": {
+        "metric": 288,
+        "prediction": 18000,
+        "run": 1
+      },
+      "commit": [
+        "99a56b742adcd20f0d846110fef42011cd3019b0-dirty"
+      ],
+      "archivio": "results/coco_perturbate/yolo11n__coco_val2017.jsonl.gz"
     }
   }
 }

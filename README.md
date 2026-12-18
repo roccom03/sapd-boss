@@ -140,7 +140,9 @@ Gli intervalli al 95% (bootstrap percentile sulle immagini, 1000 ricampionamenti
 python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../sapd-boss-risultati]
 ```
 
-Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`.
+Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`. Con `--serie` i confronti vanno in `confronti_<serie>.jsonl`.
+
+In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark e le combinazioni su HomeObjects-3K. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). Mancano HomeObjects-3K perturbata e COCO perturbata: con 36 condizioni per rete il calcolo richiede alcune ore su CPU.
 
 I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-17`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-17) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release.
 

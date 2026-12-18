@@ -44,4 +44,5 @@ __pycache__/
 # rilevamenti superano i limiti di GitHub e restano fuori (SHA-256 in results/archivio.json)
 /results/*/*.jsonl
 !/results/*/*.metriche.jsonl
+!/results/intervalli/*.jsonl
 /results/prova-*/

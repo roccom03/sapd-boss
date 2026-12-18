@@ -177,7 +177,7 @@ def test_recall_per_nome_dal_yaml():
 
 # --- Metriche per dimensione e quota di mancati (ostacoli vicini, ACDC) -----------------
 
-from boss_bench.domain.metrics import MapAt50BySize, MissRate, matched_ground_truth  # noqa: E402
+from boss_bench.domain.metrics import MapAt50BySize, MapAt50Large, MissRate, matched_ground_truth  # noqa: E402
 
 GRANDE_1 = (0, 0, 200, 100)  # 20000 px², oltre 96²
 GRANDE_2 = (300, 0, 500, 100)
@@ -195,6 +195,36 @@ def test_map50_large_e_ap_a_iou_050():
         MapAt50BySize("medium").compute(preds, truth)
     with pytest.raises(ValueError, match="size"):
         MapAt50BySize("huge")
+
+
+def test_map50_large_ignora_previsioni_fuori_fascia_non_abbinate():
+    """Come la valutazione COCO per fascia: un falso positivo piccolo non pesa sui grandi.
+
+    La previsione piccola ha punteggio più alto di quella giusta: contata come falso
+    positivo porterebbe l'AP a 0,5, come succede sull'AP di tutte le aree. Un falso
+    positivo grande invece pesa anche sulla fascia dei grandi.
+    """
+    truth = [[gt(GRANDE_1)]]
+    piccola_sbagliata = [[det(PICCOLO, 0.95), det(GRANDE_1, 0.9)]]
+    assert MapAt50BySize("large").compute(piccola_sbagliata, truth).value == pytest.approx(1.0)
+    assert MapAt50().compute(piccola_sbagliata, truth).value == pytest.approx(0.5)
+    grande_sbagliata = [[det(GRANDE_2, 0.95), det(GRANDE_1, 0.9)]]
+    assert MapAt50BySize("large").compute(grande_sbagliata, truth).value == pytest.approx(0.5)
+
+
+def test_map50_large_non_definita_senza_oggetti_grandi():
+    with pytest.raises(ValueError, match="non è definita"):
+        MapAt50Large().compute([[det(PICCOLO, 0.9)]], [[gt(PICCOLO)]])
+
+
+def test_miss_rate_filtra_per_area_solo_gli_oggetti_annotati():
+    """Una previsione sotto 96x96 trova un oggetto grande; il contrario non crea oggetti grandi."""
+    grande = (0, 0, 100, 100)  # 10000 px², appena sopra 96² = 9216
+    sotto_soglia = (0, 0, 95, 95)  # 9025 px², IoU 0,90 con il grande
+    r = MissRate("large").compute([[det(sotto_soglia, 0.9)]], [[gt(grande)]])
+    assert r.value == 0.0
+    with pytest.raises(ValueError, match="nessun oggetto"):
+        MissRate("large").compute([[det(grande, 0.9)]], [[gt(sotto_soglia)]])
 
 
 def test_miss_rate_soglia_operativa():

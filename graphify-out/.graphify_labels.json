@@ -1,10 +1,8 @@
 {
-  "3": "Codice di test_class_map, class_map",
   "5": "Codice di validation",
   "6": "Codice di result_set, records",
   "22": "Pacchetto domain",
   "25": "Pacchetto radice",
-  "26": "Pacchetto output",
   "27": "Pacchetto tests",
   "28": "Pacchetto tests/integration",
   "29": "Pacchetto tests/unit/application",

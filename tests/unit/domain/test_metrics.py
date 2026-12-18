@@ -160,7 +160,7 @@ def test_coco_evaluation_shared_between_metrics(monkeypatch):
         return original(*args, **kwargs)
 
     monkeypatch.setattr(coco, "MeanAveragePrecision", counting)
-    monkeypatch.setattr(coco, "_last", None)
+    monkeypatch.setattr(coco, "_last", {})
     preds = [[det((0, 0, 10, 10), 0.9)]]
     Evaluator([MapAt50(), MapAt50_95(), RecallBySize("small")]).evaluate(preds, GT_A)
     assert len(calls) == 1
@@ -173,3 +173,96 @@ def test_recall_per_nome_dal_yaml():
     # Il livello applicativo crea le metriche solo dal nome (create(name)).
     r = REGISTRY.create("recall_small").compute(PRED_IOU_062, GT_A)
     assert (r.name, r.value) == ("AR@[.5:.95]_small", pytest.approx(0.3))
+
+
+# --- Metriche per dimensione e quota di mancati (ostacoli vicini, ACDC) -----------------
+
+from boss_bench.domain.metrics import MapAt50BySize, MapAt50Large, MissRate, matched_ground_truth  # noqa: E402
+
+GRANDE_1 = (0, 0, 200, 100)  # 20000 px², oltre 96²
+GRANDE_2 = (300, 0, 500, 100)
+PICCOLO = (600, 0, 610, 10)  # 100 px²
+
+
+def test_map50_large_e_ap_a_iou_050():
+    """IoU 0,62 sull'oggetto grande: AP@.50 grandi = 1 (non 0,3 come la media .5:.95)."""
+    truth = [[gt(GRANDE_1), gt(PICCOLO)]]
+    preds = [[det((0, 0, 200, 62), 0.9)]]
+    r = MapAt50BySize("large").compute(preds, truth)
+    assert (r.name, r.library, r.value) == ("mAP@.50_large", "torchmetrics", pytest.approx(1.0))
+    assert MapAt50BySize("small").compute(preds, truth).value == pytest.approx(0.0)
+    with pytest.raises(ValueError, match="non è definita"):
+        MapAt50BySize("medium").compute(preds, truth)
+    with pytest.raises(ValueError, match="size"):
+        MapAt50BySize("huge")
+
+
+def test_map50_large_ignora_previsioni_fuori_fascia_non_abbinate():
+    """Come la valutazione COCO per fascia: un falso positivo piccolo non pesa sui grandi.
+
+    La previsione piccola ha punteggio più alto di quella giusta: contata come falso
+    positivo porterebbe l'AP a 0,5, come succede sull'AP di tutte le aree. Un falso
+    positivo grande invece pesa anche sulla fascia dei grandi.
+    """
+    truth = [[gt(GRANDE_1)]]
+    piccola_sbagliata = [[det(PICCOLO, 0.95), det(GRANDE_1, 0.9)]]
+    assert MapAt50BySize("large").compute(piccola_sbagliata, truth).value == pytest.approx(1.0)
+    assert MapAt50().compute(piccola_sbagliata, truth).value == pytest.approx(0.5)
+    grande_sbagliata = [[det(GRANDE_2, 0.95), det(GRANDE_1, 0.9)]]
+    assert MapAt50BySize("large").compute(grande_sbagliata, truth).value == pytest.approx(0.5)
+
+
+def test_map50_large_non_definita_senza_oggetti_grandi():
+    with pytest.raises(ValueError, match="non è definita"):
+        MapAt50Large().compute([[det(PICCOLO, 0.9)]], [[gt(PICCOLO)]])
+
+
+def test_miss_rate_filtra_per_area_solo_gli_oggetti_annotati():
+    """Una previsione sotto 96x96 trova un oggetto grande; il contrario non crea oggetti grandi."""
+    grande = (0, 0, 100, 100)  # 10000 px², appena sopra 96² = 9216
+    sotto_soglia = (0, 0, 95, 95)  # 9025 px², IoU 0,90 con il grande
+    r = MissRate("large").compute([[det(sotto_soglia, 0.9)]], [[gt(grande)]])
+    assert r.value == 0.0
+    with pytest.raises(ValueError, match="nessun oggetto"):
+        MissRate("large").compute([[det(grande, 0.9)]], [[gt(sotto_soglia)]])
+
+
+def test_miss_rate_soglia_operativa():
+    """Due grandi: uno trovato a 0,9, l'altro solo a 0,2 (sotto 0,25); il piccolo non conta."""
+    truth = [[gt(GRANDE_1), gt(GRANDE_2), gt(PICCOLO)]]
+    preds = [[det(GRANDE_1, 0.9), det(GRANDE_2, 0.2)]]
+    r = MissRate("large").compute(preds, truth)
+    assert (r.name, r.library, r.value) == (
+        "MissRate[large, score>=0.25, IoU>=0.50]", "boss", pytest.approx(0.5)
+    )
+    assert MissRate("large", score_threshold=0.1).compute(preds, truth).value == 0.0
+    assert MissRate("small").compute(preds, truth).value == 1.0
+
+
+def test_miss_rate_classe_sbagliata_e_uno_a_uno():
+    truth = [[gt(GRANDE_1), gt(GRANDE_1)]]  # due oggetti sovrapposti
+    assert MissRate("large").compute([[det(GRANDE_1, 0.9)]], truth).value == pytest.approx(0.5)
+    sbagliata = [[det(GRANDE_1, 0.9, label="table")]]
+    assert MissRate("large").compute(sbagliata, [[gt(GRANDE_1)]]).value == 1.0
+
+
+def test_miss_rate_non_definita_e_parametri():
+    with pytest.raises(ValueError, match="nessun oggetto"):
+        MissRate("large").compute([[det(PICCOLO, 0.9)]], [[gt(PICCOLO)]])
+    for kwargs in ({"size": "huge"}, {"size": "large", "score_threshold": 1.5}, {"size": "large", "iou_threshold": 0}):
+        with pytest.raises(ValueError):
+            MissRate(**kwargs)
+
+
+def test_matched_ground_truth_come_match_detections():
+    truth = [gt(GRANDE_1), gt(GRANDE_2)]
+    preds = [det(GRANDE_2, 0.8), det((0, 0, 10, 10), 0.9)]
+    assert matched_ground_truth(preds, truth) == {1}
+    assert match_detections(preds, truth) == [(0.9, False), (0.8, True)]
+
+
+def test_metriche_nuove_per_nome_dal_yaml():
+    truth = [[gt(GRANDE_1)]]
+    preds = [[det(GRANDE_1, 0.9)]]
+    assert REGISTRY.create("map50_large").compute(preds, truth).value == pytest.approx(1.0)
+    assert REGISTRY.create("miss_rate_large").compute(preds, truth).value == 0.0

@@ -1,0 +1,30 @@
+% Generata da scripts/tabelle_validazione.py: non modificare a mano.
+% Comando: python scripts/tabelle_validazione.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/intervalli/confronti_*.jsonl
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Aumento della quota di oggetti grandi mancati (area oltre $96^2$ pixel, confidenza almeno 0,25, IoU almeno 0,5) nelle condizioni reali, in punti percentuali, con l'intervallo di confidenza al 95\% (bootstrap sulle immagini, 1000 ricampionamenti). In grassetto gli aumenti significativi, giudicati sui valori non arrotondati.}
+\label{tab:val-mancati-reali}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Condizione} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Foggy Cityscapes, rispetto a Cityscapes senza nebbia (appaiato)}}\\
+nebbia, $\beta=0{,}005$ & \textbf{+1 [0; +2]} & +1 [0; +2] & \textbf{+2 [+1; +2]} & \textbf{+1 [0; +2]}\\
+nebbia, $\beta=0{,}01$ & \textbf{+4 [+3; +5]} & \textbf{+2 [+1; +3]} & \textbf{+4 [+3; +5]} & \textbf{+3 [+2; +4]}\\
+nebbia, $\beta=0{,}02$ & \textbf{+7 [+6; +9]} & \textbf{+5 [+4; +6]} & \textbf{+8 [+7; +9]} & \textbf{+7 [+6; +8]}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{BDD100K, rispetto al giorno sereno (immagini diverse)}}\\
+notte serena & \textbf{+16 [+14; +18]} & \textbf{+9 [+7; +10]} & \textbf{+13 [+12; +15]} & \textbf{+14 [+13; +16]}\\
+pioggia di giorno & \textbf{+5 [+2; +8]} & $-$2 [$-$6; +1] & +3 [0; +6] & +3 [0; +6]\\
+neve di giorno & 0 [$-$3; +3] & $-$3 [$-$6; +1] & 0 [$-$2; +3] & +1 [$-$2; +4]\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{ACDC, rispetto alle stesse scene in buone condizioni (appaiato)}}\\
+nebbia & +10 [$-$2; +23] & +3 [$-$13; +20] & \textbf{+13 [0; +26]} & \textbf{+15 [+3; +28]}\\
+notte & +21 [$-$4; +44] & +2 [$-$16; +18] & \textbf{+34 [+14; +54]} & \textbf{+26 [+3; +47]}\\
+pioggia & $-$8 [$-$23; +9] & +1 [$-$14; +18] & +8 [$-$7; +23] & +1 [$-$16; +19]\\
+neve & +7 [$-$5; +18] & +5 [$-$11; +21] & +6 [$-$10; +20] & $-$1 [$-$16; +14]\\
+\bottomrule
+\end{tabularx}
+\end{table}

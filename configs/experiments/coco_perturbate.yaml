@@ -1,0 +1,22 @@
+# COCO val2017, sottoinsieme delle prime 500 immagini in ordine di id (datasheets/coco.md),
+# con le sette perturbazioni sintetiche, ciascuna da sola alle cinque intensità: 35
+# condizioni più il riferimento pulito, per quattro reti. Lo stesso sottoinsieme vale per
+# tutte le reti e tutte le condizioni: CocoAdapter ordina per id prima di tagliare.
+# Riquadri nel sottoinsieme (conteggio del 18/12, iscrowd esclusi): 1101 piccoli, 1232 medi,
+# 1171 grandi; 4 immagini senza annotazioni restano, come nella valutazione COCO ufficiale.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [coco_val2017]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, map50_large, miss_rate_large, ece]
+perturbations:
+  - {name: rain, severities: [1, 2, 3, 4, 5]}
+  - {name: fog, severities: [1, 2, 3, 4, 5]}
+  - {name: darkness, severities: [1, 2, 3, 4, 5]}
+  - {name: backlight, severities: [1, 2, 3, 4, 5]}
+  - {name: motion_blur, severities: [1, 2, 3, 4, 5]}
+  - {name: gaussian_noise, severities: [1, 2, 3, 4, 5]}
+  - {name: jpeg_compression, severities: [1, 2, 3, 4, 5]}
+max_images: 500
+warmup_iterations: 10
+device: cpu
+output_dir: results/coco_perturbate

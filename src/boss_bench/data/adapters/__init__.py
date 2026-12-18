@@ -1,12 +1,14 @@
 """Adattatori dei dataset dietro l'interfaccia comune :class:`DatasetAdapter` (pattern Adapter).
 
+* :class:`AcdcAdapter`: ACDC, condizioni avverse reali e riferimenti degli stessi luoghi;
 * :class:`Bdd100kAdapter`: BDD100K con le etichette per immagine, filtrabile per meteo e ora;
-* :class:`CocoAdapter`: annotazioni in formato COCO (COCO; ACDC dopo la conversione dei poligoni);
+* :class:`CocoAdapter`: annotazioni in formato COCO (COCO e, tramite :class:`AcdcAdapter`, ACDC);
 * :class:`ExDarkAdapter`: ExDark con le annotazioni bbGt, filtrabile per suddivisione e luce;
 * :class:`CityscapesFormatAdapter`, :class:`CityscapesAdapter` e :class:`FoggyCityscapesAdapter`: annotazioni Cityscapes;
 * :class:`YoloFormatAdapter` e :class:`HomeObjectsAdapter`: formato Ultralytics.
 """
 
+from boss_bench.data.adapters.acdc import ACDC_CONDITIONS, ACDC_SPLITS, AcdcAdapter, acdc_base_name
 from boss_bench.data.adapters.base import IMAGE_DECODING, DatasetAdapter, load_image
 from boss_bench.data.adapters.bdd100k import (
     TIMES_OF_DAY,
@@ -33,6 +35,10 @@ from boss_bench.data.adapters.exdark import (
 from boss_bench.data.adapters.yolo import HOMEOBJECTS_CLASSES, HomeObjectsAdapter, YoloFormatAdapter
 
 __all__ = [
+    "ACDC_CONDITIONS",
+    "ACDC_SPLITS",
+    "AcdcAdapter",
+    "acdc_base_name",
     "TIMES_OF_DAY",
     "WEATHERS",
     "Bdd100kAdapter",

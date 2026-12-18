@@ -23,6 +23,28 @@ from boss_bench.schema import Detection, MetricResult
 from boss_bench.domain.metrics.base import Metric, PerImage, check_inputs, iou
 
 
+def _greedy_match(
+    predictions: list[Detection], ground_truth: list[Detection], iou_threshold: float
+) -> list[tuple[Detection, int | None]]:
+    """Abbinamento greedy uno a uno: per ogni rilevamento, in ordine di confidenza decrescente,
+    l'indice del riquadro di riferimento abbinato oppure ``None``."""
+    free = list(range(len(ground_truth)))
+    out = []
+    for det in sorted(predictions, key=lambda d: d.score, reverse=True):
+        best, best_iou = None, 0.0
+        for g in free:
+            if ground_truth[g].label == det.label:
+                v = iou(det.box, ground_truth[g].box)
+                if v > best_iou:
+                    best, best_iou = g, v
+        if best is not None and best_iou >= iou_threshold:
+            free.remove(best)
+            out.append((det, best))
+        else:
+            out.append((det, None))
+    return out
+
+
 def match_detections(
     predictions: list[Detection], ground_truth: list[Detection], iou_threshold: float = 0.5
 ) -> list[tuple[float, bool]]:
@@ -37,20 +59,24 @@ def match_detections(
         Per ogni rilevamento, in ordine di confidenza decrescente, la coppia
         ``(confidenza, corretto)``.
     """
-    free = list(range(len(ground_truth)))
-    out = []
-    for det in sorted(predictions, key=lambda d: d.score, reverse=True):
-        best, best_iou = None, 0.0
-        for g in free:
-            if ground_truth[g].label == det.label:
-                v = iou(det.box, ground_truth[g].box)
-                if v > best_iou:
-                    best, best_iou = g, v
-        correct = best is not None and best_iou >= iou_threshold
-        if correct:
-            free.remove(best)
-        out.append((det.score, correct))
-    return out
+    return [(det.score, g is not None) for det, g in _greedy_match(predictions, ground_truth, iou_threshold)]
+
+
+def matched_ground_truth(
+    predictions: list[Detection], ground_truth: list[Detection], iou_threshold: float = 0.5
+) -> set[int]:
+    """Indici dei riquadri di riferimento abbinati a un rilevamento, con la stessa regola di
+    :func:`match_detections`.
+
+    Args:
+        predictions: Rilevamenti dell'immagine.
+        ground_truth: Riquadri di riferimento dell'immagine.
+        iou_threshold: IoU minima per l'abbinamento.
+
+    Returns:
+        Gli indici in ``ground_truth`` dei riquadri trovati.
+    """
+    return {g for _, g in _greedy_match(predictions, ground_truth, iou_threshold) if g is not None}
 
 
 class ExpectedCalibrationError(Metric):

@@ -1,0 +1,15 @@
+# ACDC (validazione), quattro reti: per ogni condizione avversa reale (nebbia, notte, pioggia,
+# neve) le immagini avverse e i riferimenti degli stessi luoghi con buona luce e cielo
+# sereno. Il confronto a coppie separa l'effetto della condizione dal cambio di scena, che
+# in BDD100K resta mescolato (capitolo Conclusioni, limiti).
+# I riferimenti hanno molti più oggetti piccoli annotati delle immagini avverse (per esempio
+# nebbia: 52% contro 22%), quindi la mAP complessiva confronta compiti diversi: per gli
+# ostacoli vicini contano map50_large e miss_rate_large (oggetti oltre 96x96 pixel).
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [acdc_fog_val, acdc_fog_val_ref, acdc_night_val, acdc_night_val_ref, acdc_rain_val, acdc_rain_val_ref, acdc_snow_val, acdc_snow_val_ref]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, map50_large, miss_rate_large, ece]
+perturbations: []
+warmup_iterations: 10
+device: cpu
+output_dir: results/acdc_coppie

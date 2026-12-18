@@ -8,10 +8,11 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione);
 > - la tabella delle classi;
 > - le quattro reti di rilevamento;
-> - gli adattatori di COCO, HomeObjects-3K, Foggy Cityscapes, BDD100K ed ExDark;
+> - gli adattatori di COCO, HomeObjects-3K, ACDC, Cityscapes, Foggy Cityscapes, BDD100K ed ExDark;
+> - le perturbazioni e le metriche;
 > - il livello applicativo con il comando `boss-bench`.
 >
-> Sono in lavorazione l'adattatore di ACDC, perturbazioni, metriche e report.
+> È in lavorazione il report.
 
 ## Struttura
 
@@ -111,7 +112,13 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) , ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`configs/experiments/bdd100k_fattori.yaml`) e HomeObjects-3K con le sette perturbazioni alle cinque intensità (`configs/experiments/homeobjects_perturbate.yaml`); COCO perturbato si aggiunge al piano.
+Il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset), Cityscapes senza nebbia come riferimento di Foggy Cityscapes (`cityscapes_riferimento.yaml`), ExDark diviso per i dieci tipi di illuminazione (`exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`bdd100k_fattori.yaml`), ACDC a coppie avversa-riferimento (`acdc_coppie.yaml`), HomeObjects-3K con le sette perturbazioni alle cinque intensità e con le loro combinazioni (`homeobjects_perturbate.yaml`, `homeobjects_combinate.yaml`) e COCO val2017, prime 500 immagini per id, con le sette perturbazioni alle cinque intensità (`coco_perturbate.yaml`). Ogni esperimento calcola mAP@.50, mAP@[.5:.95], AP@.50 e quota di mancati sugli oggetti grandi ed ECE; tutti tranne ExDark anche il richiamo per dimensione.
+
+Per una prova veloce, per esempio nel video demo, c'è un piano ridotto: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia e buio alle intensità 1, 3 e 5. Su CPU dura circa un minuto e mezzo e scrive risultati e report in `results/demo/`, che git ignora:
+
+```bash
+boss-bench reproduce configs/demo/riproduzione.yaml
+```
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 
@@ -125,7 +132,19 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-17`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-17) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release.
+I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: la licenza di ACDC (punto 2.3) ne permette la distribuzione come rappresentazione astratta, per uso non commerciale e citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). La release `risultati-2026-12-17` contiene la serie precedente, senza le metriche sugli oggetti grandi.
+
+### Intervalli di confidenza
+
+Gli intervalli al 95% (bootstrap percentile sulle immagini, 1000 ricampionamenti, seme 0) si calcolano dai file completi, rileggendo le annotazioni con gli adattatori: servono quindi i dataset in `data/`.
+
+```bash
+python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../sapd-boss-risultati]
+```
+
+Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`. Con `--serie` i confronti vanno in `confronti_<serie>.jsonl`.
+
+In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata e le combinazioni su HomeObjects-3K. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). Manca ancora COCO perturbata: con 36 condizioni per rete il calcolo richiede alcune ore su CPU.
 
 ## Dataset e pesi
 
@@ -153,7 +172,9 @@ python scripts/scarica_pesi.py
 | COCO: annotazioni `annotations_trainval2017.zip` (da estrarre `annotations/instances_val2017.json` in `data/coco/`) | [cocodataset.org](http://images.cocodataset.org/annotations/annotations_trainval2017.zip) | `113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268` |
 | COCO: immagini `val2017.zip` (da estrarre in `data/coco/`, cartella `val2017/`) | [cocodataset.org](http://images.cocodataset.org/zips/val2017.zip) | `4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05` |
 | HomeObjects-3K (archivio `homeobjects-3K.zip`, da estrarre in `data/homeobjects-3K/`) | [GitHub ultralytics/assets v0.0.0](https://github.com/ultralytics/assets/releases/download/v0.0.0/homeobjects-3K.zip) | `0f7862ed6bd3fe6aba62748069b2ae268d94066a4891532aa5fda3c9b82f4613` |
-| ACDC | da aggiungere | da aggiungere |
+| ACDC: annotazioni `gt_detection_trainval.zip` (da estrarre `gt_detection/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `9e9b3157c3e9d1de5bcf492ccbca0e736f888082042f5df051806b9465643e97` |
+| ACDC: annotazioni dei riferimenti `gt_detection_trainval_ref.zip` (da estrarre `gt_detection/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `76d3e66c01b92e24bcaa29db861f0b638215a6afcd7229dc6394dcbc9d0f9781` |
+| ACDC: immagini anonimizzate `rgb_anon_trainvaltest.zip`, 15,6 GB (da estrarre `rgb_anon/*/val/` e `rgb_anon/*/val_ref/` in `data/acdc/`) | [acdc.vision.ee.ethz.ch/download](https://acdc.vision.ee.ethz.ch/download) (serve un account) | `f1765e65f077b5f33f9b58fe05b802bdecf24c798f8f95e7d217c223e5bb56d3` |
 | Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
 | Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` (da estrarre `leftImg8bit_foggy/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | `08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1` |
 | Cityscapes senza nebbia (riferimento di Foggy Cityscapes): immagini `leftImg8bit_trainvaltest.zip`, 11,6 GB (da estrarre `leftImg8bit/val/` in `data/cityscapes/`) | [Cityscapes, pagina dei download](https://www.cityscapes-dataset.com/downloads/) (serve un account) | `3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525` |
@@ -179,7 +200,7 @@ python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
 ## Licenze
 
 - **Codice del progetto**: licenza da decidere.
-- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository.
+- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC nella release sono rappresentazioni astratte (licenza ACDC, punto 2.3) e citano il dataset.
 - **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
 - **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **Altri dataset e pesi**: licenze da riportare nei datasheet.

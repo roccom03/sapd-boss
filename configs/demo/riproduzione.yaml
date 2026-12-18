@@ -1,0 +1,6 @@
+# Piano della demo per il video: un solo esperimento ridotto, poi il report.
+#   boss-bench reproduce configs/demo/riproduzione.yaml
+results_dir: results/demo
+report_dir: results/demo/report
+experiments:
+  - configs/demo/esperimento.yaml

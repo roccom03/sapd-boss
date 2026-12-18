@@ -33,14 +33,23 @@ PERTURBAZIONI = {
 LUCI = ["low", "ambient", "object", "single", "weak", "strong", "screen", "window", "shadow", "twilight"]
 """Tipi di illuminazione di ExDark."""
 
+MANCATI_GRANDI = "MissRate[large, score>=0.25, IoU>=0.50]"
+"""Nome della quota di oggetti grandi mancati nei file delle metriche."""
+
+CONDIZIONI_ACDC = {"fog": "nebbia", "night": "notte", "rain": "pioggia", "snow": "neve"}
+"""Condizioni di ACDC con il nome mostrato."""
+
 COMANDO = "python scripts/tabelle_conclusioni.py --root . --uscita docs/latex/tabelle"
 
 
-def leggi_metriche(cartella: Path) -> dict[tuple[str, str, tuple[tuple[str, int], ...]], float]:
-    """Legge la mAP@.50 da tutti i ``*.metriche.jsonl`` di una cartella.
+def leggi_metriche(
+    cartella: Path, metrica: str = METRICA
+) -> dict[tuple[str, str, tuple[tuple[str, int], ...]], float]:
+    """Legge una metrica, di norma la mAP@.50, da tutti i ``*.metriche.jsonl`` di una cartella.
 
     Args:
         cartella: Cartella di una serie, per esempio ``results/reali``.
+        metrica: Nome della metrica nei record ``metric``.
 
     Returns:
         Valori indicizzati da ``(rete, dataset, condizione)``; la condizione pulita è ``()``.
@@ -55,7 +64,7 @@ def leggi_metriche(cartella: Path) -> dict[tuple[str, str, tuple[tuple[str, int]
     for percorso in file:
         for riga in percorso.read_text(encoding="utf-8").splitlines():
             record = json.loads(riga)
-            if record["record"] != "metric" or record["name"] != METRICA:
+            if record["record"] != "metric" or record["name"] != metrica:
                 continue
             rete, dataset = record["run_id"].split("__", 1)
             condizione = tuple((p["name"], p["severity"]) for p in record["perturbations"])
@@ -77,6 +86,23 @@ def immagini(archivio: dict, percorso: str) -> int:
         KeyError: Se il file non è nell'archivio.
     """
     return archivio["file"][percorso]["record"]["prediction"]
+
+
+def percentuale(valore: float) -> str:
+    """Formatta una quota tra 0 e 1 come percentuale intera."""
+    return f"{round(100 * valore)}\\%"
+
+
+def coppia(valori: dict, riferimento: tuple, confronto: tuple, formato) -> str:
+    """Una cella ``riferimento → confronto`` con il formato dato.
+
+    Raises:
+        KeyError: Se manca uno dei due valori.
+    """
+    for chiave in (riferimento, confronto):
+        if chiave not in valori:
+            raise KeyError(f"manca il valore per {chiave}")
+    return f"{formato(valori[riferimento])} $\\to$ {formato(valori[confronto])}"
 
 
 def numero(valore: float) -> str:
@@ -212,8 +238,36 @@ def tabella_exdark(root: Path, archivio: dict) -> str:
     )
 
 
+def tabella_acdc(root: Path, archivio: dict) -> str:
+    """ACDC a coppie: mAP@.50 complessiva e quota di oggetti grandi mancati, riferimento → avversa."""
+    cartella = root / "results" / "acdc_coppie"
+    blocchi = {
+        "mAP@.50, tutte le dimensioni": (leggi_metriche(cartella), numero),
+        "Quota di oggetti grandi mancati": (leggi_metriche(cartella, MANCATI_GRANDI), percentuale),
+    }
+    righe = []
+    for titolo, (v, formato) in blocchi.items():
+        if righe:
+            righe.append("\\midrule")
+        righe.append(f"\\multicolumn{{{len(RETI) + 1}}}{{@{{}}l}}{{\\textit{{{titolo}}}}}\\\\")
+        for condizione, nome in CONDIZIONI_ACDC.items():
+            avversa = f"acdc_{condizione}_val"
+            n = immagini(archivio, f"results/acdc_coppie/yolov8n__{avversa}.jsonl")
+            celle = [coppia(v, (r, f"{avversa}_ref", ()), (r, avversa, ()), formato) for r in RETI]
+            righe.append(riga(f"{nome} ({n})", celle))
+    return tabella(
+        "tab:concl-acdc",
+        "ACDC, validazione: le stesse scene con buone condizioni (riferimento) e con la condizione "
+        "avversa, nella forma riferimento $\\to$ avversa; tra parentesi il numero di coppie con "
+        "entrambe le versioni annotate. Oggetti grandi: area oltre $96^2$ pixel; mancato: nessuna "
+        "previsione con confidenza almeno 0,25 e IoU almeno 0,5.",
+        "Condizione (coppie)", righe,
+        ["results/acdc_coppie/*.metriche.jsonl", "results/archivio.json (numero di coppie)"],
+    )
+
+
 def main(argv: list[str] | None = None) -> list[Path]:
-    """Scrive le tre tabelle nella cartella d'uscita.
+    """Scrive le quattro tabelle nella cartella d'uscita.
 
     Args:
         argv: Argomenti della riga di comando; ``None`` usa quelli del processo.
@@ -230,6 +284,7 @@ def main(argv: list[str] | None = None) -> list[Path]:
         "conclusioni_reali.tex": tabella_reali(args.root, archivio),
         "conclusioni_sintetiche.tex": tabella_sintetiche(args.root),
         "conclusioni_exdark.tex": tabella_exdark(args.root, archivio),
+        "conclusioni_acdc.tex": tabella_acdc(args.root, archivio),
     }
     args.uscita.mkdir(parents=True, exist_ok=True)
     scritti = []

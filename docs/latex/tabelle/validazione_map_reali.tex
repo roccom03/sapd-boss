@@ -1,0 +1,30 @@
+% Generata da scripts/tabelle_validazione.py: non modificare a mano.
+% Comando: python scripts/tabelle_validazione.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/intervalli/confronti_*.jsonl
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Calo della mAP@.50 nelle condizioni reali con l'intervallo di confidenza al 95\%: relativo al riferimento (\%) per i confronti appaiati sulle stesse immagini, differenza assoluta in punti per BDD100K, dove le immagini sono diverse. Un valore negativo vuol dire che la rete va meglio che nel riferimento. In grassetto i cali significativi, giudicati sui valori non arrotondati.}
+\label{tab:val-map-reali}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Condizione} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Foggy Cityscapes, rispetto a Cityscapes senza nebbia (appaiato)}}\\
+nebbia, $\beta=0{,}005$ (\%) & \textbf{+11 [+6; +19]} & +3 [$-$1; +7] & \textbf{+14 [+8; +19]} & \textbf{+8 [+6; +11]}\\
+nebbia, $\beta=0{,}01$ (\%) & \textbf{+17 [+12; +26]} & \textbf{+8 [+3; +12]} & \textbf{+23 [+17; +30]} & \textbf{+17 [+14; +20]}\\
+nebbia, $\beta=0{,}02$ (\%) & \textbf{+29 [+22; +35]} & \textbf{+23 [+17; +28]} & \textbf{+35 [+28; +41]} & \textbf{+30 [+26; +34]}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{BDD100K, rispetto al giorno sereno (immagini diverse)}}\\
+notte serena (punti) & \textbf{+4 [+2; +6]} & \textbf{+2 [0; +3]} & \textbf{+8 [+5; +12]} & \textbf{+6 [+4; +11]}\\
+pioggia di giorno (punti) & $-$3 [$-$6; +1] & \textbf{$-$3 [$-$5; 0]} & \textbf{$-$7 [$-$10; $-$1]} & \textbf{$-$9 [$-$13; $-$3]}\\
+neve di giorno (punti) & 0 [$-$4; +2] & 0 [$-$3; +2] & +1 [$-$3; +5] & +1 [$-$4; +5]\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{ACDC, rispetto alle stesse scene in buone condizioni (appaiato)}}\\
+nebbia (\%) & $-$112 [$-$465; +9] & $-$342 [$-$967; +34] & \textbf{$-$132 [$-$293; $-$12]} & $-$59 [$-$213; +1]\\
+notte (\%) & $-$33 [$-$174; +44] & $-$30 [$-$165; +65] & +20 [$-$23; +52] & +19 [$-$37; +56]\\
+pioggia (\%) & $-$18 [$-$152; +32] & $-$94 [$-$532; +54] & $-$16 [$-$103; +33] & $-$31 [$-$119; +19]\\
+neve (\%) & $-$70 [$-$257; +18] & $-$43 [$-$327; +50] & $-$56 [$-$167; +21] & \textbf{$-$101 [$-$237; $-$18]}\\
+\bottomrule
+\end{tabularx}
+\end{table}

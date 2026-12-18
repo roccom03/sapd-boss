@@ -1,0 +1,28 @@
+# Intervalli di confidenza bootstrap (scripts/intervalli.py).
+# Bootstrap percentile sulle immagini, con le funzioni di boss_bench.output.bootstrap.
+#   python scripts/intervalli.py --root .
+# Per ogni esecuzione del registro lo script calcola l'intervallo della metrica in ogni
+# condizione e, se l'esecuzione ha il riferimento pulito, il peggioramento appaiato di ogni
+# condizione perturbata. Qui sotto i confronti tra dataset diversi.
+resamples: 1000
+seed: 0
+level: 0.95
+# Statistiche: mAP@.50 (tutte le aree), mAP@.50_large (oggetti oltre 96x96 px) e quota di
+# oggetti grandi mancati con confidenza >= 0,25 e IoU >= 0,5 (miss_rate_large).
+statistics: [map50, map50_large, miss_rate_large]
+
+# Stesse immagini (stesso image_id) in due dataset: peggioramento appaiato.
+paired:
+  - {reference: cityscapes_val, target: foggy_cityscapes_beta0.005}
+  - {reference: cityscapes_val, target: foggy_cityscapes_beta0.01}
+  - {reference: cityscapes_val, target: foggy_cityscapes_beta0.02}
+  - {reference: acdc_fog_val_ref, target: acdc_fog_val}
+  - {reference: acdc_night_val_ref, target: acdc_night_val}
+  - {reference: acdc_rain_val_ref, target: acdc_rain_val}
+  - {reference: acdc_snow_val_ref, target: acdc_snow_val}
+
+# Immagini diverse, ricampionate a parte: peggioramento tra i due insiemi.
+independent:
+  - {reference: bdd100k_clear_day, target: bdd100k_rainy_day}
+  - {reference: bdd100k_clear_day, target: bdd100k_snowy_day}
+  - {reference: bdd100k_clear_day, target: bdd100k_clear_night}

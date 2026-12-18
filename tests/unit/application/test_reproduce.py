@@ -251,9 +251,12 @@ def test_reproduce_esperimenti_ripetuti(radice):
                   fetch=Scaricatore(), report=_zitto)
 
 
-def test_cli_reproduce_senza_report_collegato(radice):
-    with pytest.raises(ComponentNotAvailableError):
-        main(["reproduce", "--root", str(radice)])
+def test_cli_collega_il_generatore_del_livello_di_uscita(radice):
+    from boss_bench.application.cli import report_generator
+    from boss_bench.output import ReportGenerator as Generatore
+
+    generatore = report_generator(radice)
+    assert isinstance(generatore, Generatore) and generatore.root == radice
 
 
 def test_piano_del_repository_valido():

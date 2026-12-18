@@ -54,10 +54,10 @@
     "semantic_hash": ""
   },
   "src/boss_bench/output/__init__.py": {
-    "mtime": 1797497770.3105962,
-    "seen": 1797536276.8186705,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+    "mtime": 1797617643.8304834,
+    "seen": 1797617649.809805,
+    "ast_hash": "c60d02bde4c64f8f3fdb96c9005928b5",
+    "semantic_hash": ""
   },
   "src/boss_bench/schema/__init__.py": {
     "mtime": 1797590033.257441,
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "src/boss_bench/application/cli.py": {
-    "mtime": 1797590033.2548013,
-    "seen": 1797591383.2835813,
-    "ast_hash": "e5a1e3f4446071eb3ba266035021915a",
+    "mtime": 1797617643.8299859,
+    "seen": 1797617649.809696,
+    "ast_hash": "c0a46bf8a227e0f4d73dd9ab8f5d7c53",
     "semantic_hash": ""
   },
   "src/boss_bench/application/commands.py": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "tests/unit/application/test_reproduce.py": {
-    "mtime": 1797590033.2586522,
-    "seen": 1797591383.2836397,
-    "ast_hash": "b4469e192ed2716f1f76c4119a3ceb37",
+    "mtime": 1797617643.8308213,
+    "seen": 1797617649.8099341,
+    "ast_hash": "2b6c50455f58627bc36f4af2b2cdbbab",
     "semantic_hash": ""
   },
   "tests/integration/test_estrai_metriche.py": {
@@ -429,6 +429,30 @@
     "mtime": 1797595746.9773598,
     "seen": 1797595870.4555616,
     "ast_hash": "e449a3da6e68e9e50c0020a3ea45a557",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/output/bootstrap.py": {
+    "mtime": 1797617643.830644,
+    "seen": 1797617649.8098078,
+    "ast_hash": "cb2823e78e5d7e26fe93977c736b3a49",
+    "semantic_hash": ""
+  },
+  "src/boss_bench/output/report.py": {
+    "mtime": 1797617643.8308213,
+    "seen": 1797617649.8098109,
+    "ast_hash": "ff302508bfd2737f10c0d743b4b127de",
+    "semantic_hash": ""
+  },
+  "tests/unit/output/test_bootstrap.py": {
+    "mtime": 1797617643.8315299,
+    "seen": 1797617649.8100905,
+    "ast_hash": "7357513b949e71652f6642ca500b1025",
+    "semantic_hash": ""
+  },
+  "tests/unit/output/test_report.py": {
+    "mtime": 1797617643.8316622,
+    "seen": 1797617649.8101063,
+    "ast_hash": "38b4eead38563535a8b779876467808e",
     "semantic_hash": ""
   }
 }

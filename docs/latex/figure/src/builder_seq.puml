@@ -10,7 +10,7 @@ create B
 S -> B : LatexReportBuilder()
 create D
 S -> D : ReportDirector(b)
-S -> D : construct(rs)
+S -> D : construct(rs, source)
 activate D
 D -> R : metadata()
 D -> B : add_metadata(meta)

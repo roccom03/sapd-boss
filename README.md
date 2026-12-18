@@ -181,4 +181,4 @@ Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagin
 
 ## Problemi noti
 
-- **Perturbazione `fog` di imagecorruptions con NumPy 2.** `imagecorruptions` 1.1.2 usa `np.float_`, rimosso in NumPy 2.0: `corrupt(..., corruption_name="fog")` fallisce con `AttributeError` a ogni severità. Le altre perturbazioni usate (rumore gaussiano, sfocatura di movimento, compressione JPEG) funzionano. La soluzione è in carico a chi sviluppa le perturbazioni.
+- **Perturbazione `fog` di imagecorruptions con NumPy 2.** `imagecorruptions` 1.1.2, l'ultima versione, usa `np.float_`, rimosso in NumPy 2.0. `src/boss_bench/domain/perturbations/corruptions.py` lo ridefinisce come alias di `np.float64` prima di importare la libreria, quindi la nebbia funziona a ogni intensità; l'alias va tolto se una versione futura della libreria smette di usarlo.

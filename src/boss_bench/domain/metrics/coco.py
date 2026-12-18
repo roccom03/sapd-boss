@@ -17,25 +17,29 @@ from boss_bench.domain.metrics.base import Metric, PerImage, check_inputs
 # Ultimo risultato, per non rieseguire pycocotools quando più metriche COCO dello stesso
 # Evaluator ricevono gli stessi rilevamenti. La chiave è il contenuto (Detection è immutabile),
 # quindi una lista modificata tra due chiamate non riusa un risultato vecchio.
-_last: tuple[tuple, dict[str, float]] | None = None
+_last: dict[tuple[float, ...] | None, tuple[tuple, dict[str, float]]] = {}
 
 
-def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]:
+def coco_eval(
+    predictions: PerImage, ground_truth: PerImage, iou_thresholds: tuple[float, ...] | None = None
+) -> dict[str, float]:
     """Esegue la valutazione COCO di TorchMetrics, riusando l'ultimo risultato se gli ingressi sono uguali.
 
     Args:
         predictions: Rilevamenti per immagine.
         ground_truth: Riquadri di riferimento per immagine.
+        iou_thresholds: Soglie di IoU; ``None`` per quelle COCO (da 0,50 a 0,95). Con
+            ``(0.5,)`` le chiavi per dimensione (``map_large`` e simili) sono AP@.50.
 
     Returns:
         Il dizionario di ``MeanAveragePrecision.compute()`` con valori ``float``
         (chiavi ``map``, ``map_50``, ``mar_100``, ``mar_small`` e così via).
     """
-    global _last
     check_inputs(predictions, ground_truth)
     key = (tuple(map(tuple, predictions)), tuple(map(tuple, ground_truth)))
-    if _last is not None and _last[0] == key:
-        return dict(_last[1])
+    cached = _last.get(iou_thresholds)
+    if cached is not None and cached[0] == key:
+        return dict(cached[1])
     labels = sorted({d.label for img in (*predictions, *ground_truth) for d in img})
     index = {label: i for i, label in enumerate(labels)}
 
@@ -48,10 +52,15 @@ def coco_eval(predictions: PerImage, ground_truth: PerImage) -> dict[str, float]
             out["scores"] = torch.tensor([d.score for d in dets], dtype=torch.float32)
         return out
 
-    metric = MeanAveragePrecision(iou_type="bbox", box_format="xyxy", backend="pycocotools")
+    metric = MeanAveragePrecision(
+        iou_type="bbox",
+        box_format="xyxy",
+        backend="pycocotools",
+        iou_thresholds=list(iou_thresholds) if iou_thresholds is not None else None,
+    )
     metric.update([to_dict(p, True) for p in predictions], [to_dict(g, False) for g in ground_truth])
     result = {k: float(v) for k, v in metric.compute().items() if v.numel() == 1}
-    _last = (key, result)
+    _last[iou_thresholds] = (key, result)
     return dict(result)
 
 
@@ -159,6 +168,53 @@ class RecallMedium(RecallBySize):
 
 class RecallLarge(RecallBySize):
     """:class:`RecallBySize` per gli oggetti grandi, creabile dal solo nome nel YAML."""
+
+    def __init__(self) -> None:
+        super().__init__("large")
+
+
+class MapAt50BySize(Metric):
+    """AP con soglia di IoU 0,50 per dimensione degli oggetti, media sulle classi.
+
+    È la valutazione COCO ristretta a una fascia di area (piccoli sotto 32² pixel, medi fino
+    a 96², grandi oltre): i riquadri di riferimento fuori fascia sono ignorati, e così i
+    rilevamenti fuori fascia non abbinati. Serve quando due insiemi di annotazioni hanno quote
+    diverse di oggetti piccoli, come le immagini avverse di ACDC e i loro riferimenti, e la
+    mAP complessiva confronterebbe compiti diversi. Se non ci sono oggetti di quella
+    dimensione la metrica non è definita e :meth:`compute` solleva ``ValueError``.
+
+    Args:
+        size: ``"small"``, ``"medium"`` o ``"large"``.
+
+    Raises:
+        ValueError: Se ``size`` non è una delle tre dimensioni.
+    """
+
+    library = "torchmetrics"
+    SIZES = ("small", "medium", "large")
+
+    def __init__(self, size: str) -> None:
+        if size not in self.SIZES:
+            raise ValueError(f"size deve essere uno tra {self.SIZES}, non {size!r}")
+        self.size = size
+        self.name = f"mAP@.50_{size}"
+
+    def compute(self, predictions: PerImage, ground_truth: PerImage) -> MetricResult:
+        """Calcola la AP@.50 per la dimensione scelta.
+
+        Args:
+            predictions: Rilevamenti per immagine.
+            ground_truth: Riquadri di riferimento per immagine.
+
+        Returns:
+            ``MetricResult("mAP@.50_<size>", "torchmetrics", valore)``.
+        """
+        result = coco_eval(predictions, ground_truth, iou_thresholds=(0.5,))
+        return MetricResult(self.name, self.library, _value(result, f"map_{self.size}"))
+
+
+class MapAt50Large(MapAt50BySize):
+    """:class:`MapAt50BySize` per gli oggetti grandi, creabile dal solo nome nel YAML."""
 
     def __init__(self) -> None:
         super().__init__("large")

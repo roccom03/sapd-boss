@@ -1,7 +1,16 @@
 Livello di uscita (Builder)
 ===========================
 
-Costruzione del report di robustezza e della specifica dei dati reali.
+Report di robustezza in Markdown e LaTeX, curve di degrado e intervalli di confidenza bootstrap.
 
-.. automodule:: boss_bench.output
+Report
+------
+
+.. automodule:: boss_bench.output.report
+   :members:
+
+Intervalli di confidenza
+------------------------
+
+.. automodule:: boss_bench.output.bootstrap
    :members:

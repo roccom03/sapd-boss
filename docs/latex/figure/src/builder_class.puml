@@ -3,7 +3,7 @@
 
 class ReportDirector <<Director>> {
   - builder: ReportBuilder
-  + construct(results: ResultSet): RobustnessReport
+  + construct(results: ResultSet, source: str): RobustnessReport
 }
 
 interface ReportBuilder <<Builder>> {
@@ -19,6 +19,7 @@ class LatexReportBuilder <<ConcreteBuilder>>
 
 class RobustnessReport <<Product>> {
   + path: str
+  + files: list[str]
   + sources: list[str]
 }
 

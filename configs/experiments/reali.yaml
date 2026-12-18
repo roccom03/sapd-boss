@@ -1,7 +1,8 @@
 # Dataset a condizioni reali avverse, quattro reti (parte di Rocco degli esperimenti).
 # ACDC si aggiunge quando l'account è approvato.
-# Le metriche si aggiungono con i nomi del MetricRegistry quando il codice di Edoardo è
-# collegato: per ora si registrano solo i rilevamenti.
+# Metriche: tutte definite su ogni dataset, perché ognuno contiene oggetti piccoli, medi e
+# grandi (conteggio del 17/12 sull'area dei riquadri, soglie COCO). Una prova ridotta con
+# --max-images può fermarsi se le prime immagini non hanno oggetti di una dimensione.
 seed: 0
 networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
 datasets:
@@ -12,7 +13,7 @@ datasets:
   - bdd100k_snowy
   - bdd100k_night
   - exdark_test
-metrics: []
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
 perturbations: []
 warmup_iterations: 10
 device: cpu

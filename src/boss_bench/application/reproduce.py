@@ -7,8 +7,9 @@ producono i numeri del report. :func:`reproduce` esegue, nell'ordine:
 2. legge gli esperimenti e controlla che reti e dataset siano definiti;
 3. apre ogni dataset usato e ne legge la prima immagine (:func:`check_datasets`), così un
    dato mancante emerge prima di ore di inferenza;
-4. esegue gli esperimenti e li registra in ``<results_dir>/run_log.jsonl``;
-5. genera il report con il generatore del livello di uscita.
+4. crea una volta le metriche e le perturbazioni chieste (:func:`check_components`);
+5. esegue gli esperimenti e li registra in ``<results_dir>/run_log.jsonl``;
+6. genera il report con il generatore del livello di uscita.
 
 Un errore in qualunque passo interrompe la riproduzione con il suo messaggio (RNF8).
 """
@@ -31,7 +32,7 @@ from boss_bench.application.commands import (
     RunLog,
     RunRecord,
 )
-from boss_bench.application.config import ConfigError
+from boss_bench.application.config import ConfigError, ExperimentConfig
 from boss_bench.application.loader import ConfigLoader
 from boss_bench.domain.detectors import check_weights
 
@@ -221,6 +222,40 @@ def check_datasets(components: Components, names: Iterable[str], *, report: Call
         report(f"{name}: dati presenti")
 
 
+def check_components(
+    components: Components, configs: Iterable[ExperimentConfig], *, report: Callable[[str], None] = print
+) -> None:
+    """Crea una volta le metriche e le catene di perturbazioni chieste dagli esperimenti.
+
+    Un nome sbagliato o un'intensità fuori scala nel YAML fermano così la riproduzione
+    prima di caricare reti e immagini, invece che a metà del batch (RNF8).
+
+    Args:
+        components: Registri dei componenti.
+        configs: Configurazioni degli esperimenti.
+        report: Dove scrivere l'avanzamento.
+
+    Raises:
+        ComponentNotAvailableError: Se un esperimento chiede perturbazioni o metriche e il
+            loro registro non è collegato.
+        KeyError: Se una perturbazione o una metrica non è registrata.
+        ValueError: Se un'intensità non è valida.
+        TypeError: Se una metrica chiede parametri che il YAML non può dare
+            (per esempio ``relative_drop``).
+    """
+    metric_sets: dict[tuple[str, ...], None] = {}
+    conditions: dict[Any, None] = {}
+    for config in configs:
+        if config.metrics:
+            metric_sets[tuple(config.metrics)] = None
+        conditions.update(dict.fromkeys(config.perturbations))
+    for names in metric_sets:
+        components.evaluator(names)
+    for condition in conditions:
+        components.perturbation(condition, 0)
+    report(f"{len(metric_sets)} insiemi di metriche e {len(conditions)} condizioni perturbate verificati")
+
+
 def _trial_dir(output_dir: str, root: Path, results_dir: Path, max_images: int | None) -> str:
     """Controlla che ``output_dir`` stia in ``results_dir`` e, in prova, la sposta in ``prova-<n>``."""
     absolute = _inside(Path(output_dir), root).resolve()
@@ -268,6 +303,7 @@ def reproduce(
         ComponentNotAvailableError: Se il report è chiesto ma il generatore non è collegato;
             il controllo avviene prima di qualunque esecuzione.
         ConfigError: Se il piano o un esperimento non sono validi.
+        KeyError: Se un esperimento chiede una perturbazione o una metrica non registrata.
     """
     root = Path(root).resolve()
     plan = read_plan(plan_path, root)
@@ -302,6 +338,9 @@ def reproduce(
 
     report("Dati")
     check_datasets(components, dict.fromkeys(c.config.dataset for c in commands), report=report)
+
+    report("Perturbazioni e metriche")
+    check_components(components, (c.config for c in commands), report=report)
 
     results_dir = plan.results_dir if max_images is None else plan.results_dir / f"prova-{max_images}"
     log_path = results_dir / RUN_LOG_NAME

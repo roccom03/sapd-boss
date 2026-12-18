@@ -49,3 +49,55 @@ exdark_test:
   adapter: exdark
   root: data/exdark
   split: test
+
+# ExDark (test) diviso per tipo di illuminazione, per i risultati per tipo di luce (RF1).
+exdark_test_low:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [low]
+exdark_test_ambient:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [ambient]
+exdark_test_object:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [object]
+exdark_test_single:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [single]
+exdark_test_weak:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [weak]
+exdark_test_strong:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [strong]
+exdark_test_screen:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [screen]
+exdark_test_window:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [window]
+exdark_test_shadow:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [shadow]
+exdark_test_twilight:
+  adapter: exdark
+  root: data/exdark
+  split: test
+  lighting: [twilight]

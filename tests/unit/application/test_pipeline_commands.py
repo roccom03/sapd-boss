@@ -241,3 +241,39 @@ def test_ambiente(tmp_path):
     assert np.random.rand() == a
     with pytest.raises(ValueError):
         seed_everything(-1)
+
+
+class _SoloCani(DatasetFinto):
+    """Dataset che annota i cani e non i gatti (come HomeObjects-3K con le persone)."""
+
+    def __init__(self):
+        from boss_bench.data import ClassMap
+        from boss_bench.data.adapters import DatasetAdapter
+
+        cmap = ClassMap({"solo_cani": {"cane": "dog", "gatto": None}})
+        DatasetAdapter.__init__(self, name="solo_cani", version="v1", license="nessuna", class_map=cmap)
+        self.n = 2
+
+    def samples(self):
+        from boss_bench.schema import GROUND_TRUTH_SCORE, Detection, Sample
+
+        for i in range(self.n):
+            gt = [Detection(box=(1, 1, 5, 5), label="dog", score=GROUND_TRUTH_SCORE)]
+            yield Sample(image_id=f"img{i}", image=np.full((16, 24, 3), 200, dtype=np.uint8), ground_truth=gt)
+
+
+class _ContaRilevamenti:
+    def compute(self, predictions, ground_truth):
+        from boss_bench.schema import MetricResult
+
+        return MetricResult("rilevamenti", "finta", float(sum(len(p) for p in predictions)))
+
+
+def test_pipeline_valuta_solo_le_classi_annotate():
+    """I gatti trovati in un dataset che non li annota restano nel file ma non nelle metriche."""
+    dataset = _SoloCani()
+    assert dataset.annotated_classes == frozenset({"dog"})
+    rs = Pipeline().run(dataset, None, ReteFinta(class_map=CMAP), EvaluatorFinto([_ContaRilevamenti()]),
+                        run=_meta(), seed=7)
+    assert [d.label for p in rs.predictions() for d in p["detections"]] == ["cat", "cat"]
+    assert rs.metric_table()[0]["value"] == 0.0

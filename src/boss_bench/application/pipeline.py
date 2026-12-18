@@ -62,7 +62,8 @@ class Pipeline:
     Per ogni immagine: perturbazione (se c'è) con un generatore che dipende da seme,
     condizione e immagine, inferenza, registrazione dei rilevamenti. Alla fine l'Evaluator
     (se c'è) riceve predizioni e verità di riferimento, una lista per immagine nello stesso
-    ordine.
+    ordine. Il file dei risultati contiene tutti i rilevamenti, mentre l'Evaluator riceve solo
+    quelli delle classi che il dataset annota (:attr:`DatasetAdapter.annotated_classes`).
     """
 
     def run(
@@ -128,5 +129,7 @@ class Pipeline:
         if not predictions:
             raise ValueError(f"il dataset {dataset.name!r} non ha restituito immagini")
         if evaluator is not None:
-            results.add_metrics(run.run_id, condition, evaluator.evaluate(predictions, ground_truth))
+            annotated = dataset.annotated_classes
+            evaluated = [[d for d in image if d.label in annotated] for image in predictions]
+            results.add_metrics(run.run_id, condition, evaluator.evaluate(evaluated, ground_truth))
         return results

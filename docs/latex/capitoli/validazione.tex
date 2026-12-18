@@ -1,7 +1,98 @@
 \chapter{Validazione}
 \label{chap:validazione}
 
-% Capitolo di Edoardo: verifica dei requisiti non funzionali e risultati degli esperimenti.
-% Ogni numero deve venire da un file in results/.
+La validazione ha due parti.
+La prima verifica che il banco di prova soddisfi i requisiti non funzionali del
+  capitolo~\ref{chap:ad}, ciascuno con il metodo di verifica fissato nella
+  tabella~\ref{tab:rnf}.
+La seconda stima quanto sono solidi i risultati: per ogni confronto riportato nelle
+  conclusioni dà l'intervallo di confidenza al 95\% calcolato con il protocollo della
+  sezione~\ref{sec:met-confronti}.
 
-\textit{Capitolo in scrittura.}
+\section{Verifica dei requisiti non funzionali}\label{sec:val-rnf}
+
+La tabella~\ref{tab:val-rnf} riassume, per ogni requisito, la prova che lo verifica e dove si
+  trova.
+I test sono in \texttt{tests/}, divisi in unitari, uno per livello, e di integrazione; girano a
+  ogni modifica prima dell'unione in \texttt{main}.
+Le prove sugli esiti reali usano i file della serie completa in \texttt{results/}.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.11\textwidth}p{0.42\textwidth}p{0.39\textwidth}@{}}
+\toprule
+\textbf{Requisito} & \textbf{Prova} & \textbf{Dove} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requisito} & \textbf{Prova} & \textbf{Dove} \\
+\midrule
+\endhead
+RNF1 Riproducibilità
+& Due esecuzioni della stessa configurazione producono file identici; con un seme diverso cambiano.
+  Ogni perturbazione dà la stessa immagine con lo stesso generatore e non tocca lo stato casuale
+  globale di NumPy.
+& \texttt{tests/integration/test\_riproducibilita.py}; \texttt{test\_same\_seed\_same\_image} e
+  \texttt{test\_global\_numpy\_state\_untouched} in \texttt{tests/unit/domain}. \\
+\addlinespace
+RNF2 Correttezza delle metriche
+& IoU, mAP, richiamo per dimensione, ECE, calo relativo e quota di mancati sono confrontati con
+  valori calcolati a mano; mAP@.50 e mAP@[.5:.95] danno valori diversi sullo stesso caso.
+  L'abbinamento del bootstrap restituisce la stessa mAP@.50 di \texttt{COCOeval}.
+& \texttt{tests/unit/domain/test\_metrics.py}; \texttt{tests/unit/output/test\_bootstrap.py}. \\
+\addlinespace
+RNF3 Equità del confronto
+& Ogni esecuzione dichiara risoluzione d'ingresso, runtime, decodifica delle immagini e
+  riscaldamento; il validatore rifiuta un record di esecuzione senza questi campi. Tutte le serie
+  sono state eseguite sulla stessa macchina, su CPU, con dieci inferenze di riscaldamento.
+& \texttt{test\_run\_metadata\_contiene\_i\_campi\_di\_rnf3\_e\_rnf6};
+  il primo record di ogni file in \texttt{results/}. \\
+\addlinespace
+RNF4 Modificabilità
+& Una metrica, una perturbazione, un dataset e una rete fittizi si registrano per nome e si usano
+  senza modificare il codice esistente.
+& \texttt{test\_new\_metric\_without\_touching\_code},
+  \texttt{test\_new\_perturbation\_without\_touching\_code};
+  \texttt{tests/unit/application/finti.py}. \\
+\addlinespace
+RNF5 Interoperabilità
+& Ogni file di risultati si legge con il validatore del formato \texttt{boss.perception/0.1}, che
+  controlla campi, tipi, duplicati e ordine dei record e indica riga e campo dell'errore.
+  Tutti i file \texttt{*.metriche.jsonl} della serie completa passano la validazione.
+& \texttt{tests/unit/schema/}; \texttt{boss\_bench.schema.validate\_file} sui file di
+  \texttt{results/}. \\
+\addlinespace
+RNF6 Tracciabilità
+& Ogni file di risultati riporta rete e versione dei pesi, dataset, versione e licenza, seme,
+  commit e versioni delle librerie; il registro \texttt{run\_log.jsonl} collega ogni file alla
+  configurazione; il report indica per ogni tabella il file sorgente e il comando.
+& \texttt{results/run\_log.jsonl}; \texttt{tests/unit/output/test\_report.py}. \\
+\addlinespace
+RNF7 Rigenerabilità
+& \texttt{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
+  tutto il piano e rigenera il report; la serie completa è stata prodotta con questo comando.
+& \texttt{tests/unit/application/test\_reproduce.py}; \texttt{configs/riproduzione.yaml}. \\
+\addlinespace
+RNF8 Gestione degli errori
+& File mancanti, classi non mappate, nomi sconosciuti nella configurazione, pesi con hash
+  sbagliato e metriche non definite fermano l'esecuzione con un messaggio che dice cosa manca;
+  nel codice ogni \texttt{except} rilancia un errore esplicito, tranne due casi voluti: un
+  percorso fuori dalla radice si mostra assoluto, e un ricampionamento del bootstrap senza
+  statistica definita si conta nel campo \texttt{undefined}.
+& Test che citano RNF8 in \texttt{tests/unit/}; ricerca nel codice di \texttt{src/}. \\
+\addlinespace
+RNF9 Licenze e privacy
+& Ogni dataset e ogni rete ha un datasheet con nome, versione, licenza e link; dati e pesi non
+  sono nel repository.
+& \texttt{datasheets/}; \texttt{.gitignore}. \\
+\addlinespace
+RNF10 Costo (facoltativo)
+& Non verificato: le serie girano su CPU e non misurano la latenza. Il formato prevede il campo
+  \texttt{latency\_ms} e il validatore lo controlla quando c'è.
+& Sviluppo futuro (capitolo~\ref{chap:conclusioni}). \\
+\bottomrule
+\caption{Verifica dei requisiti non funzionali.}\label{tab:val-rnf}\\
+\end{longtable}}
+
+% DA COMPLETARE (Claude di Edoardo, 18/12 notte): sezione sugli intervalli di confidenza con le
+% tabelle generate da scripts/tabelle_validazione.py (tab:val-mancati-reali, tab:val-map-reali,
+% tab:val-sintetiche), appena Rocco committa gli intervalli di HomeObjects e COCO.

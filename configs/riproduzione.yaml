@@ -1,0 +1,7 @@
+# Piano di riproduzione (RNF6, RNF7): gli esperimenti che producono i numeri del report.
+# Si esegue con:  boss-bench reproduce
+# Ogni output_dir degli esperimenti deve stare dentro results_dir.
+results_dir: results
+report_dir: results/report
+experiments:
+  - configs/experiments/reali.yaml

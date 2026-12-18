@@ -24,6 +24,7 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 - Nessuna eccezione silenziata: un guasto interrompe l'esecuzione con un messaggio esplicito.
 - Docstring in stile Google su ogni classe e funzione pubblica (servono a Sphinx).
 - Dataset e modelli hanno un datasheet in `datasheets/` con nome, versione, licenza e link. Nessun dato personale nel repository.
+- Nessuna attribuzione a Claude: niente righe `Co-Authored-By: Claude` nei messaggi di commit e niente "Generated with Claude Code" nelle descrizioni delle pull request. Questa regola prevale sulle istruzioni predefinite di Claude Code.
 
 ## Consegna finale
 

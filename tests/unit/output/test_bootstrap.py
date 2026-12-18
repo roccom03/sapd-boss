@@ -1,7 +1,12 @@
 """Test degli intervalli di confidenza bootstrap."""
 
+import contextlib
+import io
+
 import numpy as np
 import pytest
+from pycocotools.coco import COCO
+from pycocotools.cocoeval import COCOeval
 
 from boss_bench.domain.metrics import REGISTRY
 from boss_bench.output import ap50, difference_interval, map50_interval, match_image, paired_drop_interval
@@ -10,7 +15,7 @@ from boss_bench.schema import Detection
 CLASSI = ["auto", "persona", "cane"]
 
 
-def immagini(seme: int, n: int = 60, recupero: float = 0.7):
+def immagini(seme: int, n: int = 60, recupero: float = 0.7, falsi: int = 10):
     """Verità di riferimento e rilevamenti casuali: una parte degli oggetti è ritrovata con
     un riquadro spostato, più qualche falso positivo."""
     rng = np.random.default_rng(seme)
@@ -26,7 +31,7 @@ def immagini(seme: int, n: int = 60, recupero: float = 0.7):
 
     gt = [[Detection(box=riquadro(), label=CLASSI[rng.integers(3)], score=1.0) for _ in range(rng.integers(0, 6))] for _ in range(n)]
     pred = [
-        [Detection(box=riquadro(), label=CLASSI[rng.integers(3)], score=float(rng.uniform(0.05, 1))) for _ in range(rng.integers(0, 10))]
+        [Detection(box=riquadro(), label=CLASSI[rng.integers(3)], score=float(rng.uniform(0.05, 1))) for _ in range(rng.integers(0, falsi))]
         + [Detection(box=sposta(g.box), label=g.label, score=float(rng.uniform(0.05, 1))) for g in im if rng.random() < recupero]
         for im in gt
     ]
@@ -39,6 +44,44 @@ def test_ap50_coincide_con_la_metrica_torchmetrics(seme):
     atteso = REGISTRY.create("map50").compute(pred, gt).value
     # TorchMetrics passa i riquadri in float32: la differenza resta sotto 1e-3.
     assert ap50([match_image(p, g) for p, g in zip(pred, gt)]) == pytest.approx(atteso, abs=1e-3)
+
+
+def map50_pycocotools(pred, gt, area=None):
+    """mAP@.50 calcolata direttamente con ``COCOeval``, eventualmente per fascia di area."""
+    classi = {c: i for i, c in enumerate(CLASSI)}
+    xywh = lambda b: [b[0], b[1], b[2] - b[0], b[3] - b[1]]  # noqa: E731
+    annotazioni = [
+        {"id": k, "image_id": i, "category_id": classi[g.label], "bbox": xywh(g.box),
+         "area": xywh(g.box)[2] * xywh(g.box)[3], "iscrowd": 0}
+        for k, (i, g) in enumerate(((i, g) for i, im in enumerate(gt) for g in im), start=1)
+    ]
+    coco = COCO()
+    coco.dataset = {"images": [{"id": i} for i in range(len(gt))], "annotations": annotazioni,
+                    "categories": [{"id": i} for i in classi.values()]}
+    with contextlib.redirect_stdout(io.StringIO()):
+        coco.createIndex()
+        rilevamenti = coco.loadRes([
+            {"image_id": i, "category_id": classi[d.label], "bbox": xywh(d.box), "score": d.score}
+            for i, im in enumerate(pred) for d in im
+        ])
+        valutazione = COCOeval(coco, rilevamenti, "bbox")
+        valutazione.params.iouThrs = np.array([0.5])
+        if area is not None:
+            valutazione.params.areaRng = [list(area)]
+            valutazione.params.areaRngLbl = ["fascia"]
+        valutazione.evaluate()
+        valutazione.accumulate()
+    precisione = valutazione.eval["precision"][0, :, :, 0, -1]
+    medie = [precisione[:, k].mean() for k in range(precisione.shape[1]) if (precisione[:, k] > -1).all()]
+    return float(np.mean(medie))
+
+
+@pytest.mark.parametrize("area", [None, (96.0**2, 1e10), (0.0, 32.0**2)])
+def test_ap50_coincide_con_pycocotools_anche_oltre_100_rilevamenti(area):
+    pred, gt = immagini(8, n=40, falsi=400)
+    assert max(len(p) for p in pred) > 100
+    m = [match_image(p, g, area=area) for p, g in zip(pred, gt)]
+    assert ap50(m) == pytest.approx(map50_pycocotools(pred, gt, area), abs=1e-9)
 
 
 def test_abbinamento_uno_a_uno_e_limite_per_classe():

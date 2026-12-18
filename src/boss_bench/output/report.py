@@ -25,7 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from boss_bench.schema import ResultSet  # noqa: E402
+from boss_bench.schema import MetricResult, ResultSet, RunMetadata, iter_records, validate_record  # noqa: E402
 
 COMMAND = "boss-bench report"
 """Comando che rigenera il report dai risultati già calcolati."""
@@ -300,7 +300,7 @@ class ReportGenerator:
             if not path.is_file():
                 raise FileNotFoundError(f"risultati di {record.run_id} non trovati: {self.root / record.results_path}")
             folder = path.parent.resolve()
-            series.setdefault(folder, ResultSet()).extend(ResultSet.from_jsonl(path))
+            series.setdefault(folder, ResultSet()).extend(read_metrics(path))
             commits.setdefault(folder, set()).add(record.commit)
         written: list[Path] = []
         for folder, results in series.items():
@@ -312,6 +312,31 @@ class ReportGenerator:
                 report = ReportDirector(builder, meta).construct(results, source)
                 written += [f for f in report.files if f not in written]
         return written
+
+
+def read_metrics(path: Path) -> ResultSet:
+    """Legge da un file dei risultati solo esecuzioni e metriche, validandole (RNF5).
+
+    I rilevamenti non servono al report: saltarli evita di validare centinaia di migliaia di
+    riquadri (il file più grande richiederebbe quasi tre minuti).
+
+    Args:
+        path: File JSON Lines completo o ``*.metriche.jsonl``.
+
+    Returns:
+        Le esecuzioni e le metriche del file.
+    """
+    results = ResultSet()
+    for number, record in iter_records(path):
+        if record["record"] == "prediction":
+            continue
+        validate_record(record, line=number, path=path)
+        if record["record"] == "run":
+            results.add_run(RunMetadata.from_dict({k: v for k, v in record.items() if k not in ("schema", "record")}))
+        else:
+            result = MetricResult(record["name"], record["library"], record["value"])
+            results.add_metric(record["run_id"], record["perturbations"], result)
+    return results
 
 
 def _dataset(row: dict[str, Any]) -> str:

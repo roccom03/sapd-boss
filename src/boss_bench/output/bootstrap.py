@@ -73,7 +73,10 @@ class Interval:
 
 
 def match_image(
-    predictions: Sequence[Detection], ground_truth: Sequence[Detection], max_detections: int = MAX_DETECTIONS
+    predictions: Sequence[Detection],
+    ground_truth: Sequence[Detection],
+    max_detections: int = MAX_DETECTIONS,
+    area: tuple[float, float] | None = None,
 ) -> ImageMatches:
     """Abbina i rilevamenti di un'immagine agli oggetti annotati, come ``pycocotools``.
 
@@ -81,34 +84,54 @@ def match_image(
     ``max_detections``; ognuno prende, tra gli oggetti ancora liberi della stessa classe, quello
     con IoU più alta, se almeno 0,50.
 
+    Con ``area`` la valutazione è ristretta a una fascia di area, con le regole di
+    ``pycocotools``: gli oggetti fuori fascia sono ignorati (un rilevamento li prende solo se
+    non c'è un oggetto in fascia), e si scartano i rilevamenti abbinati a un oggetto ignorato e
+    quelli non abbinati con area fuori fascia.
+
     Args:
         predictions: Rilevamenti della rete.
         ground_truth: Oggetti annotati.
         max_detections: Rilevamenti tenuti per classe.
+        area: Fascia di area ``(minima, massima)`` in pixel quadrati, per esempio
+            ``(96**2, 1e10)`` per gli oggetti grandi di COCO; ``None`` per tutte le aree.
 
     Returns:
         L'abbinamento per classe.
     """
+
+    def outside(box: Sequence[float]) -> bool:
+        size = (box[2] - box[0]) * (box[3] - box[1])
+        return area is not None and not area[0] <= size <= area[1]
+
     scores, true_positive, n_ground_truth = {}, {}, {}
     for label in {d.label for d in predictions} | {g.label for g in ground_truth}:
-        gts = [g.box for g in ground_truth if g.label == label]
+        gts = sorted((g.box for g in ground_truth if g.label == label), key=outside)
+        ignored = [outside(box) for box in gts]
         dets = sorted((d for d in predictions if d.label == label), key=lambda d: -d.score)[:max_detections]
         taken = [False] * len(gts)
-        hits = np.zeros(len(dets), dtype=bool)
-        for i, det in enumerate(dets):
+        kept, hits = [], []
+        for det in dets:
             best, match = IOU_THRESHOLD, -1
             for j, box in enumerate(gts):
                 if taken[j]:
                     continue
+                if match >= 0 and not ignored[match] and ignored[j]:
+                    break
                 overlap = iou(det.box, box)
                 if overlap >= best:
                     best, match = overlap, j
             if match >= 0:
                 taken[match] = True
-                hits[i] = True
-        scores[label] = np.array([d.score for d in dets], dtype=float)
-        true_positive[label] = hits
-        n_ground_truth[label] = len(gts)
+                if ignored[match]:
+                    continue
+            elif outside(det.box):
+                continue
+            kept.append(det.score)
+            hits.append(match >= 0)
+        scores[label] = np.array(kept, dtype=float)
+        true_positive[label] = np.array(hits, dtype=bool)
+        n_ground_truth[label] = ignored.count(False)
     return ImageMatches(scores, true_positive, n_ground_truth)
 
 

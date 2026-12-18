@@ -224,8 +224,12 @@ Il registro \texttt{results/run\_log.jsonl} collega ogni file al commit e all'im
   configurazione che lo hanno prodotto (RNF6).
 Il comando \texttt{boss-bench reproduce} riesegue l'intero piano, controlla gli hash dei pesi
   prima di iniziare e rigenera il report (RNF7).
+Nel repository restano i file con le sole metriche e gli intervalli di confidenza.
 I file completi, che contengono anche i rilevamenti, sono pubblicati nelle release del
-  repository con il loro hash SHA-256; nel repository restano i file con le sole metriche.
-I file non contengono immagini né annotazioni dei dataset, ma solo identificativi delle
-  immagini, riquadri predetti e metriche: per ACDC sono le rappresentazioni astratte che la
-  licenza del dataset permette di distribuire.
+  repository con il loro hash SHA-256.
+Non contengono immagini né annotazioni dei dataset, ma solo identificativi delle immagini,
+  riquadri predetti e metriche: per ACDC e Cityscapes sono le rappresentazioni astratte che le
+  licenze permettono di distribuire.
+Fanno eccezione BDD100K ed ExDark, le cui licenze non chiariscono se le predizioni immagine
+  per immagine si possano pubblicare: i loro file completi non sono nelle release e si
+  rigenerano con \texttt{boss-bench run} da chi ha i dataset.

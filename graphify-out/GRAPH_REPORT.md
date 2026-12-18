@@ -1,7 +1,7 @@
 # Graph Report - sapd-boss  (2026-12-18)
 
 ## Corpus Check
-- 77 files · ~42,400 words
+- 77 files · ~42,447 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: .jsonl 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fed79624`
+- Built from commit: `cf979c23`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -89,8 +89,8 @@
 4. `componenti()` - 30 edges
 5. `reproduce()` - 25 edges
 6. `MetricResult` - 24 edges
-7. `Metric` - 22 edges
-8. `DetectorAdapter` - 22 edges
+7. `DetectorAdapter` - 22 edges
+8. `Metric` - 22 edges
 9. `DatasetAdapter` - 22 edges
 10. `Detection` - 21 edges
 
@@ -314,16 +314,16 @@ Nodes (3): bus(), cmap(), immagine()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ClassMap` connect `ClassMap` to `registries.py`, `CityscapesFormatAdapter`, `bus`, `TorchvisionDetector`, `boss_bench/schema/__init__.py`, `test_registries.py`, `.from_directory`, `.__init__`, `adapters/__init__.py`, `DetectorAdapter`, `test_adapters.py`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `ClassMap` (e.g. with `Bdd100kAdapter` and `HomeObjectsAdapter`) actually correct?**
   _`ClassMap` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Should `registries.py` be split into smaller, more focused modules?**
   _Cohesion score 0.12698412698412698 - nodes in this community are weakly interconnected._
-- **Why does `SchemaValidationError` connect `SchemaValidationError` to `Codice di validation`, `Codice di result_set, records`, `boss_bench/schema/__init__.py`, `result_set.py`, `iter_records`, `RunMetadata`, `.__init__`, `adapters/__init__.py`, `DetectorAdapter`, `perturbations_to_list`, `Sample`, `ClassMap`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Why does `DetectorAdapter` connect `DetectorAdapter` to `registries.py`, `TorchvisionDetector`, `ReteFinta`, `ReteFinta`, `.run`, `ClassMap`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `SchemaValidationError` (e.g. with `write_records()` and `Detection`) actually correct?**
   _`SchemaValidationError` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Should `test_validation.py` be split into smaller, more focused modules?**
   _Cohesion score 0.12554112554112554 - nodes in this community are weakly interconnected._
-- **Why does `MetricResult` connect `Codice di result_set, records` to `test_pipeline_valuta_solo_le_classi_annotate`, `check_inputs`, `result_set.py`, `Detection`, `iter_records`, `SchemaValidationError`, `coco_eval`, `ReteFinta`, `test_metrics.py`, `miss_rate.py`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+- **Why does `SchemaValidationError` connect `SchemaValidationError` to `Codice di validation`, `Codice di result_set, records`, `boss_bench/schema/__init__.py`, `result_set.py`, `iter_records`, `RunMetadata`, `.__init__`, `adapters/__init__.py`, `DetectorAdapter`, `perturbations_to_list`, `Sample`, `ClassMap`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._

@@ -88,6 +88,11 @@ class StatisticaMap:
         """Abbinamento COCO dell'immagine (:func:`~boss_bench.output.bootstrap.match_image`)."""
         return match_image(rilevamenti, verita, area=self.area)
 
+    @staticmethod
+    def campione(immagini: list[ImageMatches]) -> dict[str, int]:
+        """Dimensione del campione: il numero di immagini."""
+        return {"immagini": len(immagini)}
+
     def valore(self, immagini: list[ImageMatches], **opzioni: Any) -> Interval:
         """Intervallo della mAP su un insieme di immagini."""
         return map50_interval(immagini, **opzioni)
@@ -131,6 +136,11 @@ class StatisticaMancati:
         if totale == 0:
             raise ValueError("nessun oggetto grande nel ricampionamento: la quota non è definita")
         return float(mancati / totale)
+
+    @staticmethod
+    def campione(immagini: list[tuple[int, int]]) -> dict[str, int]:
+        """Dimensione del campione: immagini e oggetti grandi annotati."""
+        return {"immagini": len(immagini), "oggetti_grandi": int(sum(totale for _, totale in immagini))}
 
     def valore(self, immagini: list[tuple[int, int]], **opzioni: Any) -> Interval:
         """Intervallo della quota di mancati su un insieme di immagini."""
@@ -311,7 +321,7 @@ def record_intervallo(tipo: str, statistica: Any, rete: str, intervallo: Interva
         statistica: La statistica (valore di :data:`STATISTICHE` già creato).
         rete: Nome della rete.
         intervallo: Esito del bootstrap.
-        **campi: Riferimento, confronto, fonti e commit.
+        **campi: Riferimento, confronto, dimensione del campione, fonti e commit.
 
     Returns:
         Il record, serializzabile in JSON.
@@ -343,13 +353,17 @@ def intervalli_esecuzione(
         for condizione, immagini in sorted(condizioni.items(), key=lambda c: (c[0] != PULITO, c[0])):
             valore = statistica.valore(list(immagini.values()), **opzioni)
             righe.append(record_intervallo("valore", statistica, rete, valore,
-                                           confronto={"dataset": dataset, "condizione": condizione}, **comuni))
+                                           confronto={"dataset": dataset, "condizione": condizione},
+                                           campione=statistica.campione(list(immagini.values())), **comuni))
             if condizione != PULITO and PULITO in condizioni:
                 calo = statistica.appaiato(condizioni[PULITO], immagini, **opzioni)
                 righe.append(record_intervallo(
                     "appaiato", statistica, rete, calo,
                     riferimento={"dataset": dataset, "condizione": PULITO},
-                    confronto={"dataset": dataset, "condizione": condizione}, **comuni))
+                    confronto={"dataset": dataset, "condizione": condizione},
+                    campione={"riferimento": statistica.campione(list(condizioni[PULITO].values())),
+                              "confronto": statistica.campione(list(immagini.values()))},
+                    **comuni))
     return righe
 
 
@@ -395,6 +409,8 @@ def intervalli_confronti(
                         tipo, statistica, rete, intervallo,
                         riferimento={"dataset": voce["reference"], "condizione": PULITO},
                         confronto={"dataset": voce["target"], "condizione": PULITO},
+                        campione={"riferimento": statistica.campione(list(a.values())),
+                                  "confronto": statistica.campione(list(b.values()))},
                         fonti=[rif[1]["results_path"], conf[1]["results_path"]],
                         commit=sorted({rif[1]["commit"], conf[1]["commit"]})))
     return righe

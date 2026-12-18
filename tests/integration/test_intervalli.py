@@ -124,6 +124,10 @@ def test_intervalli_di_un_esecuzione():
     # pulito: 0 mancati su 3; nebbia: 2 su 3
     assert aumento["value"] == pytest.approx(2 / 3) and aumento["misura"].startswith("aumento")
     assert aumento["fonti"] == ["results/serie/rete__ds.jsonl"] and aumento["commit"] == ["abc"]
+    # campione: 2 immagini e 3 oggetti grandi in entrambe le condizioni (il piccolo non conta)
+    grandi = {"immagini": 2, "oggetti_grandi": 3}
+    assert aumento["campione"] == {"riferimento": grandi, "confronto": grandi}
+    assert righe[0]["campione"] == {"immagini": 2}
 
 
 def test_confronti_tra_dataset():
@@ -139,6 +143,8 @@ def test_confronti_tra_dataset():
     # "altra" non ha il dataset di confronto: si salta
     assert [(r["rete"], r["tipo"]) for r in righe] == [("rete", "appaiato"), ("rete", "indipendente")]
     assert righe[0]["value"] == pytest.approx(1 / 3)
+    assert righe[0]["campione"] == {"riferimento": {"immagini": 2, "oggetti_grandi": 3},
+                                    "confronto": {"immagini": 2, "oggetti_grandi": 3}}
     diverse = {("rete", "rif"): (abb, esecuzione),
                ("rete", "conf"): ({"miss_rate_large": {"clean": {"a": (1, 1)}}}, esecuzione)}
     with pytest.raises(ValueError, match="non appaiate"):

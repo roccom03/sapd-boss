@@ -1,0 +1,29 @@
+% Generata da scripts/tabelle_conclusioni.py: non modificare a mano.
+% Comando: python scripts/tabelle_conclusioni.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/cityscapes_riferimento/*.metriche.jsonl
+% Sorgente: results/reali/*.metriche.jsonl
+% Sorgente: results/bdd100k_fattori/*.metriche.jsonl
+% Sorgente: results/archivio.json (numero di immagini)
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{mAP@.50 su condizioni reali con un riferimento sulle stesse scene o sullo stesso dataset, con il numero di immagini; tra parentesi il calo relativo rispetto al riferimento (senza nebbia, giorno sereno).}
+\label{tab:concl-reali}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Condizione} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Cityscapes, validazione}}\\
+senza nebbia (500) & 0,192 & 0,101 & 0,261 & 0,242\\
+nebbia, $\beta=0{,}005$ & 0,170 ($-$11\%) & 0,097 ($-$3\%) & 0,226 ($-$14\%) & 0,222 ($-$8\%)\\
+nebbia, $\beta=0{,}01$ & 0,158 ($-$17\%) & 0,093 ($-$8\%) & 0,200 ($-$23\%) & 0,202 ($-$17\%)\\
+nebbia, $\beta=0{,}02$ & 0,137 ($-$29\%) & 0,078 ($-$23\%) & 0,169 ($-$35\%) & 0,169 ($-$30\%)\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{BDD100K, validazione}}\\
+giorno sereno (1764) & 0,109 & 0,066 & 0,222 & 0,217\\
+notte serena (3274) & 0,070 ($-$36\%) & 0,049 ($-$25\%) & 0,145 ($-$34\%) & 0,153 ($-$30\%)\\
+pioggia di giorno (396) & 0,135 (+24\%) & 0,091 (+39\%) & 0,289 (+31\%) & 0,304 (+40\%)\\
+neve di giorno (422) & 0,110 (+1\%) & 0,070 (+7\%) & 0,212 ($-$5\%) & 0,209 ($-$3\%)\\
+\bottomrule
+\end{tabularx}
+\end{table}

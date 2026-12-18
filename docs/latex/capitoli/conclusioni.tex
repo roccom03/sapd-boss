@@ -1,7 +1,158 @@
 \chapter{Conclusioni e sviluppi futuri}
 \label{chap:conclusioni}
 
-% Capitolo di Rocco, da scrivere dopo gli esperimenti: risposte alle domande del progetto,
-% limiti, specifica dei dati reali da raccogliere, sviluppi futuri.
+Questo capitolo risponde alle due domande poste nell'introduzione (capitolo~\ref{chap:intro}):
+quanto peggiorano le reti leggere in ciascuna condizione avversa, e quali condizioni vanno
+coperte con dati reali. Tutti i numeri vengono dai file in \texttt{results/} e le tabelle sono
+generate da \texttt{scripts/tabelle\_conclusioni.py}. La metrica è la mAP@.50; le altre
+metriche (mAP@[.5:.95], richiamo per dimensione, ECE) sono negli stessi file. Le differenze
+piccole vanno lette insieme agli intervalli di confidenza del capitolo~\ref{chap:validazione}:
+qui si commentano solo le tendenze che valgono per tutte e quattro le reti.
 
-\textit{Capitolo in scrittura.}
+\section{Quanto peggiorano le reti}
+
+\subsection{Condizioni reali}
+
+La tabella~\ref{tab:concl-reali} confronta ogni condizione con un riferimento.
+Per Foggy Cityscapes il riferimento sono le stesse 500 scene senza nebbia, quindi il calo
+dipende solo dalla nebbia. Per BDD100K il riferimento è il giorno sereno dello stesso dataset,
+ma le immagini sono diverse.
+
+\input{tabelle/conclusioni_reali}
+
+\begin{itemize}
+  \item \textbf{Nebbia.} Il calo cresce con la densità per tutte le reti e, alla densità più
+    alta ($\beta=0{,}02$), è tra il 23\% e il 35\%. YOLOv8n, la migliore senza nebbia, è
+    quella che perde di più.
+  \item \textbf{Notte.} È la condizione reale più dannosa: la notte serena di BDD100K costa tra
+    il 25\% e il 36\% rispetto al giorno sereno.
+  \item \textbf{Neve.} Il calo è trascurabile (tra $-5\%$ e $+7\%$).
+  \item \textbf{Pioggia.} Con la pioggia di giorno le reti fanno \emph{meglio} che con il sereno
+    (tra $+24\%$ e $+40\%$). Non è un effetto della pioggia: le 396 immagini con la pioggia sono
+    scene diverse dalle 1764 serene, e il risultato mostra quanto pesi la composizione delle
+    scene quando il riferimento non è sulle stesse immagini.
+\end{itemize}
+
+ExDark non ha una controparte con buona luce, quindi la tabella~\ref{tab:concl-exdark} riporta
+solo i valori assoluti per tipo di illuminazione. Le luci forti (\texttt{strong}), deboli
+(\texttt{weak}) e molto scarse (\texttt{low}) sono i tre casi peggiori per tutte le reti. I tipi
+\texttt{screen} e \texttt{shadow} hanno 28 e 14 immagini: i loro valori non sono affidabili.
+
+\input{tabelle/conclusioni_exdark}
+
+\subsection{Perturbazioni sintetiche}
+
+La tabella~\ref{tab:concl-sintetiche} riporta HomeObjects-3K con ogni perturbazione alle
+intensità 3 e 5, sempre rispetto alle stesse immagini pulite.
+
+\input{tabelle/conclusioni_sintetiche}
+
+\begin{itemize}
+  \item \textbf{Le perturbazioni più dannose} sono il rumore gaussiano e la pioggia: già
+    all'intensità 3 costano più del 20\% a tutte le reti, e all'intensità 5 tra il 70\% e il 95\%.
+    Il buio è tollerato fino all'intensità 3 (al più $-19\%$) e crolla all'intensità 5
+    (tra $-74\%$ e $-84\%$).
+  \item \textbf{Le perturbazioni più tollerate} sono nebbia, controluce, sfocatura e
+    compressione JPEG: all'intensità 3 il calo resta entro il 19\%, all'intensità 5 è tra il
+    19\% e il 44\%.
+  \item \textbf{Le combinazioni} non sommano gli effetti allo stesso modo. Nebbia e buio insieme
+    costano circa il 50\%, molto più di ciascuna da sola. Buio e rumore insieme portano la
+    mAP@.50 quasi a zero (tra $-93\%$ e $-98\%$): un rumore della stessa ampiezza su
+    un'immagine già scura lascia pochissimo segnale. Il modello è da verificare
+    (sezione~\ref{sec:concl-limiti}).
+  \item \textbf{Le reti.} YOLOv8n e YOLO11n hanno la mAP@.50 più alta sulle immagini pulite,
+    ma perdono di più in proporzione con rumore, sfocatura e compressione. Faster R-CNN e
+    SSDlite partono più in basso e calano meno: con il rumore all'intensità 5, Faster R-CNN
+    finisce sopra le due YOLO.
+\end{itemize}
+
+\section{Sintetico e reale a confronto}
+
+Il confronto tra sintetico e reale è indiretto, perché HomeObjects-3K (interni domestici) e i
+dataset reali (strade, scene notturne) hanno scene e classi diverse. Due indicazioni però
+valgono per tutte le reti.
+\begin{itemize}
+  \item Il buio sintetico all'intensità 3 costa meno della notte reale (al più il 19\% contro
+    il 25--36\% di BDD100K). La notte reale porta con sé rumore del sensore, sfocatura e luci
+    puntiformi che il solo abbassamento della luminosità non riproduce.
+  \item Per la pioggia i due esperimenti non sono confrontabili: la pioggia sintetica è tra le
+    perturbazioni più dannose, mentre in BDD100K la pioggia di giorno non mostra un calo
+    misurabile con il riferimento disponibile.
+\end{itemize}
+Nessuna delle due indicazioni basta a dire se la simulazione sia giusta o sbagliata: servono
+dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
+
+\section{Limiti}
+\label{sec:concl-limiti}
+
+\begin{itemize}
+  \item \textbf{Riferimenti.} Solo Foggy Cityscapes ha un riferimento sulle stesse scene.
+    BDD100K confronta immagini diverse, ExDark non ha riferimento.
+  \item \textbf{Foggy Cityscapes} ha nebbia sintetica su immagini reali: misura la nebbia
+    simulata con un modello fisico, non la nebbia reale.
+  \item \textbf{Modelli delle perturbazioni.} Pioggia, buio e controluce sono modelli
+    semplificati scritti dal gruppo; il rumore ha la stessa ampiezza a ogni luminosità, il che
+    rende probabilmente troppo dura la combinazione di buio e rumore.
+  \item \textbf{Risoluzione d'ingresso.} Le reti di torchvision lavorano a 320 pixel, le YOLO
+    a 640: il confronto tra reti misura la rete insieme alla sua risoluzione.
+  \item \textbf{Campioni piccoli.} HomeObjects-3K ha solo 19 oggetti piccoli in validazione;
+    due tipi di luce di ExDark hanno meno di 30 immagini.
+  \item \textbf{Valutazione COCO.} Si contano al più 100 rilevamenti per immagine, come nella
+    valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
+  \item \textbf{Esecuzione su CPU.} Le serie sono state eseguite su CPU; la latenza non è stata
+    misurata e non entra nei risultati.
+  \item \textbf{ACDC}, che ha condizioni reali con un riferimento sulle stesse strade, non è
+    stato valutato perché l'accesso al dataset era ancora in attesa.
+\end{itemize}
+
+\section{Specifica dei dati reali da raccogliere}
+\label{sec:concl-specifica}
+
+Le debolezze misurate indicano quali dati reali servono e con quali caratteristiche. L'ordine
+segue il calo misurato e quanto la simulazione è incerta.
+
+\begin{enumerate}
+  \item \textbf{Notte e scarsa illuminazione, con il rumore reale del sensore.} È la condizione
+    reale più dannosa (fino a $-36\%$) e quella in cui la simulazione è più lontana dal reale.
+    Servono le stesse scene di giorno e di notte, riprese con la stessa camera, con esposizione,
+    guadagno (ISO) e tempo di posa registrati per ogni immagine, così da poter calibrare il
+    modello di buio e rumore.
+  \item \textbf{Luci forti e abbagliamento.} In ExDark le luci forti sono tra i casi peggiori
+    e il controluce sintetico all'intensità 5 costa fino al 39\%. Servono scene con fari, sole
+    basso e luci puntiformi, annotate con il tipo di sorgente luminosa.
+  \item \textbf{Pioggia, appaiata al sereno.} Sintetico e reale danno risposte opposte, e il
+    dato reale disponibile non ha un riferimento sulle stesse scene. Servono gli stessi percorsi
+    ripresi con e senza pioggia, distinguendo gocce sull'obiettivo, pioggia in aria e asfalto
+    bagnato.
+  \item \textbf{Nebbia reale.} Foggy Cityscapes è nebbia simulata e BDD100K ha solo 13 immagini
+    di validazione con nebbia. Servono immagini con nebbia reale e visibilità stimata, appaiate
+    a immagini delle stesse scene con buona visibilità.
+  \item \textbf{Neve}: priorità bassa, perché il calo misurato è trascurabile.
+\end{enumerate}
+
+Per tutte le condizioni valgono gli stessi requisiti:
+\begin{itemize}
+  \item annotazioni a riquadri nelle classi comuni del banco, quelle delle tabelle di
+    \texttt{configs/class\_maps/}, con abbastanza oggetti piccoli, medi e grandi da rendere
+    definito il richiamo per dimensione;
+  \item un numero di immagini per condizione scelto in modo che l'intervallo di confidenza del
+    calo (capitolo~\ref{chap:validazione}) sia abbastanza stretto da distinguere le condizioni;
+  \item i metadati di ogni immagine: condizione, ora, illuminazione, camera ed esposizione;
+  \item una licenza che ne permetta l'uso per la ricerca, e volti e targhe oscurati, così che
+    nel repository e nei risultati non entri alcun dato personale.
+\end{itemize}
+
+\section{Sviluppi futuri}
+
+\begin{itemize}
+  \item Aggiungere ACDC, che ha nebbia, notte, pioggia e neve reali con un riferimento sulle
+    stesse strade, appena l'accesso è disponibile.
+  \item Calibrare il modello di rumore in funzione della luminosità, sui dati reali notturni
+    descritti sopra.
+  \item Eseguire le serie su GPU e misurare la latenza, per cui il formato dei risultati ha già
+    un campo.
+  \item Provare le reti di torchvision a 640 pixel, per separare l'effetto della rete da quello
+    della risoluzione.
+  \item Usare il banco per misurare quanto migliora la robustezza dopo un addestramento con dati
+    perturbati o reali: il comando unico ripete tutte le serie su nuovi pesi.
+\end{itemize}

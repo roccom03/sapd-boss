@@ -1,0 +1,26 @@
+% Generata da scripts/tabelle_conclusioni.py: non modificare a mano.
+% Comando: python scripts/tabelle_conclusioni.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/exdark_luce/*.metriche.jsonl
+% Sorgente: results/archivio.json (numero di immagini)
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{mAP@.50 sul test di ExDark diviso per tipo di illuminazione, ordinato per media sulle quattro reti; tra parentesi il numero di immagini. ExDark non ha una controparte con buona luce.}
+\label{tab:concl-exdark}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Illuminazione (immagini)} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\texttt{screen} (28) & 0,459 & 0,550 & 0,719 & 0,682\\
+\texttt{shadow} (14) & 0,553 & 0,511 & 0,577 & 0,554\\
+\texttt{ambient} (925) & 0,534 & 0,506 & 0,544 & 0,595\\
+\texttt{twilight} (174) & 0,560 & 0,526 & 0,544 & 0,540\\
+\texttt{single} (255) & 0,513 & 0,472 & 0,528 & 0,552\\
+\texttt{object} (144) & 0,470 & 0,445 & 0,541 & 0,545\\
+\texttt{window} (119) & 0,506 & 0,410 & 0,498 & 0,522\\
+\texttt{low} (134) & 0,400 & 0,377 & 0,464 & 0,481\\
+\texttt{weak} (232) & 0,364 & 0,318 & 0,429 & 0,477\\
+\texttt{strong} (538) & 0,370 & 0,316 & 0,431 & 0,464\\
+\bottomrule
+\end{tabularx}
+\end{table}

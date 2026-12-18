@@ -289,6 +289,7 @@ def test_homeobjects_vero():
 
 from boss_bench.data.adapters import (  # noqa: E402
     FOGGY_BETAS,
+    CityscapesAdapter,
     CityscapesFormatAdapter,
     FoggyCityscapesAdapter,
     boxes_from_instance_ids,
@@ -340,6 +341,21 @@ def test_foggy_cityscapes(tmp_path, cmap_cityscapes):
     assert (ciclista.box, ciclista.label) == ((0.0, 0.0, 3.0, 2.0), "person")
     assert adattatore.name == "foggy_cityscapes"
     assert "0.02" in adattatore.version
+
+
+def test_cityscapes_senza_nebbia(tmp_path, cmap_cityscapes):
+    """Le immagini pulite hanno il suffisso leftImg8bit e le stesse annotazioni."""
+    radice = _cityscapes(tmp_path, suffisso="leftImg8bit")
+    adattatore = CityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes)
+    campioni = list(adattatore.samples())
+    assert [c.image_id for c in campioni] == ["a_000000_000001", "b_000000_000002"]
+    assert (adattatore.name, adattatore.version) == ("cityscapes", "leftImg8bit_trainvaltest.zip")
+
+
+def test_cityscapes_non_legge_le_immagini_con_nebbia(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    with pytest.raises(FileNotFoundError, match="leftImg8bit.png"):
+        CityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes)
 
 
 def test_foggy_cityscapes_beta_non_valido(tmp_path, cmap_cityscapes):
@@ -398,6 +414,20 @@ def test_foggy_cityscapes_vero():
     campione = next(adattatore.samples())
     assert campione.image.shape == (1024, 2048, 3)
     assert campione.ground_truth
+
+
+@pytest.mark.skipif(
+    not (CITYSCAPES / "leftImg8bit" / "val").is_dir(), reason=f"Cityscapes pulito non estratto in {CITYSCAPES}"
+)
+def test_cityscapes_pulito_vero():
+    """Dati veri: le stesse 500 immagini di validazione di Foggy Cityscapes, senza nebbia."""
+    cmap = ClassMap.from_directory(RADICE / "configs" / "class_maps")
+    pulito = CityscapesAdapter(CITYSCAPES / "leftImg8bit", CITYSCAPES / "gtFine", class_map=cmap)
+    assert len(pulito) == 500
+    nebbia = FoggyCityscapesAdapter(CITYSCAPES / "leftImg8bit_foggy", CITYSCAPES / "gtFine", class_map=cmap)
+    assert [p.name.split("_leftImg8bit")[0] for p in pulito._images] == [
+        p.name.split("_leftImg8bit")[0] for p in nebbia._images
+    ]
 
 
 def test_tabella_cityscapes_copre_le_istanze():

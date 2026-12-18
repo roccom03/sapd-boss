@@ -4,7 +4,7 @@
 |---|---|
 | Nome | HomeObjects-3K (Ultralytics) |
 | Tipo | Dataset, base pulita da perturbare (interni domestici) |
-| Versione | 1.0.0; split `val` (404 immagini) |
+| Versione | 1.0.0; split `val` (403 immagini e 403 file di etichette nell'archivio scaricato, contati il 17/12) |
 | Licenza | AGPL-3.0 |
 | Link | https://docs.ultralytics.com/datasets/detect/homeobjects-3k/ |
 | Citazione | Jocher e Rizwan, Ultralytics Datasets, 2025 (`homeobjects`) |

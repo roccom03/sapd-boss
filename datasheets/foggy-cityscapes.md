@@ -11,4 +11,5 @@
 | Formato annotazioni | Ereditate da Cityscapes (poligoni di istanza da convertire in riquadri) |
 | Uso nel banco | Esperimenti su condizioni reali/sintetiche di nebbia (Rocco); `FoggyCityscapesAdapter` |
 | Sottoinsieme usato | Tutte le 500 immagini di validazione, con le tre densità di nebbia (beta 0.005, 0.01, 0.02); le 52 immagini "refined" al più come controllo a parte |
+| Riferimento pulito | Le stesse 500 immagini di validazione senza nebbia, da `leftImg8bit_trainvaltest.zip` di Cityscapes (SHA-256 nel README), lette da `CityscapesAdapter` (dataset `cityscapes_val`) |
 | Dati personali | Scene stradali con persone e targhe; restano fuori dal repository |

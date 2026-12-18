@@ -15,6 +15,11 @@ homeobjects_val:
   split: val
 
 # Dataset a condizioni reali avverse.
+# Cityscapes senza nebbia: riferimento pulito delle stesse 500 immagini di Foggy Cityscapes.
+cityscapes_val:
+  adapter: cityscapes
+  images_root: data/cityscapes/leftImg8bit
+  gt_root: data/cityscapes/gtFine
 foggy_cityscapes_beta0.005:
   adapter: foggy_cityscapes
   images_root: data/cityscapes/leftImg8bit_foggy
@@ -44,6 +49,32 @@ bdd100k_night:
   adapter: bdd100k
   images_root: data/bdd100k/images/100k
   labels_root: data/bdd100k/labels/100k
+  time_of_day: [night]
+# BDD100K con un fattore alla volta: il riferimento è il giorno sereno; pioggia e neve sono
+# di giorno, la notte è serena, così l'effetto di una condizione non si somma a un'altra.
+bdd100k_clear_day:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [clear]
+  time_of_day: [daytime]
+bdd100k_rainy_day:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [rainy]
+  time_of_day: [daytime]
+bdd100k_snowy_day:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [snowy]
+  time_of_day: [daytime]
+bdd100k_clear_night:
+  adapter: bdd100k
+  images_root: data/bdd100k/images/100k
+  labels_root: data/bdd100k/labels/100k
+  weather: [clear]
   time_of_day: [night]
 exdark_test:
   adapter: exdark

@@ -38,3 +38,9 @@ __pycache__/
 
 # Prove ridotte di boss-bench reproduce --max-images: non sono risultati del report.
 /results/prova-*/
+
+# Risultati: in git vanno metriche, registro e archivio.json; i file completi con tutti i
+# rilevamenti superano i limiti di GitHub e restano fuori (SHA-256 in results/archivio.json)
+/results/*/*.jsonl
+!/results/*/*.metriche.jsonl
+/results/prova-*/

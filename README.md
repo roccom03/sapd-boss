@@ -111,9 +111,21 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) ed ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli); gli esperimenti sui dataset perturbati (COCO, HomeObjects-3K) si aggiungono al piano.
+*Stato:* il generatore del report (livello di uscita) non è ancora collegato. Finché non lo è, il comando si ferma subito e chiede `--skip-report`. Per ora il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset, con mAP@.50, mAP@[.5:.95], richiamo per dimensione ed ECE) , ExDark diviso per i dieci tipi di illuminazione (`configs/experiments/exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`configs/experiments/bdd100k_fattori.yaml`) e HomeObjects-3K con le sette perturbazioni alle cinque intensità (`configs/experiments/homeobjects_perturbate.yaml`); COCO perturbato si aggiunge al piano.
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
+
+### Risultati nel repository
+
+I file completi di un esperimento contengono tutti i rilevamenti e su BDD100K di notte superano i 100 MB, il limite di GitHub: git li ignora. Dopo una serie si esegue
+
+```bash
+python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
+```
+
+che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
+
+I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-17`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-17) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release.
 
 ## Dataset e pesi
 
@@ -144,6 +156,7 @@ python scripts/scarica_pesi.py
 | ACDC | da aggiungere | da aggiungere |
 | Foggy Cityscapes: annotazioni `gtFine_trainvaltest.zip` (da estrarre `gtFine/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 1](https://www.cityscapes-dataset.com/file-handling/?packageID=1) (serve un account) | `40461a50097844f400fef147ecaf58b18fd99e14e4917fb7c3bf9c0d87d95884` |
 | Foggy Cityscapes: immagini `leftImg8bit_trainvaltest_foggy.zip` (da estrarre `leftImg8bit_foggy/val/` in `data/cityscapes/`) | [Cityscapes, pacchetto 29](https://www.cityscapes-dataset.com/file-handling/?packageID=29) (serve un account) | `08394f585ebe14017f05a7be93e9a237be868b544abf719a692aefae9383b2a1` |
+| Cityscapes senza nebbia (riferimento di Foggy Cityscapes): immagini `leftImg8bit_trainvaltest.zip`, 11,6 GB (da estrarre `leftImg8bit/val/` in `data/cityscapes/`) | [Cityscapes, pagina dei download](https://www.cityscapes-dataset.com/downloads/) (serve un account) | `3ccff9ac1fa1d80a6a064407e589d747ed0657aac7dc495a4403ae1235a37525` |
 | BDD100K: etichette `bdd100k_labels.zip` (2018; da estrarre `100k/val/` in `data/bdd100k/labels/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_labels.zip), dal portale http://bdd-data.berkeley.edu/ (serve un account) | `7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a` |
 | BDD100K: immagini `bdd100k_images_100k.zip` (da estrarre `100k/val/` in `data/bdd100k/images/`) | [server BDD100K](http://128.32.162.150/bdd100k/bdd100k_images_100k.zip) | `afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784` |
 | ExDark: immagini `ExDark.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark/`) | [Google Drive](https://drive.google.com/file/d/1BHmPgu8EsHoFDDkMGLVoXIlCth2dW6Yx/view), dal [repository ufficiale](https://github.com/cs-chan/Exclusively-Dark-Image-Dataset) | `2d21a1edc004603ef36635e08c5e5aa5b4f41b95863b083883f41ad1dd116779` |

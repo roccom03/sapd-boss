@@ -137,3 +137,17 @@ def test_exdark_diviso_per_tipo_di_illuminazione():
     for luce in EXDARK_LIGHTING:
         voce = definizioni[f"exdark_test_{luce}"]
         assert (voce["adapter"], voce["split"], voce["lighting"]) == ("exdark", "test", [luce])
+
+
+def test_bdd100k_con_un_fattore_alla_volta():
+    """Riferimento di giorno sereno e tre sottoinsiemi che cambiano una sola condizione."""
+    definizioni = Components.from_directory(RADICE).datasets.definitions
+    attesi = {
+        "bdd100k_clear_day": (["clear"], ["daytime"]),
+        "bdd100k_rainy_day": (["rainy"], ["daytime"]),
+        "bdd100k_snowy_day": (["snowy"], ["daytime"]),
+        "bdd100k_clear_night": (["clear"], ["night"]),
+    }
+    for nome, (tempo, ora) in attesi.items():
+        voce = definizioni[nome]
+        assert (voce["adapter"], voce["weather"], voce["time_of_day"]) == ("bdd100k", tempo, ora)

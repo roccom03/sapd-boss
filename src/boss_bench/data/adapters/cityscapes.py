@@ -166,6 +166,45 @@ class CityscapesFormatAdapter(DatasetAdapter):
             )
 
 
+class CityscapesAdapter(CityscapesFormatAdapter):
+    """Cityscapes senza nebbia: il riferimento pulito delle stesse immagini di Foggy Cityscapes.
+
+    Foggy Cityscapes aggiunge la nebbia alle immagini di ``leftImg8bit_trainvaltest.zip``
+    con le stesse annotazioni ``gtFine``: confrontare le due versioni misura il calo dovuto
+    alla sola nebbia, sulle stesse scene.
+
+    Args:
+        images_root: Cartella ``leftImg8bit`` estratta da ``leftImg8bit_trainvaltest.zip``.
+        gt_root: Cartella ``gtFine`` estratta da ``gtFine_trainvaltest.zip``.
+        split: ``train`` o ``val``.
+        class_map: Tabella delle classi (sorgente ``cityscapes``).
+        license: Licenza; quella di Cityscapes (solo uso non commerciale).
+        max_images: Se dato, solo le prime ``max_images`` immagini.
+    """
+
+    def __init__(
+        self,
+        images_root: str | Path,
+        gt_root: str | Path,
+        split: str = "val",
+        *,
+        class_map: ClassMap,
+        license: str = "Cityscapes: solo uso non commerciale",
+        max_images: int | None = None,
+    ) -> None:
+        super().__init__(
+            images_root,
+            gt_root,
+            split,
+            image_suffix="leftImg8bit",
+            name="cityscapes",
+            version="leftImg8bit_trainvaltest.zip",
+            license=license,
+            class_map=class_map,
+            max_images=max_images,
+        )
+
+
 class FoggyCityscapesAdapter(CityscapesFormatAdapter):
     """Foggy Cityscapes: immagini di Cityscapes con nebbia sintetica e annotazioni ``gtFine``.
 

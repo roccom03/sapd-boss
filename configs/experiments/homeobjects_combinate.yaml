@@ -1,0 +1,15 @@
+# HomeObjects-3K (validazione, 403 immagini) con tre combinazioni di perturbazioni a
+# intensità 3, scelte da Edoardo il 17/12. Nella lista di compose la prima voce è la più
+# interna, cioè la prima applicata: pioggia di notte, nebbia di notte e rumore del sensore
+# al buio. Il riferimento pulito c'è sempre ed è lo stesso di homeobjects_perturbate.yaml.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [homeobjects_val]
+metrics: [map50, map50_95, recall_small, recall_medium, recall_large, ece]
+perturbations:
+  - compose: [{name: rain, severity: 3}, {name: darkness, severity: 3}]
+  - compose: [{name: fog, severity: 3}, {name: darkness, severity: 3}]
+  - compose: [{name: darkness, severity: 3}, {name: gaussian_noise, severity: 3}]
+warmup_iterations: 10
+device: cpu
+output_dir: results/homeobjects_combinate

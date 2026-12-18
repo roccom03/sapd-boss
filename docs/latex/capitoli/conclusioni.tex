@@ -86,8 +86,8 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
 \label{sec:concl-limiti}
 
 \begin{itemize}
-  \item \textbf{Riferimenti.} Solo Foggy Cityscapes ha un riferimento sulle stesse scene.
-    BDD100K confronta immagini diverse, ExDark non ha riferimento.
+  \item \textbf{Riferimenti.} Solo Foggy Cityscapes e ACDC hanno un riferimento sulle stesse
+    scene. BDD100K confronta immagini diverse, ExDark non ha riferimento.
   \item \textbf{Foggy Cityscapes} ha nebbia sintetica su immagini reali: misura la nebbia
     simulata con un modello fisico, non la nebbia reale.
   \item \textbf{Modelli delle perturbazioni.} Pioggia, buio e controluce sono modelli
@@ -101,8 +101,10 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
     valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
   \item \textbf{Esecuzione su CPU.} Le serie sono state eseguite su CPU; la latenza non è stata
     misurata e non entra nei risultati.
-  \item \textbf{ACDC}, che ha condizioni reali con un riferimento sulle stesse strade, non è
-    stato valutato perché l'accesso al dataset era ancora in attesa.
+  \item \textbf{ACDC} ha solo 50--53 coppie per condizione con il riferimento annotato, e
+    34--91 oggetti grandi per condizione. Le immagini di riferimento hanno molti più oggetti
+    piccoli annotati di quelle avverse, quindi la mAP complessiva non è confrontabile tra le due
+    versioni: il confronto si fa sugli oggetti grandi.
 \end{itemize}
 
 \section{Specifica dei dati reali da raccogliere}
@@ -145,8 +147,6 @@ Per tutte le condizioni valgono gli stessi requisiti:
 \section{Sviluppi futuri}
 
 \begin{itemize}
-  \item Aggiungere ACDC, che ha nebbia, notte, pioggia e neve reali con un riferimento sulle
-    stesse strade, appena l'accesso è disponibile.
   \item Calibrare il modello di rumore in funzione della luminosità, sui dati reali notturni
     descritti sopra.
   \item Eseguire le serie su GPU e misurare la latenza, per cui il formato dei risultati ha già

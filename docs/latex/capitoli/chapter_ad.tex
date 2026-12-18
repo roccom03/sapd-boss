@@ -174,7 +174,62 @@ il piano non ne dipende e, per ogni voce, esiste un'alternativa (reti pre-addest
   pubbliche, metriche e dataset già previsti).
 
 \section{Attributi di qualità architetturali}\label{sec:qualita}
-Gli attributi di qualità derivano dai requisiti funzionali RF1--RF6,
+I requisiti funzionali vengono dalla traccia del progetto~\cite{bosstraccia} e descrivono cosa
+  deve fare il banco (Tabella~\ref{tab:rf}).
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{table}[H]
+\centering
+\begin{tabular}
+{@{}
+  >{\raggedright\arraybackslash}p{1.1cm}
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{9.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Funzione} & \textbf{Requisito}\\
+\midrule
+RF1
+& Perturbazioni
+& Applicare alle immagini pulite sette perturbazioni sintetiche (pioggia, nebbia, buio,
+  controluce, sfocatura da movimento, rumore, compressione JPEG) a cinque intensità, da sole
+  o composte, con un seme fisso.
+\\
+\addlinespace
+RF2
+& Dataset
+& Valutare le reti su dataset puliti da perturbare e su dataset pubblici con condizioni
+  avverse reali.
+\\
+\addlinespace
+RF3
+& Formato comune
+& Convertire le annotazioni dei dataset e le uscite delle reti in un formato comune, con una
+  tabella di corrispondenza tra le classi.
+\\
+\addlinespace
+RF4
+& Metriche
+& Calcolare mAP, richiamo, calibrazione della confidenza e calo relativo rispetto al
+  riferimento pulito.
+\\
+\addlinespace
+RF5
+& Reti
+& Valutare almeno quattro reti, tra cui YOLOv8n e due reti di torchvision, ed eventuali modelli
+  forniti dai referenti.
+\\
+\addlinespace
+RF6
+& Report
+& Produrre un report di robustezza con tabelle e curve di degrado, rigenerabile a partire dai
+  risultati.
+\\
+\bottomrule
+\end{tabular}
+\caption{Requisiti funzionali.}\label{tab:rf}
+\end{table}}
+
+Gli attributi di qualità derivano da questi requisiti,
   dai criteri di successo e dalle regole comuni del progetto.
 La Tabella~\ref{tab:rnf} li esprime come requisiti non funzionali numerati e verificabili,
   ciascuno con il modo in cui si controlla, nello spirito degli scenari di qualità descritti da Bass

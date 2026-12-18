@@ -126,6 +126,16 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
+### Intervalli di confidenza
+
+Gli intervalli al 95% (bootstrap percentile sulle immagini, 1000 ricampionamenti, seme 0) si calcolano dai file completi, rileggendo le annotazioni con gli adattatori: servono quindi i dataset in `data/`.
+
+```bash
+python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../sapd-boss-risultati]
+```
+
+Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`.
+
 I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-17`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-17) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release.
 
 ## Dataset e pesi

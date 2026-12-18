@@ -454,5 +454,11 @@
     "seen": 1797609247.2600956,
     "ast_hash": "38b4eead38563535a8b779876467808e",
     "semantic_hash": ""
+  },
+  "tests/integration/test_intervalli.py": {
+    "mtime": 1797609854.0306318,
+    "seen": 1797609944.7985873,
+    "ast_hash": "cb0d350e9254ac6ccffc7cc31854de45",
+    "semantic_hash": ""
   }
 }

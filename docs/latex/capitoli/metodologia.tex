@@ -1,22 +1,229 @@
 \chapter{Metodologia}
 \label{chap:metodologia}
 
-% Capitolo di Edoardo: protocollo di valutazione, perturbazioni, metriche, esecuzione.
-% Punti del protocollo già fissati nel codice (17/12), da descrivere qui:
-% - soglia di confidenza 0,05 per tutte le reti (DEFAULT_SCORE_THRESHOLD);
-% - mAP e richiamo con TorchMetrics (backend pycocotools): al più 100 rilevamenti per
-%   immagine, come la valutazione COCO; dimensioni COCO sull'area del riquadro
-%   (piccoli < 32^2, medi < 96^2, grandi oltre);
-% - ECE: abbinamento greedy per confidenza, stessa classe, IoU >= 0,50, 10 intervalli;
-%   i falsi negativi non entrano;
-% - metriche calcolate solo sulle classi che il dataset annota (DatasetAdapter.annotated_classes);
-%   il file dei risultati tiene tutti i rilevamenti;
-% - una metrica non definita (nessun oggetto di una dimensione, nessun rilevamento) ferma
-%   l'esecuzione (RNF8);
-% - COCO: annotazioni iscrowd scartate, 48 immagini senza annotazioni tenute;
-%   ExDark: test del paper, 50 riquadri tagliati al bordo, un'immagine con annotazione vuota
-%   scartata;
-% - modelli approssimati di pioggia, buio e controluce (docstring di custom.py);
-% - casualità delle perturbazioni: generatore per seme, condizione e immagine (image_rng).
+Questo capitolo descrive il protocollo con cui il banco di prova misura la robustezza delle
+  reti: quali esperimenti si eseguono, come si fa l'inferenza, come si costruiscono le
+  perturbazioni sintetiche, quali metriche si calcolano e come si stimano gli intervalli di
+  confidenza.
+Le scelte sono le stesse del codice: ogni parametro citato è nel file di configurazione
+  dell'esperimento (\texttt{configs/experiments/}) o nel docstring della classe che lo usa, e
+  viene registrato con i risultati (sezione~\ref{sec:met-riproducibilita}).
 
-\textit{Capitolo in scrittura.}
+\section{Disegno degli esperimenti}\label{sec:met-disegno}
+
+Le due domande dell'introduzione richiedono due tipi di prova.
+Per misurare quanto peggiora ciascuna rete in ciascuna condizione e a quale intensità si
+  applicano perturbazioni sintetiche a immagini pulite: la scena resta la stessa e cambia solo
+  la condizione, con un'intensità controllata.
+Per capire dove la simulazione non basta si usano dataset con condizioni avverse reali,
+  confrontati quando possibile con un riferimento in buone condizioni.
+
+Il piano di riproduzione (\texttt{configs/riproduzione.yaml}) raccoglie otto serie, eseguite
+  tutte con le stesse quattro reti:
+\begin{itemize}
+  \item \textbf{HomeObjects perturbata} e \textbf{COCO perturbata}: le sette perturbazioni,
+    ciascuna da sola alle cinque intensità, più il riferimento pulito (36 condizioni per rete).
+    Per HomeObjects-3K~\cite{homeobjects} si usa la validazione (403 immagini), per COCO
+    val2017~\cite{lin2014coco} le prime 500 immagini in ordine di identificativo, lo stesso
+    sottoinsieme per tutte le reti e condizioni (\texttt{datasheets/coco.md}).
+  \item \textbf{HomeObjects combinata}: tre combinazioni a intensità 3, pioggia con buio,
+    nebbia con buio, buio con rumore del sensore.
+  \item \textbf{Dati reali}: Foggy Cityscapes~\cite{sakaridis2018foggy} alle tre densità di
+    nebbia, BDD100K~\cite{yu2020bdd} con pioggia, neve e notte, ExDark~\cite{loh2019exdark}.
+  \item \textbf{Riferimento Cityscapes}: le stesse scene di Foggy Cityscapes senza nebbia
+    (Cityscapes~\cite{cordts2016}, validazione, 500 immagini).
+  \item \textbf{BDD100K per fattore}: un riferimento di giorno con tempo sereno e tre
+    sottoinsiemi che cambiano un solo attributo alla volta (pioggia di giorno, neve di giorno,
+    notte serena), scelti con gli attributi \texttt{weather} e \texttt{timeofday}.
+  \item \textbf{ExDark per tipo di luce}: il test di ExDark diviso nei dieci tipi di
+    illuminazione annotati dal dataset.
+  \item \textbf{ACDC a coppie}: per nebbia, notte, pioggia e neve, le immagini
+    avverse di ACDC~\cite{sakaridis2021acdc} e le immagini di riferimento degli stessi luoghi
+    con buona luce e cielo sereno.
+\end{itemize}
+
+I riferimenti decidono che cosa misura un confronto.
+Con Foggy Cityscapes e con ACDC le immagini avverse e quelle di riferimento mostrano la stessa
+  scena, quindi la differenza dipende dalla sola condizione.
+In BDD100K i sottoinsiemi contengono scene diverse, e la differenza mescola la condizione con la
+  composizione delle scene; ExDark non ha un riferimento.
+La sezione~\ref{sec:met-confronti} tiene conto di questa differenza nella stima degli
+  intervalli.
+
+\section{Reti e inferenza}\label{sec:met-reti}
+
+Le reti sono quattro rilevatori leggeri addestrati su COCO e usati con i pesi pubblicati, senza
+  altro addestramento: Faster R-CNN con MobileNetV3~\cite{ren2015,torchvision} e
+  SSDlite~\cite{liu2016ssd,sandler2018} di torchvision, YOLOv8n~\cite{yolov8} e
+  YOLO11n~\cite{yolo11} di Ultralytics.
+Ognuna usa la risoluzione d'ingresso con cui è stata addestrata:
+\begin{itemize}
+  \item Faster R-CNN: lato corto a 320 pixel e lato lungo al massimo a 640, con le proporzioni
+    mantenute;
+  \item SSDlite: 320$\times$320 pixel, senza mantenere le proporzioni;
+  \item le due YOLO: 640 pixel con il \textit{letterbox} di Ultralytics.
+\end{itemize}
+Confrontare le reti alla stessa risoluzione è uno sviluppo futuro (capitolo~\ref{chap:conclusioni}).
+
+La soglia di confidenza è 0,05 per tutte le reti (\texttt{DEFAULT\_SCORE\_THRESHOLD}).
+È bassa di proposito: la mAP integra la curva precisione-richiamo su tutte le confidenze, e una
+  soglia alta la taglierebbe.
+La soglia operativa di 0,25, quella con cui un dispositivo segnalerebbe un ostacolo, interviene
+  solo nella quota di oggetti mancati (sezione~\ref{sec:met-metriche}).
+La soppressione dei non massimi e il numero massimo di riquadri sono quelli predefiniti di
+  ciascuna libreria.
+
+Ogni esecuzione gira su CPU, sulla stessa macchina per tutte le reti, dopo dieci inferenze di
+  riscaldamento (RNF3).
+Le immagini sono decodificate con PIL in RGB a 8 bit, senza applicare la rotazione EXIF, prima
+  della perturbazione e dell'inferenza.
+
+\section{Dataset e verità di riferimento}\label{sec:met-dataset}
+
+Ogni dataset ha un adattatore che legge il suo formato di annotazione e restituisce i riquadri
+  nel formato comune \texttt{boss.perception/0.1}.
+I nomi delle classi passano per una tabella di corrispondenza esplicita
+  (\texttt{configs/class\_maps/}), una per dataset e una per lo spazio di classi delle reti:
+  un'etichetta che non compare nella tabella ferma l'esecuzione (RNF8), e una classe esclusa
+  è segnata come tale.
+
+Le metriche si calcolano solo sulle classi che il dataset annota, elencate
+  dall'adattatore nell'attributo \texttt{annotated\_classes}.
+Una rete addestrata su COCO trova anche oggetti di classi che un dataset come Cityscapes non
+  annota; contarli come falsi positivi penalizzerebbe la rete per un limite delle annotazioni.
+Il file dei risultati tiene comunque tutti i rilevamenti, così un'analisi diversa resta
+  possibile senza ripetere l'inferenza.
+
+Alcuni casi particolari sono trattati come nella valutazione ufficiale o resi espliciti:
+\begin{itemize}
+  \item \textbf{COCO}: le annotazioni \texttt{iscrowd} si scartano e le immagini senza
+    annotazioni restano, come in \texttt{COCOeval}~\cite{cocoeval}.
+  \item \textbf{ExDark}: si usa la divisione di test del paper; i riquadri che escono
+    dall'immagine si tagliano al bordo e l'immagine con il file di annotazione vuoto si scarta,
+    perché un file vuoto indica un'annotazione mancante, non un'immagine senza oggetti.
+  \item \textbf{HomeObjects-3K}: non ha una divisione di test, quindi si usa la validazione;
+    le reti non sono state addestrate su questo dataset.
+\end{itemize}
+Versione, licenza e conteggi di ogni dataset sono nel suo datasheet in \texttt{datasheets/}.
+
+\section{Perturbazioni sintetiche}\label{sec:met-perturbazioni}
+
+Le perturbazioni sono sette, ciascuna a cinque intensità numerate da 1 a 5.
+Nebbia, sfocatura da movimento, rumore gaussiano e compressione JPEG vengono dalla libreria
+  \texttt{imagecorruptions}~\cite{michaelis2019}, con le intensità di
+  ImageNet-C~\cite{hendrycks2019}.
+Pioggia, buio e controluce non sono nella libreria e sono implementate dal gruppo con NumPy,
+  con un parametro per intensità (\texttt{domain/perturbations/custom.py}):
+\begin{itemize}
+  \item \textbf{Pioggia}: scie chiare rettilinee, inclinate tutte dello stesso angolo tra
+    $-15^\circ$ e $15^\circ$, su una scena scurita; la densità delle scie va da 0,0005 a
+    0,004 per pixel.
+  \item \textbf{Buio}: $y = f\,x^{\gamma} + \mathcal{N}(0,\sigma)$, con il fattore di
+    luminosità $f$ da 0,60 a 0,10, $\gamma$ da 1,2 a 2,0 e $\sigma$ da 0,01 a 0,04.
+  \item \textbf{Controluce}: la scena è sottoesposta e una sorgente nella fascia alta
+    dell'immagine aggiunge un alone gaussiano di luce calda.
+\end{itemize}
+
+Sono modelli approssimati, e i loro limiti pesano sulla lettura dei risultati.
+COCO e HomeObjects-3K non hanno la profondità, quindi la nebbia sintetica è uniforme
+  sull'immagine invece di crescere con la distanza come in Foggy Cityscapes, e le gocce di
+  pioggia hanno tutte la stessa dimensione.
+Nel buio il rumore è gaussiano e indipendente dalla luminosità, mentre quello reale di un
+  sensore in scarsa luce è di tipo Poisson-gaussiano; mancano anche le luci artificiali.
+Per questo buio e rumore sintetici si sommano in un modo che una fotocamera reale non produce,
+  e il confronto con i dati reali di notte (capitolo~\ref{chap:conclusioni}) va letto con
+  questo limite.
+Le combinazioni applicano le perturbazioni in ordine, come decoratori annidati: nella pioggia di
+  notte prima la pioggia, poi il buio.
+
+La casualità è riproducibile (RNF1).
+Ogni immagine in ogni condizione riceve un generatore proprio, ricavato dal seme
+  dell'esperimento, dall'etichetta della condizione e dall'identificativo dell'immagine
+  (\texttt{image\_rng}).
+La stessa immagine riceve quindi la stessa perturbazione anche se si cambia il numero di
+  immagini o si aggiunge una condizione.
+Per le perturbazioni di \texttt{imagecorruptions}, che usano il generatore globale di NumPy, il
+  seme si estrae dal generatore dell'immagine e lo stato globale si ripristina dopo la chiamata.
+Tutte le serie usano il seme 0.
+
+\section{Metriche}\label{sec:met-metriche}
+
+Le metriche sono otto, calcolate a ogni condizione su tutte le immagini della serie:
+\begin{itemize}
+  \item \textbf{mAP@.50}, la metrica principale, e \textbf{mAP@[.5:.95]}, con
+    TorchMetrics~\cite{torchmetricsmap} e il motore di \texttt{pycocotools}: AP interpolata su
+    101 punti, media sulle classi con almeno un oggetto, al più 100 rilevamenti per immagine e
+    per classe, come nella valutazione COCO;
+  \item il \textbf{richiamo medio AR@[.5:.95]} per oggetti piccoli, medi e grandi, con le
+    fasce di COCO sull'area del riquadro: piccoli sotto $32^2$ pixel, medi sotto $96^2$,
+    grandi oltre;
+  \item la \textbf{mAP@.50 degli oggetti grandi}, con la stessa libreria ristretta alla fascia
+    grande;
+  \item la \textbf{quota di oggetti grandi mancati}: si tengono i rilevamenti con confidenza
+    almeno 0,25, li si abbina uno a uno agli oggetti della stessa classe in ordine di
+    confidenza con IoU almeno 0,5, e si conta la frazione di oggetti grandi rimasti senza
+    abbinamento.
+    È la misura più vicina all'uso di BOSS, dove conta non perdere gli ostacoli vicini, che
+    nell'immagine sono grandi.
+  \item l'\textbf{errore di calibrazione atteso} (ECE)~\cite{guo2017}, implementato dal gruppo:
+    in ogni immagine i rilevamenti, in ordine di confidenza, sono abbinati al riquadro libero
+    della stessa classe con IoU massima e sono corretti se questa è almeno
+    0,5~\cite{kuppers2020}; l'ECE è la media pesata, su 10 intervalli di confidenza della
+    stessa ampiezza, della distanza tra confidenza media e frazione di corretti.
+    Gli oggetti mai trovati non entrano: l'ECE misura quanto ci si può fidare della confidenza
+    di un rilevamento, non quanti oggetti si perdono.
+\end{itemize}
+
+Una metrica non definita ferma l'esecuzione con un errore esplicito invece di restituire un
+  valore speciale (RNF8).
+Succede quando in un insieme di immagini non ci sono oggetti di una fascia di dimensione, o
+  quando una rete non produce alcun rilevamento.
+Per questo la serie di ExDark per tipo di luce non calcola il richiamo per dimensione: in due
+  tipi di luce mancano gli oggetti piccoli.
+
+\section{Confronti e intervalli di confidenza}\label{sec:met-confronti}
+
+Il peggioramento dovuto a una condizione si misura sempre rispetto al suo riferimento: per la mAP
+  come calo relativo, $(m_{\mathrm{rif}} - m_{\mathrm{cond}}) / m_{\mathrm{rif}}$, per la quota di
+  oggetti grandi mancati come differenza in punti percentuali.
+Il segno è orientato in modo che un valore positivo indichi sempre un peggioramento.
+
+Gli intervalli di confidenza al 95\% si stimano con un bootstrap a percentili su 1000
+  ricampionamenti, con seme 0 (\texttt{output/bootstrap.py} e \texttt{scripts/intervalli.py}).
+L'unità ricampionata è l'immagine: per ogni immagine si calcolano una volta sola gli
+  abbinamenti tra rilevamenti e oggetti, poi ogni ricampionamento ricalcola la statistica sulle
+  immagini estratte.
+L'abbinamento riproduce quello di \texttt{pycocotools}, comprese le regole per le fasce di
+  dimensione, e su un insieme fisso restituisce la stessa mAP@.50 di \texttt{COCOeval}; la
+  verifica è nei test unitari del livello di uscita.
+
+Il ricampionamento segue il disegno della sezione~\ref{sec:met-disegno}:
+\begin{itemize}
+  \item \textbf{appaiato} quando le due condizioni hanno le stesse immagini: perturbazioni
+    sintetiche rispetto al pulito, Foggy Cityscapes rispetto a Cityscapes, le coppie di ACDC.
+    Si estraggono gli stessi identificativi nelle due condizioni, e la variabilità dovuta alla
+    scelta delle immagini si cancella nel confronto.
+  \item \textbf{indipendente} quando le immagini sono diverse, come nei sottoinsiemi di
+    BDD100K; i due insiemi si ricampionano ciascuno per conto proprio.
+\end{itemize}
+Un ricampionamento in cui la statistica non è definita (per esempio senza oggetti grandi) viene
+  contato a parte e riportato insieme all'intervallo.
+Un peggioramento si considera significativo quando l'intervallo al 95\% non contiene lo zero.
+Gli intervalli dicono quanto un risultato dipende dalle immagini scelte, non quanto dipende dal
+  modello di perturbazione: questo limite resta e si discute nel
+  capitolo~\ref{chap:conclusioni}.
+
+\section{Riproducibilità}\label{sec:met-riproducibilita}
+
+Ogni numero della relazione viene da un file in \texttt{results/}.
+Un'esecuzione scrive un file JSON Lines nel formato \texttt{boss.perception/0.1} con un record
+  iniziale che descrive l'esecuzione (rete e versione dei pesi, dataset, versione e licenza,
+  risoluzione d'ingresso, seme, commit e versioni delle librerie), i rilevamenti di ogni
+  immagine e le metriche di ogni condizione.
+Il registro \texttt{results/run\_log.jsonl} collega ogni file al commit e all'impronta della
+  configurazione che lo hanno prodotto (RNF6).
+Il comando \texttt{boss-bench reproduce} riesegue l'intero piano, controlla gli hash dei pesi
+  prima di iniziare e rigenera il report (RNF7).
+I file completi, che contengono anche i rilevamenti, sono pubblicati nelle release del
+  repository con il loro hash SHA-256, tranne quelli di ACDC, la cui pubblicazione dipende
+  dalla licenza del dataset; nel repository restano i file con le sole metriche.

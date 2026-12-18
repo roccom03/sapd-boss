@@ -13,6 +13,7 @@ viene dai file in ``results/``, e ogni tabella e figura riporta il file da cui v
 
 from __future__ import annotations
 
+import os
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
@@ -26,6 +27,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from boss_bench.schema import MetricResult, ResultSet, RunMetadata, iter_records, validate_record  # noqa: E402
+
+LATEX_DIR = Path("docs/latex")
+"""Cartella della relazione, da cui ``report.tex`` viene incluso con ``\\input``."""
 
 COMMAND = "boss-bench report"
 """Comando che rigenera il report dai risultati già calcolati."""
@@ -157,10 +161,18 @@ class MarkdownReportBuilder(ReportBuilder):
 
 
 class LatexReportBuilder(ReportBuilder):
-    """Report in LaTeX (``report.tex``), da includere nella relazione con ``\\input``."""
+    """Report in LaTeX (``report.tex``), da includere nella relazione con ``\\input``.
 
-    def __init__(self, directory: Path) -> None:
+    Args:
+        directory: Cartella in cui scrivere il report e le figure.
+        graphics_dir: Cartella delle figure vista dal documento che include il report, per
+            esempio ``../../results/report/reali`` per la relazione in ``docs/latex``;
+            ``None`` se il report si compila nella sua cartella.
+    """
+
+    def __init__(self, directory: Path, graphics_dir: str | None = None) -> None:
         super().__init__(directory)
+        self.graphics_dir = graphics_dir
         self.lines: list[str] = []
 
     def add_metadata(self, meta: dict[str, Any]) -> None:  # noqa: D102
@@ -192,11 +204,15 @@ class LatexReportBuilder(ReportBuilder):
         self.lines += [
             r"\begin{figure}[htbp]",
             r"\centering",
-            rf"\includegraphics[width=0.7\linewidth]{{{path.name}}}",
+            rf"\includegraphics[width=0.7\linewidth]{{{self._graphic(path)}}}",
             rf"\caption{{{_tex(caption)}. Fonte: \texttt{{{_tex(source)}}}}}",
             r"\end{figure}",
             "",
         ]
+
+    def _graphic(self, path: Path) -> str:
+        """Percorso della figura come lo vede LaTeX."""
+        return path.name if self.graphics_dir is None else f"{self.graphics_dir}/{path.name}"
 
     def add_notes(self, text: str) -> None:  # noqa: D102
         self.lines += [_tex(text), ""]
@@ -277,6 +293,7 @@ class ReportGenerator:
 
         Una serie è la cartella dei file dei risultati. Se il file completo di un'esecuzione
         manca (non è in git), si usa il ``*.metriche.jsonl`` accanto, che ha le stesse metriche.
+        In ``report.tex`` le figure sono indicate come le vede la relazione in ``docs/latex``.
 
         Args:
             records: Le esecuzioni (:class:`~boss_bench.application.commands.RunRecord`).
@@ -307,8 +324,9 @@ class ReportGenerator:
             name = folder.relative_to(results_dir).as_posix()
             source = folder.relative_to(self.root.resolve()).as_posix()
             meta = {"Serie": name, "Commit": sorted(commits[folder])}
-            for builder_class in (MarkdownReportBuilder, LatexReportBuilder):
-                builder = builder_class(Path(report_dir) / name)
+            directory = Path(report_dir) / name
+            from_latex = Path(os.path.relpath(directory.resolve(), (self.root / LATEX_DIR).resolve())).as_posix()
+            for builder in (MarkdownReportBuilder(directory), LatexReportBuilder(directory, from_latex)):
                 report = ReportDirector(builder, meta).construct(results, source)
                 written += [f for f in report.files if f not in written]
         return written

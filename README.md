@@ -132,7 +132,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Manca per ora la serie ACDC (`acdc_coppie`): stiamo verificando che la sua licenza ne permetta la pubblicazione. La release `risultati-2026-12-17` contiene la serie precedente, senza le metriche sugli oggetti grandi.
+I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: la licenza di ACDC (punto 2.3) ne permette la distribuzione come rappresentazione astratta, per uso non commerciale e citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). La release `risultati-2026-12-17` contiene la serie precedente, senza le metriche sugli oggetti grandi.
 
 ### Intervalli di confidenza
 
@@ -188,10 +188,19 @@ Le schede complete (versione, licenza, link) saranno in `datasheets/`.
 
 Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.
 
+## Consegna finale
+
+`scripts/prepara_consegna.py` costruisce lo zip per Teams, `11_Final-Submission_<Portavoce>_BOSS.zip`, con relazione, presentazione, video demo, il codice del commit indicato (`git archive`, quindi senza dati né pesi) e `Repository.txt` con link e commit. Si ferma se manca un file o se ci sono modifiche non salvate:
+
+```bash
+python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
+    --presentazione ../slide/BOSS_bench_presentazione.pptx --video ../video/demo.mp4 --portavoce Mitola
+```
+
 ## Licenze
 
 - **Codice del progetto**: licenza da decidere.
-- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository.
+- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC nella release sono rappresentazioni astratte (licenza ACDC, punto 2.3) e citano il dataset.
 - **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
 - **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **Altri dataset e pesi**: licenze da riportare nei datasheet.

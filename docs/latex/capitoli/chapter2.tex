@@ -1,0 +1,393 @@
+\chapter{Stato dell'arte, background e contesto}
+\label{chap:stato-arte}
+
+\section{Ambito della revisione}
+BOSS (Blind Oriented Suggester System) è un sistema di assistenza alla mobilità per persone non
+  vedenti e ipovedenti, basato su un dispositivo indossabile con telecamere e un piccolo computer di
+  bordo.
+Il rilevamento di ostacoli avviene sul dispositivo, con poche risorse di calcolo e tempi di risposta
+  brevi, in condizioni di luce e meteo molto variabili.
+In questo contesto un ostacolo vicino non segnalato mette a rischio la persona,
+  prima ancora di peggiorare una metrica.
+
+Il tema è misurare quanto peggiorano le reti di rilevamento di oggetti in presenza di pioggia,
+  nebbia, buio, controluce, sfocatura da movimento, rumore e compressione JPEG,
+  con dataset pubblici a condizioni etichettate e con perturbazioni sintetiche di intensità
+  graduata.
+Questa revisione della letteratura risponde a quattro domande di ricerca:
+\begin{itemize}
+  \item \textbf{RQ1.}
+      Quali benchmark misurano la robustezza dei modelli di visione a corruzioni e perturbazioni,
+        e con quali protocolli?
+  \item \textbf{RQ2.}
+      Quali dataset pubblici con condizioni avverse etichettate sono utilizzabili per il rilevamento
+        di oggetti, e a quali licenze?
+  \item \textbf{RQ3.}
+      Come si simulano condizioni avverse (pioggia, nebbia, buio e altre)
+        e quanto sono affidabili le simulazioni?
+  \item \textbf{RQ4.}
+      Quali rilevatori leggeri e quali metriche (accuratezza e calibrazione)
+        sono adatti a un confronto onesto?
+\end{itemize}
+
+\section{Metodologia di ricerca}\label{sec:method}
+Le fonti sono state cercate su archivi di preprint (arXiv), atti delle conferenze (CVF Open Access,
+  NeurIPS, PMLR), pagine ufficiali dei dataset e documentazione ufficiale di torchvision,
+  TorchMetrics, Ultralytics e Albumentations.
+Sono state privilegiate le fonti primarie (il paper che introduce un benchmark,
+  un dataset o un modello) rispetto a siti di aggregazione.
+Per le fonti non peer-reviewed (preprint, documentazione software)
+  il tipo di fonte è indicato in bibliografia.
+
+\section{Benchmark di robustezza alle corruzioni}
+\subsection{Dalla classificazione al rilevamento}
+Hendrycks e Dietterich~\cite{hendrycks2019} hanno stabilito un riferimento per la robustezza dei
+  classificatori di immagini con ImageNet-C e ImageNet-P.
+Il loro punto di partenza è che le corruzioni comuni (neve, sfocature e simili)
+  vanno valutate come caso medio, in modo distinto dalle perturbazioni avversarie di caso peggiore.
+Tra i risultati riportati c'è che, passando da AlexNet a ResNet,
+  la robustezza relativa alle corruzioni cambia pochissimo,
+  cioè i modelli più accurati non sono automaticamente più robusti in termini relativi.
+
+Michaelis et al.~\cite{michaelis2019} hanno portato l'idea al rilevamento di oggetti con tre
+  benchmark, Pascal-C, COCO-C e Cityscapes-C, costruiti applicando 15 distorsioni a cinque livelli
+  di severità ai dataset originali.
+Gli autori mostrano che rilevatori standard perdono fino al 30--60\% della prestazione originale
+  sulle immagini corrotte, e che una semplice tecnica di augmentation (stilizzare le immagini di
+  addestramento) migliora la robustezza.
+Riportano inoltre che la robustezza alle corruzioni cresce con la prestazione sui dati puliti.
+Il lavoro rilascia anche una libreria installabile per corrompere dataset arbitrari
+  (\textit{imagecorruptions}).
+
+\subsection{Analisi critica}
+\begin{itemize}
+  \item \textbf{Punti di forza.}
+      Livelli di severità graduati, protocollo comune, codice e dati pubblici;
+        è il riferimento per il rilevamento di oggetti~\cite{michaelis2019}.
+  \item \textbf{Limiti.}
+      Le corruzioni sono sintetiche e generiche.
+      Il benchmark~\cite{michaelis2019} ha 15 corruzioni,
+        mentre il codice di imagecorruptions ne implementa 19 (rumori,
+        sfocature tra cui \texttt{motion\_blur}, \texttt{fog}, \texttt{frost}, \texttt{snow},
+        \texttt{spatter}, contrasto, luminosità, saturazione, compressione JPEG,
+        pixelate e trasformazione elastica), ciascuna a cinque livelli di severità.
+      Nel codice non c'è una funzione dedicata alla pioggia né al controluce:
+        la più vicina è \texttt{spatter}, che riproduce schizzi di acqua e fango.
+      Le metriche riportate sono basate sull'average precision e sul suo rapporto relativo rispetto
+        al pulito (AP, mPC, rPC), e nel testo di~\cite{michaelis2019} la parola calibrazione non
+        compare.
+  \item \textbf{Altri domini.}
+      Il protocollo è stato ripreso in altri domini di immagini:
+      He et al.~\cite{he2025aerial} valutano la robustezza dei rilevatori su immagini aeree,
+        e Arsenos et al.~\cite{arsenos2024} propongono corruzioni per il rilevamento visivo
+        aria-aria.
+      Sono lavori di dominio specifico, utili come esempi di adattamento del protocollo.
+  \item \textbf{Estensioni 3D.}
+      Le stesse idee sono state estese ai dati LiDAR e camera.
+      Dong et al.~\cite{dong2023} propongono 27 corruzioni per la percezione 3D e trovano che la
+        robustezza dei rilevatori è molto correlata con l'accuratezza sul pulito e che le corruzioni
+        legate al movimento sono tra le più dannose.
+      Kong et al.~\cite{kong2023} propongono Robo3D, con otto tipi di corruzione (condizioni meteo
+        severe, disturbi esterni e guasti dei sensori) per rilevatori e segmentatori 3D.
+      Hahner et al.~\cite{hahner2021} simulano la nebbia su nuvole di punti LiDAR reali.
+      Dong et al., Kong et al. e Hahner et al., pur lavorando su ambiti leggermente diversi
+        (percezione 3D con camera e LiDAR, e LiDAR), convergono sulla stessa conclusione:
+      la robustezza dei rilevatori va misurata sottoponendoli a corruzioni e condizioni avverse
+        simulate in modo controllato.
+\end{itemize}
+
+\section{Dataset con condizioni avverse etichettate}
+I candidati considerati sono ACDC, Foggy Cityscapes, BDD100K ed ExDark,
+  più COCO e HomeObjects-3K come base per versioni perturbate.
+La Tabella~\ref{tab:dataset} ne riassume le caratteristiche rilevanti per un benchmark di
+  rilevamento.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}
+{@{}
+  >{\raggedright\arraybackslash}p{2.7cm}
+  >{\raggedright\arraybackslash}p{2.6cm}
+  >{\raggedright\arraybackslash}p{2.8cm}
+  >{\raggedright\arraybackslash}p{2.9cm}
+  >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+\textbf{Dataset}
+& \textbf{Condizioni e contenuto}
+& \textbf{Annotazioni per il rilevamento}
+& \textbf{Licenza}
+& \textbf{Limiti}
+\\
+\midrule\endhead
+\textbf{ACDC}~\cite{sakaridis2021acdc,sakaridis2025acdcext}
+& 4006 immagini di guida con condizioni avverse (1000 nebbia, 1006 notte, 1000 pioggia, 1000 neve),
+  ciascuna con un'immagine della stessa scena in condizioni normali
+& Annotazioni pixel-level;
+  la versione estesa~\cite{sakaridis2025acdcext} dichiara supporto per rilevamento di oggetti,
+    segmentazione di istanza e panottica, con i riquadri di rilevamento distribuiti dagli autori
+    in formato COCO;
+  etichette del test set non pubbliche
+& Uso non commerciale (ricerca, didattica, pubblicazioni, sperimentazione personale),
+  previa accettazione dei termini di licenza~\cite{acdcweb}
+& Solo scene di guida; non scene pedonali o interni;
+  per il rilevamento le immagini di riferimento sono annotate solo in parte (in validazione 203
+  su 406)
+\\
+\addlinespace
+\textbf{Foggy Cityscapes / Foggy Driving}~\cite{sakaridis2018foggy,cordts2016}
+& Nebbia sintetica su Cityscapes (20550 immagini) e 101 immagini reali di guida nella nebbia (Foggy
+  Driving)
+& Foggy Driving ha verità di riferimento per segmentazione e rilevamento;
+  le immagini sintetiche ereditano quelle di Cityscapes
+& Cityscapes:
+  solo uso non commerciale, previa accettazione dei termini di licenza~\cite{cityscapesweb};
+  la pagina ufficiale di Foggy Cityscapes non indica una licenza propria e rimanda al sito di
+    Cityscapes per il download delle immagini con nebbia, per motivi di licenza~\cite{foggyweb}
+& Nebbia parzialmente sintetica, generata da profondità incompleta
+\\
+\addlinespace
+\textbf{BDD100K}~\cite{yu2020bdd}
+& 100K video con meteo e momento della giornata diversi
+& Riquadri 2D, attributi di meteo e ora; secondo gli autori di ACDC~\cite{sakaridis2025acdcext}
+  circa il 40\% del set di rilevamento è notturno
+& Dati ed etichette: uso educativo, di ricerca e non profit consentito;
+  uso commerciale riservato ai membri di BDD e BAIR Commons e ai loro affiliati.
+  Il codice è BSD 3-Clause~\cite{yu2020bdd}
+& Scene di guida; qualità variabile delle etichette
+\\
+\addlinespace
+\textbf{ExDark}~\cite{loh2019exdark}
+& 7363 immagini a bassa luce, da molto buio al crepuscolo (10 condizioni)
+& 12 classi (stile PASCAL VOC) con riquadri e etichette di immagine
+& BSD-3 (repository ufficiale)
+& Solo scarsa luce; 12 classi
+\\
+\addlinespace
+\textbf{COCO}~\cite{lin2014coco}
+& Scene quotidiane pulite, 91 categorie definite, 2,5 milioni di istanze in 328 mila immagini
+& Riquadri e maschere per istanza
+& Annotazioni CC BY 4.0; immagini soggette ai termini d'uso di Flickr,
+  il consorzio non ne detiene il copyright~\cite{cocoterms}
+& Nessuna condizione avversa: serve la perturbazione sintetica
+\\
+\addlinespace
+\textbf{HomeObjects\-3K}~\cite{homeobjects}
+& Interni domestici, 2686 immagini (2283 train, 403 val), 12 classi (letto, divano, sedia, tavolo,
+  lampada ecc.)
+& Riquadri, formato Ultralytics
+& AGPL-3.0
+& Nessuna divisione di test separata; usare la validazione e verificare che i modelli non siano
+  stati addestrati su di essa
+\\
+\bottomrule
+\caption{Dataset candidati.}\label{tab:dataset}\\
+\end{longtable}}
+
+\textbf{Osservazioni critiche.}
+(i) I dataset reali con condizioni avverse etichettate sono in larga parte di scene di guida:
+per un utente a piedi, in ambienti interni o su marciapiedi, la copertura è scarsa.
+(ii) Gli spazi di classi differiscono (91 categorie COCO~\cite{lin2014coco},
+  12 classi in HomeObjects-3K~\cite{homeobjects}, 12 in ExDark~\cite{loh2019exdark}),
+  quindi i risultati su dataset diversi non sono confrontabili senza una corrispondenza tra le
+  classi.
+(iii) Le licenze vanno annotate dataset per dataset, perché alcune restrizioni riguardano l'uso
+  commerciale e la redistribuzione.
+ACDC e Cityscapes ammettono solo uso non commerciale, BDD100K limita l'uso commerciale ai membri di
+  BDD e BAIR Commons, e per Foggy Cityscapes non è dichiarata una licenza propria.
+
+\section{Simulazione di condizioni avverse}
+\subsection{Pioggia e nebbia}
+Il lavoro di riferimento sulla pioggia è quello di Garg e Nayar,
+  che ha prodotto un modello fotometrico e dinamico dell'aspetto della pioggia~\cite{garg2007} e un
+  modello di rendering delle strisce di pioggia, che richiede una mappa di profondità grossolana e
+  la posizione delle sorgenti di luce~\cite{garg2006}.
+Halder et al.~\cite{halder2019} costruiscono su questa base una pipeline di rendering con simulatore
+  fisico di particelle, che richiede l'immagine, la profondità per pixel e un tasso di pioggia
+  desiderato.
+Gli autori osservano che la pioggia è più difficile da simulare della nebbia,
+  perché ogni goccia va modellata separatamente, e che le reti generative producono immagini
+  gradevoli senza garanzie di rispetto della fisica, quindi non adatte a stimare le prestazioni di
+  un sistema di visione.
+Tremblay et al.~\cite{tremblay2021} estendono il lavoro e riportano, su KITTI,
+  Cityscapes e nuScenes, un degrado dell'ordine del 15\% per il rilevamento di oggetti.
+
+Per la nebbia, Sakaridis et al.~\cite{sakaridis2018foggy} generano nebbia sintetica su immagini
+  reali con un modello omogeneo basato sulla profondità, ottenendo Foggy Cityscapes.
+Hahner et al.~\cite{hahner2021} applicano una logica analoga ai dati LiDAR.
+
+\subsection{Buio, sfocatura, rumore e compressione}
+Per rumore, sfocatura da movimento, variazioni di luminosità e compressione JPEG,
+  la libreria \textit{imagecorruptions}~\cite{michaelis2019} offre implementazioni a cinque livelli
+  di severità.
+Albumentations~\cite{buslaev2020} è una libreria generale di augmentation,
+  con molte trasformazioni e prestazioni elevate, pensata per l'addestramento.
+La documentazione consultata~\cite{albuweb} include trasformazioni meteo con parametri continui
+  (\texttt{RandomRain} con il parametro \texttt{rain\_type},
+  \texttt{RandomFog} con \texttt{fog\_coef\_range}, \texttt{RandomSunFlare}),
+  e non riporta severità calibrate né un uso per benchmark di robustezza.
+L'articolo~\cite{buslaev2020} non è stato consultato per intero.
+
+Per il controluce e i riflessi la letteratura trovata riguarda soprattutto la guida.
+Gray et al.~\cite{gray2022} presentano un dataset per il rilevamento di segnali stradali con
+  abbagliamento solare, Alam et al.~\cite{alam2024} studiano come l'abbagliamento degrada la
+  percezione dei veicoli autonomi, e Mazhar et al.~\cite{mazhar2021} propongono un rilevamento
+  multimodale per condizioni di luce variabili e guasti asimmetrici dei sensori.
+Nelle fonti consultate non è emerso un modello standard di perturbazione per controluce o lens
+  flare, con severità graduate, per immagini generiche.
+
+Per il buio, Cui et al.~\cite{cui2021} propongono un modello auto-supervisionato (MAET)
+  per migliorare il rilevamento in ambienti poco illuminati,
+  a partire dalla degradazione di illuminazione di immagini reali.
+Per la sfocatura da movimento, Sayed e Brostow~\cite{sayed2021} osservano che molti lavori trattano
+  la sfocatura come una delle tante corruzioni generiche e studiano invece quella indotta dal
+  movimento della camera.
+
+\subsection{Osservazioni}
+\begin{itemize}
+  \item I modelli fisici di pioggia e nebbia richiedono la profondità,
+      che COCO e HomeObjects-3K non forniscono:
+      per questi dataset servono approssimazioni dipendenti solo dall'immagine,
+        e la loro validità va dichiarata.
+\end{itemize}
+
+\section{Rilevatori di oggetti}
+Faster R-CNN~\cite{ren2015} introduce una Region Proposal Network che condivide le feature
+  convoluzionali con la rete di rilevamento, raggiungendo 5 fotogrammi al secondo su GPU con VGG-16
+  e un 73,2\% di mAP su PASCAL VOC 2007.
+SSD~\cite{liu2016ssd} elimina la fase delle proposte con una singola rete:
+a $300\times300$ raggiunge il 74,3\% di mAP su VOC 2007 a 59 fps su una Titan X.
+MobileNetV2~\cite{sandler2018} introduce i blocchi residui invertiti con collo di bottiglia lineare
+  e, con SSDLite, un modo efficiente di usare modelli mobili per il rilevamento.
+YOLOv8~\cite{yolov8}, pubblicato da Ultralytics il 10 gennaio 2023 con una testa anchor-free,
+  non ha un articolo scientifico formale e va citato come software;
+  è distribuito con licenza AGPL-3.0.
+
+La documentazione di torchvision~\cite{torchvision} indica per SSDLite320 con backbone
+  MobileNetV3-Large pesi COCO con 21,3 di box mAP su COCO val2017,
+  3,44 milioni di parametri e 0,58 GFLOPS;
+per Faster R-CNN con MobileNetV3-Large a bassa risoluzione e FPN indica 22,8.
+
+Tra i metodi pensati per condizioni avverse, Liu et al.~\cite{liu2022iayolo} propongono IA-YOLO,
+  un rilevatore YOLO con un modulo adattivo di elaborazione dell'immagine per il rilevamento in
+  condizioni meteo avverse (AAAI 2022).
+
+\begin{table}[H]
+\centering\noindent
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\dimexpr\textwidth-11pt\relax}
+{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Modello}
+& \textbf{Idea principale}
+& \textbf{Dato riportato dalla fonte}
+& \textbf{Nota per il confronto}
+\\
+\midrule
+Faster R-CNN~\cite{ren2015,torchvision}
+& Rete di proposte di regione + classificatore, a due stadi
+& 73,2\% mAP su VOC 2007 con VGG-16, 5 fps su GPU~\cite{ren2015}
+& Più accurato ma più pesante; disponibile in varianti mobili in torchvision~\cite{torchvision}
+\\
+\addlinespace
+SSD / SSDLite~\cite{liu2016ssd,sandler2018,torchvision}
+& Rilevamento in un solo passaggio; SSDLite con convoluzioni separabili
+& SSD300: 74,3\% mAP su VOC 2007, 59 fps~\cite{liu2016ssd}; SSDLite320 MobileNetV3:
+  21,3 box mAP su COCO val2017~\cite{torchvision}
+& Ingresso fisso a $320\times320$ nella variante torchvision: da tenere presente nel confronto
+\\
+\addlinespace
+YOLOv8n~\cite{yolov8}
+& Rilevatore a un passaggio, testa anchor-free
+& Nessun articolo; pesi pre-addestrati su COCO, licenza AGPL-3.0~\cite{yolov8}
+& Risoluzione di ingresso e pre-processing propri della libreria Ultralytics
+\\
+\bottomrule
+\end{tabularx}
+\caption{Rilevatori candidati.
+  I numeri provengono dalle fonti indicate e sono ottenuti con protocolli diversi:
+    non sono confrontabili tra loro.}
+\label{tab:det}
+\end{table}
+
+\textbf{Osservazione critica.}
+I numeri della Tabella~\ref{tab:det} derivano da dataset, risoluzioni e hardware diversi,
+  quindi non sono confrontabili tra loro.
+Un confronto equo richiede risoluzione di ingresso, pre-processing, soglia di confidenza,
+  hardware e riscaldamento uniformi per tutte le reti.
+
+\section{Metriche di valutazione}
+\subsection{Accuratezza di rilevamento}
+La valutazione COCO~\cite{cocoeval} definisce l'average precision mediata su soglie di IoU da 0,50 a
+  0,95 con passo 0,05, l'AP a IoU 0,50 e la suddivisione per dimensione (piccoli sotto i $32^2$,
+  medi tra $32^2$ e $96^2$, grandi sopra i $96^2$ pixel).
+TorchMetrics~\cite{torchmetricsmap}, che segue l'implementazione di pycocotools,
+  espone queste grandezze con nomi precisi:
+per impostazione predefinita \texttt{map} è la mAP mediata su IoU 0,50--0,95,
+  \texttt{map\_50} è la mAP a IoU 0,50, \texttt{map\_small},
+  \texttt{map\_medium} e \texttt{map\_large} sono le mAP per dimensione,
+  e \texttt{map\_per\_class} è la mAP per classe calcolata con lo stesso criterio di \texttt{map}.
+Esistono anche i corrispondenti valori di richiamo medio (\texttt{mar\_*}).
+
+Se un campo per classe come \texttt{map\_per\_class} viene etichettato come mAP@.50,
+  si riporta una metrica diversa.
+Ogni numero dovrebbe quindi indicare il nome esatto della metrica e la libreria che la calcola.
+
+Per il calo relativo rispetto alla condizione pulita, Michaelis et al.~\cite{michaelis2019} usano il
+  rapporto tra la prestazione sotto corruzione e quella sul pulito (indicato come rPC nel loro
+  repository), oltre alla prestazione media sotto corruzione (mPC).
+
+\subsection{Calibrazione della confidenza}
+Guo et al.~\cite{guo2017} mostrano che le reti moderne sono spesso mal calibrate e adottano
+  l'Expected Calibration Error (ECE), che suddivide le predizioni in $M$ intervalli di confidenza di
+  pari ampiezza e media la differenza tra accuratezza e confidenza,
+  pesata per il numero di campioni;
+propongono anche la Maximum Calibration Error.
+Per il rilevamento, Küppers et al.~\cite{kuppers2020} sostengono che la calibrazione deve tenere
+  conto anche della posizione e della scala del riquadro e propongono una nuova misura di
+  miscalibrazione per i rilevatori;
+Schwaiger et al.~\cite{schwaiger2021} studiano la miscalibrazione dei rilevatori rispetto a
+  posizione e scala del riquadro in condizioni diverse;
+nel capitolo successivo~\cite{kuppers2022} estendono l'ECE a rilevamento e segmentazione e
+  riportano, su MS COCO e Cityscapes, che i modelli di rilevamento risultano intrinsecamente mal
+  calibrati secondo la loro definizione.
+
+\textbf{Punto da esplicitare:} il valore dell'ECE dipende dal numero di intervalli
+  $M$~\cite{guo2017} e, per i rilevatori, dalla regola con cui una detection è considerata corretta
+  (in~\cite{kuppers2020} una predizione è classificata come vero o falso positivo con la soglia IoU
+  $>0{,}5$, e la misura per i rilevatori si chiama D-ECE,
+  \textit{detection expected calibration error}).
+Anche il nome della variante per il rilevamento va citato come nel paper originale.
+
+\section{Sistemi di assistenza per persone non vedenti}
+Esistono rassegne recenti sui sistemi di assistenza basati sulla visione per persone con disabilità
+  visiva.
+Yao et al.~\cite{yao2025} passano in rassegna tecnologie per rilevamento di ostacoli,
+  navigazione e interazione con l'utente.
+Walle et al.~\cite{walle2022}, in una rassegna pubblicata su \textit{Applied Sciences},
+  trattano i metodi basati su intelligenza artificiale e visione per aiutare e guidare persone non
+  vedenti e ipovedenti.
+Bamdad et al.~\cite{bamdad2024}, sulla navigazione con SLAM,
+  segnalano tra i problemi aperti delle soluzioni basate sul deep learning la progettazione di reti
+  leggere che riducano il costo di calcolo e la disponibilità di dati sufficienti per
+  l'addestramento.
+Bai et al.~\cite{bai2019} descrivono un dispositivo indossabile montato su occhiali,
+  con camera RGB-D e unità inerziale, che usa uno smartphone per eseguire una rete convoluzionale
+  leggera di riconoscimento degli oggetti.
+
+\textbf{Osservazione critica.}
+Nelle fonti consultate non compare una misura controllata della robustezza dei rilevatori a pioggia,
+  nebbia e scarsa luce:
+l'attenzione è sull'integrazione di sistema, la navigazione e l'interazione.
+Questo, insieme ai vincoli di risorse sul dispositivo,
+  lascia scoperto il tema della robustezza misurata in condizioni avverse.
+
+\section{Limiti della revisione}\label{sec:next}
+\begin{itemize}
+  \item Nelle fonti consultate non sono emersi studi sulla robustezza dei rilevatori leggeri (YOLO,
+      SSDLite) in condizioni avverse.
+  \item La calibrazione dei rilevatori è trattata in~\cite{kuppers2020},~\cite{kuppers2022}
+      e~\cite{schwaiger2021} con definizioni che vanno confrontate prima di scegliere una misura.
+\end{itemize}

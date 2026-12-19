@@ -238,10 +238,10 @@ La Tabella~\ref{tab:rnf} li esprime come requisiti non funzionali numerati e ver
 {\small\renewcommand{\arraystretch}{1.15}
 \begin{longtable}
 {@{}
-  >{\raggedright\arraybackslash}p{1.1cm}
-  >{\raggedright\arraybackslash}p{2.3cm}
-  >{\raggedright\arraybackslash}p{5.7cm}
-  >{\raggedright\arraybackslash}p{4.5cm}@{}}
+  >{\raggedright\arraybackslash}p{1.25cm}
+  >{\raggedright\arraybackslash}p{2.65cm}
+  >{\raggedright\arraybackslash}p{5.35cm}
+  >{\raggedright\arraybackslash}p{4.35cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Attributo} & \textbf{Requisito} & \textbf{Verifica}\\
 \midrule\endhead
@@ -520,9 +520,9 @@ La Tabella~\ref{tab:stack} riassume le scelte.
 {\small\renewcommand{\arraystretch}{1.15}
 \begin{longtable}
 {@{}
-  >{\raggedright\arraybackslash}p{2.7cm}
-  >{\raggedright\arraybackslash}p{5.2cm}
-  >{\raggedright\arraybackslash}p{5.2cm}@{}}
+  >{\raggedright\arraybackslash}p{2.9cm}
+  >{\raggedright\arraybackslash}p{5.1cm}
+  >{\raggedright\arraybackslash}p{5.1cm}@{}}
 \toprule
 \textbf{Area} & \textbf{Tecnologia} & \textbf{Motivo}\\
 \midrule\endhead
@@ -549,7 +549,8 @@ Perturbazioni
 \addlinespace
 Metriche
 & TorchMetrics~\cite{torchmetricsmap}, con il calcolo di pycocotools, per la mAP e il
-  richiamo per dimensione; ECE implementato dal gruppo secondo~\cite{guo2017,kuppers2020}
+  richiamo per dimensione; ECE implementato dal gruppo secondo~\cite{guo2017,kuppers2020},
+  registrato con il nome \texttt{ECE[10 bin, IoU>=0.50]}
 & Libreria già usata nel progetto precedente; ogni metrica con nome e libreria (RNF2)
 \\
 \addlinespace
@@ -607,8 +608,8 @@ L'alternativa scartata è RetinaNet ResNet-50 FPN v2 di torchvision~\cite{lin201
   di Faster R-CNN, la più pesante delle tre già scelte, e lontana dai limiti del dispositivo.
 Il prezzo della scelta è una minore varietà di architetture: due delle quattro reti sono rilevatori YOLO
   a uno stadio.
-I numeri di parametri vengono da \texttt{results/parametri\_reti.json},
-  prodotto da \texttt{scripts/conta\_parametri\_reti.py}.
+I numeri di parametri vengono da \path{results/parametri_reti.json},
+  prodotto da \path{scripts/conta_parametri_reti.py}.
 
 \subsection{Diagramma architetturale di alto livello}
 La Figura~\ref{fig:arch} mostra i componenti principali. I dati seguono questo flusso:

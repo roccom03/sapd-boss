@@ -75,8 +75,10 @@ RNF7 Rigenerabilità
 & \path{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
   tutto il piano e rigenera il report. È stato eseguito per intero sul piano ridotto della
   demo; la serie completa è stata prodotta con \path{boss-bench run}, una configurazione del
-  piano alla volta. Verifica parziale: la rigenerazione da zero su un ambiente pulito non è
-  ancora stata fatta.
+  piano alla volta. Il 19/12 un clone pulito su Linux, con un ambiente nuovo installato da
+  \path{requirements.txt}, ha passato i test, ha rieseguito la demo con file identici a quelli
+  della copia di lavoro e ha rigenerato da \path{results/} il report e le tabelle di questo
+  capitolo, identici byte per byte. Resta da ripetere la prova su un'altra macchina.
 & \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml}. \\
 \addlinespace
 RNF8 Gestione degli errori

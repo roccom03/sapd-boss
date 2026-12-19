@@ -1,0 +1,33 @@
+% Generata da scripts/tabelle_validazione.py: non modificare a mano.
+% Comando: python scripts/tabelle_validazione.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/intervalli/homeobjects_perturbate.jsonl
+% Sorgente: results/intervalli/coco_perturbate.jsonl
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Calo relativo della mAP@.50 (\%) con ogni perturbazione sintetica all'intensità 5, rispetto alle stesse immagini pulite, con l'intervallo di confidenza al 95\% (bootstrap appaiato sulle immagini). In grassetto i cali significativi, giudicati sui valori non arrotondati.}
+\label{tab:val-sintetiche}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Perturbazione} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{HomeObjects-3K, validazione}}\\
+pioggia & \textbf{+73 [+68; +78]} & \textbf{+70 [+63; +74]} & \textbf{+85 [+82; +88]} & \textbf{+87 [+83; +89]}\\
+nebbia & \textbf{+28 [+15; +39]} & \textbf{+35 [+26; +45]} & \textbf{+24 [+18; +33]} & \textbf{+23 [+15; +28]}\\
+buio & \textbf{+74 [+67; +79]} & \textbf{+74 [+66; +78]} & \textbf{+80 [+74; +85]} & \textbf{+84 [+79; +88]}\\
+controluce & \textbf{+32 [+24; +37]} & \textbf{+39 [+29; +46]} & \textbf{+30 [+23; +37]} & \textbf{+28 [+21; +33]}\\
+sfocatura & \textbf{+28 [+21; +33]} & \textbf{+19 [+13; +24]} & \textbf{+43 [+33; +50]} & \textbf{+38 [+24; +47]}\\
+rumore & \textbf{+73 [+66; +78]} & \textbf{+86 [+81; +89]} & \textbf{+91 [+88; +94]} & \textbf{+95 [+92; +97]}\\
+JPEG & \textbf{+21 [+16; +26]} & \textbf{+24 [+16; +30]} & \textbf{+44 [+36; +49]} & \textbf{+36 [+29; +41]}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{COCO val2017, prime 500 immagini}}\\
+pioggia & \textbf{+58 [+53; +62]} & \textbf{+48 [+43; +53]} & \textbf{+69 [+64; +72]} & \textbf{+70 [+65; +74]}\\
+nebbia & \textbf{+19 [+16; +23]} & \textbf{+30 [+24; +34]} & \textbf{+21 [+16; +24]} & \textbf{+18 [+14; +22]}\\
+buio & \textbf{+91 [+87; +92]} & \textbf{+89 [+85; +91]} & \textbf{+98 [+96; +98]} & \textbf{+96 [+94; +98]}\\
+controluce & \textbf{+43 [+37; +46]} & \textbf{+47 [+42; +52]} & \textbf{+39 [+34; +43]} & \textbf{+36 [+32; +40]}\\
+sfocatura & \textbf{+57 [+51; +60]} & \textbf{+53 [+46; +57]} & \textbf{+85 [+81; +86]} & \textbf{+84 [+80; +86]}\\
+rumore & \textbf{+85 [+79; +87]} & \textbf{+85 [+80; +88]} & \textbf{+99 [+97; +99]} & \textbf{+99 [+98; +99]}\\
+JPEG & \textbf{+38 [+33; +42]} & \textbf{+40 [+34; +44]} & \textbf{+83 [+79; +85]} & \textbf{+82 [+79; +85]}\\
+\bottomrule
+\end{tabularx}
+\end{table}

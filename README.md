@@ -4,15 +4,15 @@ Banco di prova riproducibile che misura quanto peggiorano le reti di rilevamento
 
 Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n e YOLO11n di Ultralytics) su dataset puliti a cui si applicano perturbazioni sintetiche (COCO, HomeObjects-3K) e su dataset raccolti in condizioni reali avverse (ACDC, Foggy Cityscapes, BDD100K, ExDark). Tutti i risultati sono scritti nel formato comune `boss.perception/0.1` (JSON Lines, UTF-8), definito e validato in `src/boss_bench/schema/`.
 
-> Stato: in sviluppo. Sono pronti:
+> Stato: completo per la consegna finale del 31/12/2026. Sono pronti:
 > - il formato `boss.perception/0.1` (classi, lettura, scrittura, validazione);
 > - la tabella delle classi;
 > - le quattro reti di rilevamento;
 > - gli adattatori di COCO, HomeObjects-3K, ACDC, Cityscapes, Foggy Cityscapes, BDD100K ed ExDark;
 > - le perturbazioni e le metriche;
-> - il livello applicativo con il comando `boss-bench`.
->
-> È in lavorazione il report.
+> - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
+> - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
+> - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
 
 ## Struttura
 
@@ -132,7 +132,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie, alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: la licenza di ACDC (punto 2.3) ne permette la distribuzione come rappresentazione astratta, per uso non commerciale e citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). La release `risultati-2026-12-17` contiene la serie precedente, senza le metriche sugli oggetti grandi.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: la licenza di ACDC (punto 2.3) ne permette la distribuzione come rappresentazione astratta, per uso non commerciale e citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
 
 ### Intervalli di confidenza
 
@@ -144,7 +144,7 @@ python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../s
 
 Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`. Con `--serie` i confronti vanno in `confronti_<serie>.jsonl`.
 
-In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata e le combinazioni su HomeObjects-3K. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). Manca ancora COCO perturbata: con 36 condizioni per rete il calcolo richiede alcune ore su CPU.
+In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata, COCO perturbata e le combinazioni su HomeObjects-3K: tutte le serie del piano. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). COCO perturbata è la più lenta (80 classi, 36 condizioni per rete): circa 2 ore e mezza per rete su CPU, che si possono eseguire in parallelo passando a ogni processo un registro con la sola esecuzione di quella rete (`--registro`), perché ogni intervallo riparte dallo stesso seme.
 
 ## Dataset e pesi
 

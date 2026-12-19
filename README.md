@@ -13,6 +13,8 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
 > - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
 > - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
+>
+> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte.
 
 ## Struttura
 
@@ -52,13 +54,20 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 pip install -e . --no-deps
 ```
 
-Con [uv](https://docs.astral.sh/uv/) gli stessi comandi diventano `uv pip install ...`.
+Con [uv](https://docs.astral.sh/uv/) gli stessi comandi diventano `uv pip install ...`. Per la versione solo CPU serve anche `--index-strategy unsafe-best-match`: senza, uv cerca ogni pacchetto solo nel primo indice che lo contiene, e sull'indice di PyTorch non trova le versioni fissate di alcune dipendenze (per esempio `certifi`):
+
+```bash
+uv pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+uv pip install -e . --no-deps
+```
 
 ## Test
 
 ```bash
 pytest
 ```
+
+Con pesi e dataset presenti passano tutti i 482 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (468 passati e 14 saltati).
 
 ## Documentazione del codice
 
@@ -184,7 +193,7 @@ python scripts/scarica_pesi.py
 | ExDark: annotazioni `ExDark_groundtruth.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark_Annno/`) | [Google Drive](https://drive.google.com/file/d/1P3iO3UYn7KoBi5jiUkogJq96N6maZS1i/view) | `37e535b71d2e43942f6dbaad1925dd325aff9873b83b498f823f20c375b7d35d` |
 | ExDark: suddivisioni e illuminazione `imageclasslist.txt` (in `data/exdark/`) | [GitHub, commit 8709ac6](https://raw.githubusercontent.com/cs-chan/Exclusively-Dark-Image-Dataset/8709ac68e386a70067903e932c3e8450a5eb2060/Groundtruth/imageclasslist.txt) | `57eb0a9a7f567f6edbff14d6bb7b65106c55edcde51c02515d4a43f83945a1ad` |
 
-Le schede complete (versione, licenza, link) saranno in `datasheets/`.
+Le schede complete (versione, licenza, link) sono in `datasheets/`, una per dataset e una per rete.
 
 Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.
 
@@ -203,7 +212,9 @@ python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
 - **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC nella release sono rappresentazioni astratte (licenza ACDC, punto 2.3) e citano il dataset.
 - **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
 - **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
-- **Altri dataset e pesi**: licenze da riportare nei datasheet.
+- **HomeObjects-3K**: AGPL-3.0.
+- **BDD100K**: dati ed etichette solo per uso educativo, di ricerca e non profit. I dati non sono ridistribuiti in questo repository.
+- **Pesi delle reti**: Faster R-CNN e SSDlite BSD-3-Clause (torchvision), YOLOv8n e YOLO11n AGPL-3.0 (Ultralytics). I pesi non sono nel repository: si scaricano dai link della tabella sopra.
 - **Dipendenze principali**, come dichiarato dai pacchetti installati: Ultralytics AGPL-3.0, PyTorch e torchmetrics Apache-2.0, torchvision BSD, pycocotools FreeBSD, imagecorruptions Apache. La licenza AGPL-3.0 di Ultralytics va tenuta presente nella scelta della licenza del codice.
 
 ## Problemi noti

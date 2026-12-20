@@ -7,6 +7,8 @@ name = "boss-bench"
 version = "0.1.0"
 description = "Banco di prova riproducibile del degrado delle reti di rilevamento di oggetti con condizioni avverse (progetto SAPD, gruppo 11)."
 readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 # Verificato con Python 3.14.7, l'ultima versione stabile al 17/12/2026.
 requires-python = ">=3.14"
 authors = [{ name = "Gruppo BOSS (SAPD, gruppo 11)" }]

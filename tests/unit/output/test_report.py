@@ -58,6 +58,14 @@ def test_generate_usa_i_file_delle_metriche_se_manca_il_completo(tmp_path):
     assert "{../../results/report/finti/curva_yolov8n_mAP_50.png}" in tex
 
 
+def test_report_con_fine_riga_lf_su_ogni_sistema(tmp_path):
+    """Markdown e LaTeX escono con fine riga LF anche su Windows, così gli hash coincidono (RNF1, RNF7)."""
+    record = scrivi_serie(tmp_path)
+    ReportGenerator(tmp_path).generate(record, tmp_path / "results", tmp_path / "results" / "report")
+    for nome in ("report.md", "report.tex"):
+        assert b"\r" not in (tmp_path / "results/report/finti" / nome).read_bytes()
+
+
 def test_comando_report_dal_registro(tmp_path):
     record = scrivi_serie(tmp_path)
     (tmp_path / "configs").mkdir()

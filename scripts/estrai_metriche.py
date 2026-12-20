@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         "file": voci,
     }
     (risultati / "archivio.json").write_text(
-        json.dumps(archivio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(archivio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     return archivio
 

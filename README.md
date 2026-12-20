@@ -193,6 +193,12 @@ python scripts/scarica_pesi.py
 | ExDark: annotazioni `ExDark_groundtruth.zip` (da estrarre in `data/exdark/` senza `__MACOSX/`, cartella `ExDark_Annno/`) | [Google Drive](https://drive.google.com/file/d/1P3iO3UYn7KoBi5jiUkogJq96N6maZS1i/view) | `37e535b71d2e43942f6dbaad1925dd325aff9873b83b498f823f20c375b7d35d` |
 | ExDark: suddivisioni e illuminazione `imageclasslist.txt` (in `data/exdark/`) | [GitHub, commit 8709ac6](https://raw.githubusercontent.com/cs-chan/Exclusively-Dark-Image-Dataset/8709ac68e386a70067903e932c3e8450a5eb2060/Groundtruth/imageclasslist.txt) | `57eb0a9a7f567f6edbff14d6bb7b65106c55edcde51c02515d4a43f83945a1ad` |
 
+L'archivio di HomeObjects-3K non ha una cartella in cima: va estratto dentro una cartella nuova, per esempio con
+
+```bash
+unzip homeobjects-3K.zip -d data/homeobjects-3K
+```
+
 Le schede complete (versione, licenza, link) sono in `datasheets/`, una per dataset e una per rete.
 
 Per BDD100K il file `bdd100k_det_20_labels.zip` del server contiene 2000 immagini e nessuna etichetta (verificato il 17/12/2026): il banco usa le etichette del 2018 in `bdd100k_labels.zip`.

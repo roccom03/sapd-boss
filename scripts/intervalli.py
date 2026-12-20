@@ -419,7 +419,7 @@ def intervalli_confronti(
 def scrivi(percorso: Path, righe: list[dict[str, Any]]) -> None:
     """Scrive i record in JSON Lines, uno per riga."""
     percorso.parent.mkdir(parents=True, exist_ok=True)
-    with percorso.open("w", encoding="utf-8") as f:
+    with percorso.open("w", encoding="utf-8", newline="\n") as f:
         for riga in righe:
             f.write(json.dumps(riga, ensure_ascii=False) + "\n")
 

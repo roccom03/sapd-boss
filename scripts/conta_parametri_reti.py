@@ -77,7 +77,7 @@ def main() -> None:
         "reti": reti(),
     }
     USCITA.parent.mkdir(parents=True, exist_ok=True)
-    USCITA.write_text(json.dumps(risultato, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    USCITA.write_text(json.dumps(risultato, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Scritto {USCITA}")
 
 

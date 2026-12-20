@@ -156,7 +156,7 @@ class MarkdownReportBuilder(ReportBuilder):
     def get_report(self) -> RobustnessReport:  # noqa: D102
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / "report.md"
-        path.write_text("\n".join(self.lines), encoding="utf-8")
+        path.write_text("\n".join(self.lines), encoding="utf-8", newline="\n")
         return RobustnessReport(path, [path, *self.figures], sorted(set(self.sources)))
 
 
@@ -220,7 +220,7 @@ class LatexReportBuilder(ReportBuilder):
     def get_report(self) -> RobustnessReport:  # noqa: D102
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / "report.tex"
-        path.write_text("\n".join(self.lines), encoding="utf-8")
+        path.write_text("\n".join(self.lines), encoding="utf-8", newline="\n")
         return RobustnessReport(path, [path, *self.figures], sorted(set(self.sources)))
 
 

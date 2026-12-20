@@ -267,7 +267,7 @@ def main(argv: list[str] | None = None) -> list[Path]:
     scritti = []
     for nome, testo in tabelle.items():
         percorso = args.uscita / nome
-        percorso.write_text(testo, encoding="utf-8")
+        percorso.write_text(testo, encoding="utf-8", newline="\n")
         scritti.append(percorso)
     return scritti
 

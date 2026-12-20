@@ -1,6 +1,7 @@
 """Test di Pipeline, RunExperiment, BatchRunner, RunLog, ConfigLoader e CLI."""
 
 import json
+import subprocess
 
 import numpy as np
 import pytest
@@ -193,6 +194,7 @@ def test_run_log_e_batch_runner(tmp_path):
     righe = [json.loads(r) for r in (tmp_path / "log" / "run_log.jsonl").read_text().splitlines()]
     assert [r["run_id"] for r in righe] == ["a", "b"]
     assert [r.run_id for r in log.records] == ["a", "b"]
+    assert b"\r" not in (tmp_path / "log" / "run_log.jsonl").read_bytes()  # LF anche su Windows (RNF7)
     assert [c.nome for c in runner.queue] == ["c"]
 
 
@@ -224,6 +226,25 @@ def test_cli_errori_espliciti(tmp_path, capsys):
 
 
 # --- Ambiente ----------------------------------------------------------------------------
+
+
+def test_commit_sporco_solo_per_modifiche_fuori_da_results(tmp_path):
+    """Il registro aggiornato in ``results/`` non marca il commit come "-dirty"; il codice sì (RNF6)."""
+    git = lambda *args: subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+    git("init", "-q")
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results/run_log.jsonl").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "codice.py").write_text("x = 1\n", encoding="utf-8")
+    git("add", ".")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "inizio")
+    pulito = git_commit(tmp_path)
+    assert len(pulito) == 40
+    with (tmp_path / "results/run_log.jsonl").open("a", encoding="utf-8") as file:
+        file.write("{}\n")
+    assert git_commit(tmp_path) == pulito
+    assert git_commit(tmp_path / "results") == pulito
+    (tmp_path / "codice.py").write_text("x = 2\n", encoding="utf-8")
+    assert git_commit(tmp_path / "results") == pulito + "-dirty"
 
 
 def test_ambiente(tmp_path):

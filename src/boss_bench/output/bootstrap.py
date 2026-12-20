@@ -8,7 +8,7 @@ Ricalcolare la mAP con TorchMetrics a ogni ricampionamento costa circa un second
 l'abbinamento COCO a IoU 0,50 si fa una volta sola per immagine (:func:`match_image`), perché
 nella valutazione COCO ogni immagine si abbina da sola; un ricampionamento rimette insieme gli
 abbinamenti e calcola l'AP a 101 punti come ``pycocotools`` (:func:`ap50`). Un test controlla
-che sull'insieme originale il valore coincida con quello di :class:`~boss_bench.domain.metrics.MAP50`.
+che sull'insieme originale il valore coincida con quello di :class:`~boss_bench.domain.metrics.MapAt50`.
 
 Esempio::
 
@@ -34,6 +34,14 @@ MAX_DETECTIONS = 100
 
 RECALL_POINTS = np.linspace(0.0, 1.0, 101)
 """Punti di richiamo dell'AP interpolata COCO."""
+
+
+class UndefinedStatistic(ValueError):
+    """La statistica non è definita su un insieme di immagini (per esempio nessun oggetto annotato).
+
+    :func:`bootstrap` scarta e conta in :attr:`Interval.undefined` solo i ricampionamenti che
+    sollevano questa eccezione: un ``ValueError`` di altra origine interrompe il calcolo.
+    """
 
 
 @dataclass(frozen=True)
@@ -148,7 +156,7 @@ def ap50(images: Sequence[ImageMatches]) -> float:
         La mAP@.50.
 
     Raises:
-        ValueError: Se non c'è alcun oggetto annotato: la mAP non è definita.
+        UndefinedStatistic: Se non c'è alcun oggetto annotato: la mAP non è definita.
     """
     totals: dict[str, int] = {}
     for image in images:
@@ -156,7 +164,7 @@ def ap50(images: Sequence[ImageMatches]) -> float:
             totals[label] = totals.get(label, 0) + n
     classes = sorted(label for label, n in totals.items() if n > 0)
     if not classes:
-        raise ValueError("nessun oggetto annotato: la mAP@.50 non è definita")
+        raise UndefinedStatistic("nessun oggetto annotato: la mAP@.50 non è definita")
     empty = np.zeros(0)
     aps = []
     for label in classes:
@@ -186,8 +194,8 @@ def bootstrap(
     """Intervallo bootstrap percentile di una statistica calcolata su insiemi di immagini.
 
     Ogni insieme si ricampiona con ripetizione, in modo indipendente dagli altri. Un
-    ricampionamento su cui la statistica solleva ``ValueError`` (per esempio nessun oggetto
-    annotato) è contato in ``undefined`` e non entra nei percentili.
+    ricampionamento su cui la statistica solleva :class:`UndefinedStatistic` (per esempio
+    nessun oggetto annotato) è contato in ``undefined`` e non entra nei percentili.
 
     Args:
         statistic: Riceve, per ogni insieme, gli indici delle immagini (con ripetizioni) e
@@ -201,8 +209,9 @@ def bootstrap(
         L'intervallo.
 
     Raises:
-        ValueError: Se la statistica non è definita sugli insiemi originali o su nessun
-            ricampionamento, o se i parametri non sono validi.
+        UndefinedStatistic: Se la statistica non è definita sugli insiemi originali o su
+            nessun ricampionamento.
+        ValueError: Se i parametri non sono validi.
     """
     if not sizes or min(sizes) <= 0 or resamples <= 0 or not 0 < level < 1:
         raise ValueError(f"parametri non validi: sizes={list(sizes)}, resamples={resamples}, level={level}")
@@ -213,10 +222,10 @@ def bootstrap(
         draw = [rng.integers(0, n, n) for n in sizes]
         try:
             values.append(statistic(*draw))
-        except ValueError:
+        except UndefinedStatistic:
             continue  # contato in Interval.undefined e scritto nei risultati
     if not values:
-        raise ValueError("la statistica non è definita su nessun ricampionamento")
+        raise UndefinedStatistic("la statistica non è definita su nessun ricampionamento")
     alpha = (1 - level) / 2
     low, high = np.quantile(values, [alpha, 1 - alpha])
     return Interval(value, float(low), float(high), level, len(values), resamples - len(values))
@@ -261,7 +270,7 @@ def paired_drop_interval(
     def drop(idx: np.ndarray) -> float:
         reference = ap50([clean[ids[i]] for i in idx])
         if reference == 0:
-            raise ValueError("mAP@.50 di riferimento nulla: il calo relativo non è definito")
+            raise UndefinedStatistic("mAP@.50 di riferimento nulla: il calo relativo non è definito")
         return (reference - ap50([perturbed[ids[i]] for i in idx])) / reference
 
     return bootstrap(drop, [len(ids)], **options)

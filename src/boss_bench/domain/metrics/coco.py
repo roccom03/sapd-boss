@@ -1,7 +1,7 @@
 """Metriche COCO calcolate con TorchMetrics (``MeanAveragePrecision``, backend pycocotools).
 
-Protocollo comune: riquadri ``xyxy`` in pixel, al più 100 rilevamenti per immagine (come
-nella valutazione COCO), dimensioni degli oggetti secondo COCO (piccoli sotto 32² pixel,
+Protocollo comune: riquadri ``xyxy`` in pixel, al più 100 rilevamenti per immagine e per
+classe (il limite ``maxDets`` di pycocotools), dimensioni degli oggetti secondo COCO (piccoli sotto 32² pixel,
 medi fino a 96², grandi oltre). Le etichette testuali sono convertite in interi con lo stesso
 dizionario per predizioni e verità di riferimento.
 """
@@ -119,7 +119,7 @@ class RecallBySize(Metric):
     """Richiamo medio per dimensione degli oggetti (``mar_small``/``mar_medium``/``mar_large``).
 
     È il richiamo medio COCO: mediato sulle soglie di IoU da 0,50 a 0,95 e sulle classi, con
-    al più 100 rilevamenti per immagine. Se non ci sono oggetti di quella dimensione la
+    al più 100 rilevamenti per immagine e per classe. Se non ci sono oggetti di quella dimensione la
     metrica non è definita e :meth:`compute` solleva ``ValueError``.
 
     Args:

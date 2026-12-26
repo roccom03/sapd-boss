@@ -90,6 +90,22 @@ class DatasetAdapter(ABC):
         common = (self.class_map.to_common(source, label) for label in self.class_map.labels(source))
         return frozenset(label for label in common if label is not None)
 
+    def crowd_regions(self) -> dict[str, list[Detection]]:
+        """Regioni "folla" del dataset: gruppi di oggetti annotati insieme, senza istanze separate.
+
+        Nella valutazione COCO un rilevamento che non trova un oggetto e cade in una di queste
+        regioni (intersezione su area del rilevamento almeno 0,50) è ignorato invece di contare
+        come falso positivo. Il banco non le usa nelle metriche (formato ``boss.perception/0.1``
+        senza un campo per segnalarle): servono a misurare l'effetto di questa scelta
+        (``scripts/regioni_folla.py``). Gli adattatori dei dataset che le annotano ridefiniscono
+        il metodo; qui non ce ne sono.
+
+        Returns:
+            Da ``image_id`` alle regioni dell'immagine, con etichetta comune; le immagini senza
+            regioni possono mancare.
+        """
+        return {}
+
     @abstractmethod
     def samples(self) -> Iterator[Sample]:
         """Restituisce i campioni del dataset, sempre nello stesso ordine.

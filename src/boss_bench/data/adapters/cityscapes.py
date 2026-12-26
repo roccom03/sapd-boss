@@ -7,10 +7,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 from boss_bench.data.adapters.base import DatasetAdapter, load_image
 from boss_bench.data.class_map import ClassMap
-from boss_bench.schema import Sample
+from boss_bench.schema import Detection, Sample
 
 #: Classi di Cityscapes con istanze separate: id della classe -> nome (``labels.py`` di
 #: cityscapesScripts, verificato sui poligoni dello split di validazione).
@@ -63,6 +64,36 @@ def boxes_from_instance_ids(instance_ids: np.ndarray) -> list[tuple[tuple[float,
         cols = np.flatnonzero((instance_ids == value).any(axis=0))
         box = (float(cols[0]), float(rows[0]), float(cols[-1] + 1), float(rows[-1] + 1))
         boxes.append((box, INSTANCE_CLASSES[class_id]))
+    return boxes
+
+
+def group_boxes_from_instance_ids(instance_ids: np.ndarray) -> list[tuple[tuple[float, float, float, float], str]]:
+    """Ricava i riquadri delle regioni di gruppo (per esempio ``cargroup``) da una mappa ``instanceIds``.
+
+    Un pixel con il solo id di una classe con istanze (``24`` per ``person``, ``26`` per
+    ``car`` e così via, sotto 1000) appartiene a un gruppo di oggetti annotati insieme. Ogni
+    regione connessa (8-connessione) di una classe dà un riquadro, con la stessa convenzione di
+    :func:`boxes_from_instance_ids`.
+
+    Args:
+        instance_ids: Mappa intera ``(H, W)``.
+
+    Returns:
+        Coppie ``(box, nome della classe Cityscapes)``, in ordine di classe e di regione.
+
+    Raises:
+        ValueError: Se la mappa non è bidimensionale.
+    """
+    if instance_ids.ndim != 2:
+        raise ValueError(f"mappa instanceIds attesa (H, W), trovata {instance_ids.shape}")
+    boxes = []
+    for class_id, name in INSTANCE_CLASSES.items():
+        mask = instance_ids == class_id
+        if not mask.any():
+            continue
+        labels, _ = ndimage.label(mask, structure=np.ones((3, 3), dtype=int))
+        for rows, cols in ndimage.find_objects(labels):
+            boxes.append(((float(cols.start), float(rows.start), float(cols.stop), float(rows.stop)), name))
     return boxes
 
 
@@ -134,6 +165,31 @@ class CityscapesFormatAdapter(DatasetAdapter):
     def _base_name(self, image_path: Path) -> str:
         return image_path.name[: -len(f"_{self.image_suffix}.png")]
 
+    def _gt_path(self, image_path: Path) -> Path:
+        return self.gt_dir / image_path.parent.name / f"{self._base_name(image_path)}{GT_SUFFIX}"
+
+    def crowd_regions(self) -> dict[str, list[Detection]]:
+        """Regioni di gruppo delle immagini (vedi :func:`group_boxes_from_instance_ids`).
+
+        Returns:
+            Da nome base dell'immagine alle regioni con etichetta comune; le immagini senza
+            gruppi mancano.
+
+        Raises:
+            FileNotFoundError: Se manca l'annotazione di un'immagine.
+            UnmappedClassError: Se una classe non è nella tabella delle classi.
+        """
+        regions = {}
+        for image_path in self._images:
+            gt_path = self._gt_path(image_path)
+            if not gt_path.is_file():
+                raise FileNotFoundError(f"annotazione non trovata: {gt_path}")
+            with Image.open(gt_path) as gt:
+                found = self.ground_truth(group_boxes_from_instance_ids(np.array(gt)))
+            if found:
+                regions[self._base_name(image_path)] = found
+        return regions
+
     def samples(self) -> Iterator[Sample]:
         """Restituisce i campioni in ordine di città e nome.
 
@@ -148,7 +204,7 @@ class CityscapesFormatAdapter(DatasetAdapter):
         """
         for image_path in self._images:
             base = self._base_name(image_path)
-            gt_path = self.gt_dir / image_path.parent.name / f"{base}{GT_SUFFIX}"
+            gt_path = self._gt_path(image_path)
             if not gt_path.is_file():
                 raise FileNotFoundError(f"annotazione non trovata: {gt_path}")
             image = load_image(image_path)

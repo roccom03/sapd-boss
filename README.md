@@ -67,7 +67,7 @@ uv pip install -e . --no-deps
 pytest
 ```
 
-Con pesi e dataset presenti passano tutti i 488 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (474 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (473 passati e 15 saltati).
+Con pesi e dataset presenti passano tutti i 497 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (483 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (482 passati e 15 saltati).
 
 ## Documentazione del codice
 
@@ -154,6 +154,16 @@ python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../s
 Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`. Con `--serie` i confronti vanno in `confronti_<serie>.jsonl`.
 
 In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata, COCO perturbata e le combinazioni su HomeObjects-3K: tutte le serie del piano. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). COCO perturbata è la più lenta (80 classi, 36 condizioni per rete): circa 2 ore e mezza per rete su CPU, che si possono eseguire in parallelo passando a ogni processo un registro con la sola esecuzione di quella rete (`--registro`), perché ogni intervallo riparte dallo stesso seme.
+
+### Regioni folla
+
+Cityscapes (e Foggy Cityscapes), ACDC e COCO annotano alcuni gruppi di oggetti come un'unica regione (`cargroup`, `iscrowd`). Il formato `boss.perception/0.1` non ha un campo per queste regioni, quindi il banco le scarta e un rilevamento che ci cade dentro conta come falso positivo, mentre `COCOeval` lo ignora. Lo script misura quanto cambia:
+
+```bash
+python scripts/regioni_folla.py --root . --archivio ../sapd-boss-risultati
+```
+
+Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; sul PC di Rocco ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non cambia (capitolo Validazione della relazione).
 
 ## Dataset e pesi
 

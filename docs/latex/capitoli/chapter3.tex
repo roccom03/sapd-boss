@@ -96,8 +96,14 @@ Il file dei risultati tiene comunque tutti i rilevamenti, così un'analisi diver
 
 Alcuni casi particolari sono trattati come nella valutazione ufficiale o resi espliciti:
 \begin{itemize}
-  \item \textbf{COCO}: le annotazioni \texttt{iscrowd} si scartano e le immagini senza
-    annotazioni restano, come in \texttt{COCOeval}~\cite{cocoeval}.
+  \item \textbf{Regioni folla}: COCO e ACDC segnano con \texttt{iscrowd} i gruppi di oggetti
+    annotati insieme; Cityscapes, e quindi Foggy Cityscapes, li segna come regioni di gruppo
+    senza istanze separate (per esempio \texttt{cargroup}). Il formato
+    \texttt{boss.perception/0.1} non ha un campo per queste regioni, quindi il banco le scarta
+    dalla verità di riferimento e un rilevamento che cade in una di esse conta come falso
+    positivo, mentre \texttt{COCOeval}~\cite{cocoeval} lo ignora. È un limite noto del banco:
+    il suo effetto è misurato nel capitolo~\ref{chap:validazione} e non cambia le conclusioni.
+  \item \textbf{COCO}: le immagini senza annotazioni restano, come in \texttt{COCOeval}.
   \item \textbf{ExDark}: si usa la divisione di test del paper; i riquadri che escono
     dall'immagine si tagliano al bordo e l'immagine con il file di annotazione vuoto si scarta,
     perché un file vuoto indica un'annotazione mancante, non un'immagine senza oggetti.

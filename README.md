@@ -70,7 +70,7 @@ pytest
 
 Con pesi e dataset presenti passano tutti i 497 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (483 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (482 passati e 15 saltati).
 
-I test vanno eseguiti in un clone Git: ogni esecuzione registra il commit del codice (RNF6), e senza `.git` sette test e `boss-bench run` si fermano con `git rev-parse HEAD fallito`. Per il codice estratto da `Codice.zip` della consegna basta `git init && git add -A && git commit -m codice` prima dei test, oppure clonare il repository.
+I test vanno eseguiti in un clone Git: ogni esecuzione registra il commit del codice (RNF6), e senza `.git` sette test e `boss-bench run` si fermano con `git rev-parse HEAD fallito`. Per il codice estratto da `Codice.zip` della consegna basta `git init && git add -A && git -c user.name=boss -c user.email=boss@example.invalid commit -m codice` prima dei test, oppure clonare il repository.
 
 ## Documentazione del codice
 
@@ -139,7 +139,7 @@ python scripts/tabelle_conclusioni.py --root .   # capitolo Conclusioni
 python scripts/tabelle_validazione.py --root .   # capitolo Validazione, dagli intervalli
 ```
 
-Il numero di parametri delle reti citato nella relazione viene da `scripts/conta_parametri_reti.py`.
+Il numero di parametri delle reti citato nella relazione viene da `scripts/conta_parametri_reti.py`, che lo riscrive in `results/parametri_reti.json` (con `--uscita` scrive altrove).
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 
@@ -153,7 +153,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (anch'esso validato) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale e citando i dataset; per ACDC lo permette in modo esplicito il punto 2.3 della licenza (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
 
 ### Intervalli di confidenza
 
@@ -237,7 +237,7 @@ python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
 ## Licenze
 
 - **Codice del progetto**: GNU Affero General Public License v3.0 (AGPL-3.0), testo completo in [`LICENSE`](LICENSE). È la licenza di Ultralytics, di cui il banco usa YOLOv8n e YOLO11n, e di HomeObjects-3K: con un'altra licenza il programma distribuito nel suo insieme resterebbe comunque soggetto all'AGPL. Chi modifica il banco e lo mette a disposizione di altri, anche come servizio in rete, deve renderne disponibile il codice con la stessa licenza.
-- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC, Cityscapes e Foggy Cityscapes nella release sono rappresentazioni astratte (per ACDC, licenza punto 2.3) e citano i dataset.
+- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC, Cityscapes e Foggy Cityscapes nella release sono rappresentazioni astratte (per ACDC, licenza punto 2.3, che chiede di citare il dataset).
 - **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
 - **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **HomeObjects-3K**: AGPL-3.0.

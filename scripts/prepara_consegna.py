@@ -151,7 +151,9 @@ def testo_repository(commit: str, data: str) -> str:
         "Per rigenerare i numeri della relazione: boss-bench reproduce (vedi README).\n"
         "Codice.zip non è un clone Git: test ed esperimenti registrano il commit del codice,\n"
         "quindi prima di eseguirli clonare il repository oppure, nella cartella estratta,\n"
-        "eseguire git init && git add -A && git commit -m codice (README, sezione Test).\n"
+        "eseguire git init && git add -A e poi\n"
+        "git -c user.name=boss -c user.email=boss@example.invalid commit -m codice\n"
+        "(README, sezione Test).\n"
     )
 
 

@@ -18,6 +18,11 @@ Per i confronti appaiati (le condizioni perturbate rispetto alla pulita della st
 esecuzione e le coppie di dataset ``paired`` di ``configs/intervalli.yaml``) scrive il calo
 relativo ``(rif - conf) / rif`` nei due modi. L'ultima riga riassume gli scarti massimi.
 
+Le immagini si visitano nell'ordine dei campioni del dataset, lo stesso di
+``scripts/intervalli.py``: con punteggi a pari merito l'ordine cambia l'accumulo della
+precisione, quindi solo così ``map50`` coincide esattamente con il valore degli intervalli.
+Le esecuzioni nelle cartelle ``prova-*`` (prove di sviluppo, fuori dalle serie) si saltano.
+
 Uscita: ``results/regioni_folla.jsonl``. Un file, un'immagine o un dataset mancante fermano lo
 script con un errore.
 
@@ -61,7 +66,8 @@ def ap50_coco(rilevamenti: Immagini, verita: Immagini, folla: Immagini) -> float
 
     Args:
         rilevamenti: Rilevamenti per immagine, solo delle classi annotate.
-        verita: Oggetti annotati per immagine; definisce l'insieme delle immagini.
+        verita: Oggetti annotati per immagine; definisce l'insieme delle immagini e, con
+            l'ordine delle chiavi, l'ordine di valutazione.
         folla: Regioni folla per immagine, passate con ``iscrowd = 1``; vuoto per valutare
             come il banco.
 
@@ -74,11 +80,11 @@ def ap50_coco(rilevamenti: Immagini, verita: Immagini, folla: Immagini) -> float
     estranee = (rilevamenti.keys() | folla.keys()) - verita.keys()
     if estranee:
         raise ValueError(f"immagini non nel dataset: {sorted(estranee)[:3]}")
-    classi = sorted({g.label for v in verita.values() for g in v} | {g.label for v in folla.values() for g in v})
+    classi = sorted({g.label for v in (*verita.values(), *folla.values()) for g in v})
     if not any(verita.values()):
         raise ValueError("nessun oggetto annotato: la mAP@.50 non è definita")
     id_classe = {c: i + 1 for i, c in enumerate(classi)}
-    id_immagine = {nome: i + 1 for i, nome in enumerate(sorted(verita))}
+    id_immagine = {nome: i + 1 for i, nome in enumerate(verita)}
 
     def xywh(box: tuple[float, ...]) -> list[float]:
         return [box[0], box[1], box[2] - box[0], box[3] - box[1]]
@@ -102,7 +108,7 @@ def ap50_coco(rilevamenti: Immagini, verita: Immagini, folla: Immagini) -> float
         gt.createIndex()
     predetti = [
         {"image_id": id_immagine[nome], "category_id": id_classe[d.label], "bbox": xywh(d.box), "score": d.score}
-        for nome, dets in rilevamenti.items() for d in dets if d.label in id_classe
+        for nome in verita for d in rilevamenti.get(nome, []) if d.label in id_classe
     ]
     if not predetti:
         return 0.0
@@ -119,7 +125,9 @@ def ap50_coco(rilevamenti: Immagini, verita: Immagini, folla: Immagini) -> float
     return float(precisione[precisione > -1].mean())
 
 
-def leggi_condizioni(righe: Iterable[str], verita: Immagini, annotate: frozenset[str], origine: str) -> dict[str, Immagini]:
+def leggi_condizioni(
+    righe: Iterable[str], verita: Immagini, annotate: frozenset[str], origine: str
+) -> dict[str, Immagini]:
     """Raggruppa i rilevamenti del file completo per condizione e immagine.
 
     Args:
@@ -151,19 +159,30 @@ def leggi_condizioni(righe: Iterable[str], verita: Immagini, annotate: frozenset
         raise ValueError(f"{origine}: nessun rilevamento nel file")
     for condizione, immagini in condizioni.items():
         if immagini.keys() != verita.keys():
-            raise ValueError(f"{origine}: la condizione {condizione} ha {len(immagini)} immagini, il dataset {len(verita)}")
+            raise ValueError(
+                f"{origine}: la condizione {condizione} ha {len(immagini)} immagini, il dataset {len(verita)}"
+            )
     return condizioni
 
 
 def valuta(rilevamenti: Immagini, verita: Immagini, folla: Immagini, origine: str) -> tuple[float, float]:
     """mAP@.50 come il banco e con le regioni folla ignorate, con il controllo su :func:`ap50`.
 
+    Args:
+        rilevamenti: Rilevamenti per immagine di una condizione.
+        verita: Oggetti annotati per immagine, nell'ordine dei campioni.
+        folla: Regioni folla per immagine.
+        origine: File e condizione, per i messaggi d'errore.
+
+    Returns:
+        La coppia ``(map50, map50_folla_ignorata)``.
+
     Raises:
         ValueError: Se la mAP@.50 di ``pycocotools`` senza regioni folla non coincide con
             quella del bootstrap.
     """
     base = ap50_coco(rilevamenti, verita, {})
-    controllo = ap50([match_image(rilevamenti[n], verita[n]) for n in sorted(verita)])
+    controllo = ap50([match_image(rilevamenti[n], verita[n]) for n in verita])
     if abs(base - controllo) > TOLLERANZA:
         raise ValueError(f"{origine}: mAP@.50 di pycocotools {base} diversa da ap50 {controllo}")
     return base, ap50_coco(rilevamenti, verita, folla)
@@ -171,6 +190,13 @@ def valuta(rilevamenti: Immagini, verita: Immagini, folla: Immagini, origine: st
 
 def calo(riferimento: float, valore: float) -> float:
     """Calo relativo ``(riferimento - valore) / riferimento``.
+
+    Args:
+        riferimento: mAP@.50 di riferimento.
+        valore: mAP@.50 da confrontare.
+
+    Returns:
+        Il calo relativo, negativo se il valore supera il riferimento.
 
     Raises:
         ValueError: Se il riferimento è nullo.
@@ -181,8 +207,18 @@ def calo(riferimento: float, valore: float) -> float:
 
 
 def riga_confronto(rete: str, rif: dict[str, Any], conf: dict[str, Any]) -> dict[str, Any]:
-    """Confronto appaiato tra due valori dello stesso file o di due dataset appaiati."""
-    a, b = calo(rif["map50"], conf["map50"]), calo(rif["map50_folla_ignorata"], conf["map50_folla_ignorata"])
+    """Confronto appaiato tra due valori dello stesso file o di due dataset appaiati.
+
+    Args:
+        rete: Nome della rete.
+        rif: Riga ``valore`` di riferimento.
+        conf: Riga ``valore`` da confrontare.
+
+    Returns:
+        La riga ``confronto`` con i due cali relativi e la loro differenza in punti.
+    """
+    a = calo(rif["map50"], conf["map50"])
+    b = calo(rif["map50_folla_ignorata"], conf["map50_folla_ignorata"])
     return {
         "tipo": "confronto", "rete": rete,
         "riferimento": {"dataset": rif["dataset"], "condizione": rif["condizione"]},
@@ -195,6 +231,12 @@ def riga_confronto(rete: str, rif: dict[str, Any], conf: dict[str, Any]) -> dict
 def sintesi(righe: list[dict[str, Any]]) -> dict[str, Any]:
     """Riga finale con gli scarti massimi, in valore assoluto.
 
+    Args:
+        righe: Righe ``valore`` e ``confronto`` già calcolate.
+
+    Returns:
+        La riga ``sintesi``.
+
     Raises:
         ValueError: Se mancano valori o confronti.
     """
@@ -206,14 +248,25 @@ def sintesi(righe: list[dict[str, Any]]) -> dict[str, Any]:
     c = max(confronti, key=lambda r: abs(r["differenza_punti"]))
     return {
         "tipo": "sintesi", "valori": len(valori), "confronti": len(confronti),
-        "massima_differenza_map50": {k: v[k] for k in ("rete", "dataset", "condizione", "map50", "map50_folla_ignorata", "differenza")},
-        "massima_differenza_calo_punti": {k: c[k] for k in ("rete", "riferimento", "confronto", "calo", "calo_folla_ignorata", "differenza_punti")},
+        "massima_differenza_map50": {
+            k: v[k] for k in ("rete", "dataset", "condizione", "map50", "map50_folla_ignorata", "differenza")
+        },
+        "massima_differenza_calo_punti": {
+            k: c[k] for k in ("rete", "riferimento", "confronto", "calo", "calo_folla_ignorata", "differenza_punti")
+        },
         "differenza_media_map50": float(np.mean([r["differenza"] for r in valori])),
     }
 
 
 def main(argv: list[str] | None = None) -> Path:
-    """Punto d'ingresso da riga di comando; restituisce il file scritto."""
+    """Punto d'ingresso da riga di comando.
+
+    Args:
+        argv: Argomenti della riga di comando; ``None`` per quelli del processo.
+
+    Returns:
+        Il percorso del file scritto.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--root", type=Path, default=Path("."), help="radice del repository")
     parser.add_argument("--registro", type=Path, default=Path("results/run_log.jsonl"))

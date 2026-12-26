@@ -163,7 +163,7 @@ Cityscapes (e Foggy Cityscapes), ACDC e COCO annotano alcuni gruppi di oggetti c
 python scripts/regioni_folla.py --root . --archivio ../sapd-boss-risultati
 ```
 
-Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; sul PC di Rocco ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,010, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non cambia (capitolo Validazione della relazione).
+Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; sul PC di Rocco ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non cambia (capitolo Validazione della relazione).
 
 ## Dataset e pesi
 

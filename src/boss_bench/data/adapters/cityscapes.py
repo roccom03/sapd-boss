@@ -177,6 +177,7 @@ class CityscapesFormatAdapter(DatasetAdapter):
 
         Raises:
             FileNotFoundError: Se manca l'annotazione di un'immagine.
+            UnmappedClassError: Se una classe non è nella tabella delle classi.
         """
         regions = {}
         for image_path in self._images:

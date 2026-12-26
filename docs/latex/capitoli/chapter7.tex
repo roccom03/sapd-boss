@@ -175,6 +175,43 @@ segue il calo misurato e quanto la simulazione è incerta.
   \item \textbf{Neve}: priorità bassa, perché il calo misurato è trascurabile.
 \end{enumerate}
 
+Le perturbazioni sintetiche non dicono quanto peggiora una rete nel mondo reale, ma indicano
+quali fattori vanno misurati anche sul campo e quali dati reali servono per calibrarle: tre
+voci si aggiungono alla specifica, due ne confermano le priorità. I numeri sono quelli delle
+tabelle~\ref{tab:concl-sintetiche} e~\ref{tab:val-sintetiche}, all'intensità 5 salvo dove
+indicato.
+\begin{itemize}
+  \item \textbf{Sfocatura da movimento.} BOSS si porta addosso mentre si cammina, quindi la
+    sfocatura fa parte dell'uso normale, e nessun dataset reale del banco la contiene in modo
+    controllato. È anche quella che separa di più le reti: alle due YOLO costa
+    il 38--43\% su HomeObjects-3K e l'84--85\% su COCO, contro il 19--28\% e il 53--57\% di
+    Faster R-CNN e SSDlite. Servono sequenze riprese camminando con la camera indossata, a
+    velocità diverse, con il tempo di posa e, se possibile, i dati dell'accelerometro, per
+    sapere a quale intensità della scala sintetica corrisponde la sfocatura reale.
+  \item \textbf{Compressione delle immagini.} Anche qui le due YOLO perdono di più: il 36--44\%
+    su HomeObjects-3K e l'82--83\% su COCO, contro il 21--24\% e il 38--40\% delle altre reti.
+    Servono le immagini registrate con la compressione del dispositivo (formato e qualità, o
+    bitrate del flusso video), insieme a una copia non compressa delle stesse scene. Con la
+    sfocatura, è il dato che decide tra una YOLO, più precisa sulle immagini pulite, e una rete
+    di torchvision, più robusta.
+  \item \textbf{Rumore.} È la perturbazione più dannosa (73--95\% su HomeObjects-3K, 85--99\% su
+    COCO) ed è anche quella con il modello meno realistico, perché ha la stessa ampiezza a ogni
+    luminosità. Conferma la priorità della prima voce della specifica e il requisito di
+    registrare guadagno ed esposizione: senza questi dati il rumore sintetico non si può
+    calibrare.
+  \item \textbf{Combinazioni.} All'intensità 3 nebbia e buio insieme costano il 47--57\%, buio e
+    rumore insieme il 93--98\%: effetti molto maggiori di quelli delle singole perturbazioni.
+    Nel mondo reale le condizioni si sommano (notte con nebbia, notte con pioggia), quindi
+    servono anche immagini notturne con nebbia e con pioggia, appaiate alle stesse scene di
+    notte senza precipitazioni, per verificare se le combinazioni reali sommano gli effetti come
+    quelle sintetiche.
+  \item \textbf{Nebbia e controluce.} La nebbia sintetica è tra le perturbazioni più tollerate
+    (23--35\% su HomeObjects-3K, 18--30\% su COCO), in linea con Foggy Cityscapes alla densità
+    più alta (23--35\%): conferma che la nebbia reale viene dopo notte, luci forti e pioggia. Il controluce sintetico
+    costa il 28--39\% su HomeObjects-3K e il 36--47\% su COCO: insieme a ExDark sostiene la
+    seconda voce.
+\end{itemize}
+
 Per tutte le condizioni valgono gli stessi requisiti:
 \begin{itemize}
   \item annotazioni a riquadri nelle classi comuni del banco, quelle delle tabelle di

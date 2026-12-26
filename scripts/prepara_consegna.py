@@ -149,6 +149,9 @@ def testo_repository(commit: str, data: str) -> str:
         "repository per dimensione e licenza: il README spiega dove scaricarli e ne riporta\n"
         "gli hash SHA-256. I file completi dei risultati sono nelle release del repository.\n"
         "Per rigenerare i numeri della relazione: boss-bench reproduce (vedi README).\n"
+        "Codice.zip non è un clone Git: test ed esperimenti registrano il commit del codice,\n"
+        "quindi prima di eseguirli clonare il repository oppure, nella cartella estratta,\n"
+        "eseguire git init && git add -A && git commit -m codice (README, sezione Test).\n"
     )
 
 

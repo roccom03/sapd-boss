@@ -70,6 +70,8 @@ pytest
 
 Con pesi e dataset presenti passano tutti i 497 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (483 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (482 passati e 15 saltati).
 
+I test vanno eseguiti in un clone Git: ogni esecuzione registra il commit del codice (RNF6), e senza `.git` sette test e `boss-bench run` si fermano con `git rev-parse HEAD fallito`. Per il codice estratto da `Codice.zip` della consegna basta `git init && git add -A && git commit -m codice` prima dei test, oppure clonare il repository.
+
 ## Documentazione del codice
 
 La documentazione dell'API si genera con Sphinx dalle docstring (stile Google):
@@ -110,7 +112,7 @@ Il comando esegue, nell'ordine:
 1. scarica in `weights/` i pesi mancanti e verifica l'hash SHA-256 di tutti;
 2. legge gli esperimenti elencati in `configs/riproduzione.yaml` e controlla che reti e dataset siano definiti;
 3. apre ogni dataset usato e ne legge la prima immagine, così un dato mancante emerge prima delle ore di calcolo;
-4. crea una volta ogni metrica e ogni catena di perturbazioni chieste, così un nome sbagliato nel YAML ferma tutto subito;
+4. crea una volta ogni metrica e ogni catena di perturbazioni richiesta, così un nome sbagliato nel YAML ferma tutto subito;
 5. esegue gli esperimenti e registra ogni esecuzione in `results/run_log.jsonl`;
 6. genera il report in `results/report/`.
 
@@ -122,13 +124,22 @@ Opzioni utili:
 - `--device cuda`: esegue tutte le reti sulla GPU.
 - `--skip-report`: si ferma dopo gli esperimenti.
 
-Il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset), Cityscapes senza nebbia come riferimento di Foggy Cityscapes (`cityscapes_riferimento.yaml`), ExDark diviso per i dieci tipi di illuminazione (`exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`bdd100k_fattori.yaml`), ACDC a coppie avversa-riferimento (`acdc_coppie.yaml`), HomeObjects-3K con le sette perturbazioni alle cinque intensità e con le loro combinazioni (`homeobjects_perturbate.yaml`, `homeobjects_combinate.yaml`) e COCO val2017, prime 500 immagini per id, con le sette perturbazioni alle cinque intensità (`coco_perturbate.yaml`). Ogni esperimento calcola mAP@.50, mAP@[.5:.95], AP@.50 e quota di mancati sugli oggetti grandi ed ECE; tutti tranne ExDark anche il richiamo per dimensione.
+Il piano contiene i dataset reali (`configs/experiments/reali.yaml`, quattro reti su sette dataset), Cityscapes senza nebbia come riferimento di Foggy Cityscapes (`cityscapes_riferimento.yaml`), ExDark diviso per i dieci tipi di illuminazione (`exdark_luce.yaml`, senza richiamo per dimensione perché in alcuni tipi mancano gli oggetti piccoli), BDD100K con un fattore alla volta rispetto al riferimento di giorno sereno (`bdd100k_fattori.yaml`), ACDC a coppie avversa-riferimento (`acdc_coppie.yaml`), HomeObjects-3K con le sette perturbazioni alle cinque intensità e con tre combinazioni a intensità 3, pioggia, nebbia e rumore con il buio (`homeobjects_perturbate.yaml`, `homeobjects_combinate.yaml`) e COCO val2017, prime 500 immagini per id, con le sette perturbazioni alle cinque intensità (`coco_perturbate.yaml`). Ogni esperimento calcola mAP@.50, mAP@[.5:.95], AP@.50 e quota di mancati sugli oggetti grandi ed ECE; tutti tranne ExDark diviso per illuminazione (`exdark_luce.yaml`) anche il richiamo per dimensione.
 
-Per una prova veloce, per esempio nel video demo, c'è un piano ridotto: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia e buio alle intensità 1, 3 e 5. Su CPU dura circa un minuto e mezzo e scrive risultati e report in `results/demo/`, che git ignora:
+Per una prova veloce, per esempio nel video demo, c'è un piano ridotto: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia e buio alle intensità 1, 3 e 5. Su CPU dura un paio di minuti e scrive risultati e report in `results/demo/`, che git ignora:
 
 ```bash
 boss-bench reproduce configs/demo/riproduzione.yaml
 ```
+
+Il report da solo, senza rieseguire gli esperimenti, si rigenera dai file in `results/` con `boss-bench report` (stesso piano, predefinito `configs/riproduzione.yaml`). Le tabelle della relazione si rigenerano dai file in `results/` con due script, che scrivono in `docs/latex/tabelle/`:
+
+```bash
+python scripts/tabelle_conclusioni.py --root .   # capitolo Conclusioni
+python scripts/tabelle_validazione.py --root .   # capitolo Validazione, dagli intervalli
+```
+
+Il numero di parametri delle reti citato nella relazione viene da `scripts/conta_parametri_reti.py`.
 
 Le metriche considerano solo le classi che il dataset annota: una persona trovata in HomeObjects-3K, che non annota persone, resta nel file dei rilevamenti ma non conta come falso positivo.
 
@@ -140,9 +151,9 @@ I file completi di un esperimento contengono tutti i rilevamenti e su BDD100K di
 python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 ```
 
-che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (validato anche lui) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
+che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (anch'esso validato) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: la licenza di ACDC (punto 2.3) ne permette la distribuzione come rappresentazione astratta, per uso non commerciale e citando il dataset (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale e citando i dataset; per ACDC lo permette in modo esplicito il punto 2.3 della licenza (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
 
 ### Intervalli di confidenza
 
@@ -154,7 +165,7 @@ python scripts/intervalli.py --root . [--serie acdc_coppie ...] [--archivio ../s
 
 Per ogni esecuzione lo script scrive l'intervallo di mAP@.50, mAP@.50 sugli oggetti grandi e quota di oggetti grandi mancati in ogni condizione. Scrive anche il peggioramento appaiato dal riferimento pulito. I confronti tra dataset sono in `configs/intervalli.yaml`: appaiati per Cityscapes e Foggy Cityscapes e per le coppie di ACDC, indipendenti per i sottoinsiemi di BDD100K. I risultati vanno in `results/intervalli/`. I confronti tra due serie (Cityscapes e Foggy Cityscapes) richiedono di passare le due serie insieme a `--serie`. Con `--serie` i confronti vanno in `confronti_<serie>.jsonl`.
 
-In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata, COCO perturbata e le combinazioni su HomeObjects-3K: tutte le serie del piano. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). COCO perturbata è la più lenta (80 classi, 36 condizioni per rete): circa 2 ore e mezza per rete su CPU, che si possono eseguire in parallelo passando a ogni processo un registro con la sola esecuzione di quella rete (`--registro`), perché ogni intervallo riparte dallo stesso seme.
+In `results/intervalli/` ci sono gli intervalli della serie rifatta il 18/12 per ACDC, Cityscapes e Foggy Cityscapes, BDD100K, ExDark, HomeObjects-3K perturbata, COCO perturbata e le combinazioni su HomeObjects-3K: tutte le serie del piano. Ogni riga riporta anche la dimensione del campione (`campione`: immagini e, per la quota di mancati, oggetti grandi). COCO perturbata è la più lenta (80 classi, 36 condizioni per rete): circa 2 ore e mezza per rete su CPU; le reti si possono eseguire in parallelo passando a ogni processo un registro con la sola esecuzione di quella rete (`--registro`), perché ogni intervallo riparte dallo stesso seme.
 
 ### Regioni folla
 
@@ -164,7 +175,7 @@ Cityscapes (e Foggy Cityscapes), ACDC e COCO annotano alcuni gruppi di oggetti c
 python scripts/regioni_folla.py --root . --archivio ../sapd-boss-risultati
 ```
 
-Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; sul PC di Rocco ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non cambia (capitolo Validazione della relazione).
+Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; su un portatile ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non può cambiare, perché dipende solo dagli oggetti annotati (capitolo Validazione della relazione).
 
 ## Dataset e pesi
 
@@ -226,7 +237,7 @@ python scripts/prepara_consegna.py --relazione docs/latex/_build/main.pdf \
 ## Licenze
 
 - **Codice del progetto**: GNU Affero General Public License v3.0 (AGPL-3.0), testo completo in [`LICENSE`](LICENSE). È la licenza di Ultralytics, di cui il banco usa YOLOv8n e YOLO11n, e di HomeObjects-3K: con un'altra licenza il programma distribuito nel suo insieme resterebbe comunque soggetto all'AGPL. Chi modifica il banco e lo mette a disposizione di altri, anche come servizio in rete, deve renderne disponibile il codice con la stessa licenza.
-- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC nella release sono rappresentazioni astratte (licenza ACDC, punto 2.3) e citano il dataset.
+- **ACDC e Cityscapes** (da cui deriva Foggy Cityscapes): solo uso non commerciale. I dati non sono ridistribuiti in questo repository; i risultati di ACDC, Cityscapes e Foggy Cityscapes nella release sono rappresentazioni astratte (per ACDC, licenza punto 2.3) e citano i dataset.
 - **ExDark**: annotazioni e suddivisioni con gli ExDark Dataset Research Use Terms 1.0 (solo ricerca accademica non commerciale); le immagini restano dei rispettivi titolari. I dati non sono ridistribuiti in questo repository.
 - **COCO**: annotazioni CC BY 4.0; le immagini Flickr hanno ciascuna la propria licenza. I dati non sono ridistribuiti in questo repository.
 - **HomeObjects-3K**: AGPL-3.0.

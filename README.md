@@ -12,9 +12,10 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - le perturbazioni e le metriche;
 > - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
 > - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
+> - la misura dell'effetto delle regioni folla (`scripts/regioni_folla.py`);
 > - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
 >
-> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte.
+> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e tabelle identici byte per byte; nella demo rieseguita mAP@.50 e quota di mancati sono identiche e la mAP@.50 sui soli oggetti grandi differisce al più di 0,0003 (RNF7, capitolo Validazione della relazione).
 
 ## Struttura
 

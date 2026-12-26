@@ -136,8 +136,8 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
     a 640: il confronto tra reti misura la rete insieme alla sua risoluzione.
   \item \textbf{Campioni piccoli.} HomeObjects-3K ha solo 19 oggetti piccoli in validazione;
     due tipi di luce di ExDark hanno meno di 30 immagini.
-  \item \textbf{Valutazione COCO.} Si contano al più 100 rilevamenti per immagine, come nella
-    valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
+  \item \textbf{Valutazione COCO.} Si contano al più 100 rilevamenti per immagine e per classe,
+    come nella valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
   \item \textbf{Regioni folla.} I rilevamenti che cadono nei gruppi di oggetti annotati insieme
     (Cityscapes, ACDC, COCO) contano come falsi positivi, mentre la valutazione COCO li ignora.
     L'effetto è piccolo: la mAP@.50 cresce al più di 0,0104 e i cali di Foggy Cityscapes e di

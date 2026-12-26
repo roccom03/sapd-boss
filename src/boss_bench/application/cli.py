@@ -28,7 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="esegue gli esperimenti di un file YAML")
-    run.add_argument("config", type=Path, help="file YAML degli esperimenti, per esempio configs/experiments/esempio.yaml")
+    run.add_argument("config", type=Path, help="file YAML degli esperimenti, per esempio configs/experiments/esempio_exdark.yaml")
     run.add_argument("--root", type=Path, default=Path.cwd(), help="radice del repository (predefinita: cartella corrente)")
     run.add_argument("--log", type=Path, help=f"registro delle esecuzioni (predefinito: <output_dir>/{RUN_LOG_NAME})")
     again = commands.add_parser("reproduce", help="rigenera pesi, esperimenti e report con un solo comando")

@@ -58,6 +58,7 @@ from boss_bench.domain.metrics import SIZE_RANGES, MissRateLarge, box_area, matc
 from boss_bench.output.bootstrap import (
     ImageMatches,
     Interval,
+    UndefinedStatistic,
     bootstrap,
     difference_interval,
     map50_interval,
@@ -134,7 +135,7 @@ class StatisticaMancati:
     def _quota(conteggi: np.ndarray, indici: np.ndarray) -> float:
         mancati, totale = conteggi[indici].sum(axis=0)
         if totale == 0:
-            raise ValueError("nessun oggetto grande nel ricampionamento: la quota non è definita")
+            raise UndefinedStatistic("nessun oggetto grande nel ricampionamento: la quota non è definita")
         return float(mancati / totale)
 
     @staticmethod
@@ -424,6 +425,26 @@ def scrivi(percorso: Path, righe: list[dict[str, Any]]) -> None:
             f.write(json.dumps(riga, ensure_ascii=False) + "\n")
 
 
+def controlla_uscita(esecuzioni: dict[str, dict[str, Any]], uscita: Path, root: Path) -> None:
+    """Impedisce che gli intervalli di una prova ridotta sovrascrivano quelli veri.
+
+    Args:
+        esecuzioni: Da percorso dei risultati a record del registro.
+        uscita: Cartella in cui si scriverebbero gli intervalli.
+        root: Radice del repository.
+
+    Raises:
+        ValueError: Se un'esecuzione viene da ``results/prova-*`` e l'uscita è
+            ``results/intervalli``.
+    """
+    prove = sorted(p for p in esecuzioni if any(parte.startswith("prova-") for parte in Path(p).parts))
+    if prove and uscita.resolve() == (root / "results" / "intervalli").resolve():
+        raise ValueError(
+            f"{prove[0]} viene da una prova ridotta: i suoi intervalli sovrascriverebbero quelli in "
+            "results/intervalli; indicare un'altra cartella con --uscita"
+        )
+
+
 def main(argv: list[str] | None = None) -> None:
     """Punto d'ingresso da riga di comando."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -432,8 +453,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--registro", type=Path, default=Path("results/run_log.jsonl"))
     parser.add_argument("--serie", nargs="*", help="solo queste serie (cartelle di results/)")
     parser.add_argument("--archivio", type=Path, help="cartella con i file completi in gzip")
-    parser.add_argument("--uscita", type=Path, default=Path("results/intervalli"))
+    parser.add_argument(
+        "--uscita", type=Path,
+        help="cartella dei file scritti (predefinita: intervalli/ accanto al registro, cioè results/intervalli)",
+    )
     args = parser.parse_args(argv)
+    if args.uscita is None:
+        args.uscita = args.registro.parent / "intervalli"
 
     from boss_bench.application.commands import Components  # import lento: solo da riga di comando
 
@@ -442,6 +468,7 @@ def main(argv: list[str] | None = None) -> None:
     opzioni = {k: configurazione[k] for k in ("resamples", "seed", "level")}
     statistiche = {chiave: STATISTICHE[chiave]() for chiave in configurazione["statistics"]}
     esecuzioni = leggi_registro(root / args.registro)
+    controlla_uscita(esecuzioni, root / args.uscita, root)
     componenti = Components.from_directory(root)
     verita_cache: dict[tuple[str, Any], tuple[dict[str, list[Detection]], frozenset[str]]] = {}
     per_serie: dict[str, list[dict[str, Any]]] = {}

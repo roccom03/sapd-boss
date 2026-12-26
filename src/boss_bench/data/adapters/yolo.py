@@ -72,7 +72,8 @@ class YoloFormatAdapter(DatasetAdapter):
             raise ValueError(f"max_images deve essere positivo, trovato {max_images}")
         self.class_names = tuple(class_names)
         self._images = sorted(
-            p for p in self.images_dir.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES
+            (p for p in self.images_dir.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES),
+            key=lambda p: p.name,  # stesso ordine su ogni sistema: Path ordina senza maiuscole su Windows
         )
         if max_images is not None:
             self._images = self._images[:max_images]

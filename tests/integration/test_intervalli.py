@@ -149,3 +149,12 @@ def test_confronti_tra_dataset():
                ("rete", "conf"): ({"miss_rate_large": {"clean": {"a": (1, 1)}}}, esecuzione)}
     with pytest.raises(ValueError, match="non appaiate"):
         s.intervalli_confronti(diverse, statistiche, {"paired": conf["paired"], "independent": []}, OPZIONI)
+
+
+def test_prova_ridotta_non_sovrascrive_gli_intervalli_veri(tmp_path):
+    modulo = _script()
+    prova = {"results/prova-50/reali/rete__ds.jsonl": {}}
+    with pytest.raises(ValueError, match="prova ridotta"):
+        modulo.controlla_uscita(prova, tmp_path / "results" / "intervalli", tmp_path)
+    modulo.controlla_uscita(prova, tmp_path / "results" / "prova-50" / "intervalli", tmp_path)
+    modulo.controlla_uscita({"results/reali/rete__ds.jsonl": {}}, tmp_path / "results" / "intervalli", tmp_path)

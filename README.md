@@ -67,7 +67,7 @@ uv pip install -e . --no-deps
 pytest
 ```
 
-Con pesi e dataset presenti passano tutti i 483 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (469 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (468 passati e 15 saltati).
+Con pesi e dataset presenti passano tutti i 488 test. Senza, 14 test che li richiedono vengono saltati con un messaggio che dice cosa manca (474 passati e 14 saltati). Su Windows e macOS se ne salta uno in più, `test_exdark_nomi_diversi_solo_per_maiuscole`, perché il file system non distingue le maiuscole (473 passati e 15 saltati).
 
 ## Documentazione del codice
 

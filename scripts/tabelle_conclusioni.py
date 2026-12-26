@@ -1,7 +1,7 @@
 """Genera le tabelle LaTeX del capitolo Conclusioni dai file delle metriche in ``results/``.
 
-Ogni tabella riporta la mAP@.50 e, dove c'è un riferimento pulito sulle stesse scene, il
-calo relativo rispetto a esso. In testa a ogni file generato ci sono i file sorgente e il
+Ogni tabella riporta la mAP@.50 e, dove c'è un riferimento pulito sulle stesse scene, la
+variazione relativa rispetto a esso, negativa quando la rete peggiora. In testa a ogni file generato ci sono i file sorgente e il
 comando che l'ha prodotto (RNF6). Un valore mancante ferma lo script con un errore.
 
 Uso::
@@ -110,15 +110,20 @@ def numero(valore: float) -> str:
     return f"{valore:.3f}".replace(".", ",")
 
 
-def calo(valore: float, riferimento: float) -> str:
-    """Formatta il calo relativo rispetto al riferimento, in percentuale intera."""
+def variazione(valore: float, riferimento: float) -> str:
+    """Formatta la variazione relativa rispetto al riferimento, in percentuale intera.
+
+    Il segno è quello di ``valore - riferimento``: un peggioramento è negativo. Le tabelle
+    della Validazione riportano invece il calo ``(riferimento - valore) / riferimento``,
+    positivo quando la rete peggiora; le didascalie lo dicono.
+    """
     percento = round(100 * (valore - riferimento) / riferimento)
     segno = "$-$" if percento < 0 else "+"
     return f"{segno}{abs(percento)}\\%"
 
 
 def cella(valori: dict, chiave: tuple, riferimento: tuple | None = None) -> str:
-    """Una cella con il valore e, se c'è un riferimento, il calo relativo.
+    """Una cella con il valore e, se c'è un riferimento, la variazione relativa.
 
     Raises:
         KeyError: Se manca il valore o il riferimento.
@@ -129,7 +134,7 @@ def cella(valori: dict, chiave: tuple, riferimento: tuple | None = None) -> str:
     if riferimento is not None:
         if riferimento not in valori:
             raise KeyError(f"manca il riferimento {riferimento}")
-        testo += f" ({calo(valori[chiave], valori[riferimento])})"
+        testo += f" ({variazione(valori[chiave], valori[riferimento])})"
     return testo
 
 
@@ -185,8 +190,8 @@ def tabella_reali(root: Path, archivio: dict) -> str:
     return tabella(
         "tab:concl-reali",
         "mAP@.50 su condizioni reali con un riferimento sulle stesse scene o sullo stesso dataset, "
-        "con il numero di immagini; tra parentesi il calo relativo rispetto al riferimento "
-        "(senza nebbia, giorno sereno).",
+        "con il numero di immagini; tra parentesi la variazione relativa rispetto al riferimento "
+        "(senza nebbia, giorno sereno), negativa quando la rete peggiora.",
         "Condizione", righe,
         ["results/cityscapes_riferimento/*.metriche.jsonl", "results/reali/*.metriche.jsonl",
          "results/bdd100k_fattori/*.metriche.jsonl", "results/archivio.json (numero di immagini)"],
@@ -213,8 +218,8 @@ def tabella_sintetiche(root: Path) -> str:
     return tabella(
         "tab:concl-sintetiche",
         "mAP@.50 su HomeObjects-3K (validazione, 403 immagini) con le perturbazioni sintetiche alle "
-        "intensità 3 e 5 e con tre combinazioni all'intensità 3; tra parentesi il calo relativo "
-        "rispetto alle stesse immagini pulite. Sfocatura: da movimento; rumore: gaussiano.",
+        "intensità 3 e 5 e con tre combinazioni all'intensità 3; tra parentesi la variazione "
+        "relativa rispetto alle stesse immagini pulite, negativa quando la rete peggiora. Sfocatura: da movimento; rumore: gaussiano.",
         "Condizione, intensità", righe,
         ["results/homeobjects_perturbate/*.metriche.jsonl", "results/homeobjects_combinate/*.metriche.jsonl"],
     )

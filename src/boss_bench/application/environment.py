@@ -36,8 +36,9 @@ DIRTY_SUFFIX = "-dirty"
 def git_commit(root: str | Path) -> str:
     """Restituisce il commit Git del codice, con :data:`DIRTY_SUFFIX` se ci sono modifiche.
 
-    Si guardano solo i file tracciati: i risultati scritti in ``results/`` durante un
-    batch non rendono "sporco" il commit delle esecuzioni successive.
+    Si guardano solo i file tracciati fuori da ``results/``: il registro e i risultati che
+    il banco scrive in ``results/`` durante un batch non rendono "sporco" il commit delle
+    esecuzioni successive.
 
     Args:
         root: Una cartella del repository.
@@ -60,7 +61,7 @@ def git_commit(root: str | Path) -> str:
         return done.stdout.strip()
 
     commit = run("rev-parse", "HEAD")
-    dirty = run("status", "--porcelain", "--untracked-files=no")
+    dirty = run("status", "--porcelain", "--untracked-files=no", "--", ":(top,exclude)results")
     return commit + (DIRTY_SUFFIX if dirty else "")
 
 

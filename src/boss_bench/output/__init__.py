@@ -3,6 +3,7 @@
 from boss_bench.output.bootstrap import (
     ImageMatches,
     Interval,
+    UndefinedStatistic,
     ap50,
     bootstrap,
     difference_interval,
@@ -28,6 +29,7 @@ __all__ = [
     "ReportDirector",
     "ReportGenerator",
     "RobustnessReport",
+    "UndefinedStatistic",
     "ap50",
     "bootstrap",
     "difference_interval",

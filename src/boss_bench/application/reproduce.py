@@ -42,6 +42,9 @@ DEFAULT_PLAN = Path("configs/riproduzione.yaml")
 #: Nome del registro delle esecuzioni nella cartella dei risultati.
 RUN_LOG_NAME = "run_log.jsonl"
 
+#: Secondi di attesa massima di :func:`download` per la connessione e per ogni lettura.
+DOWNLOAD_TIMEOUT = 60.0
+
 _PLAN_KEYS = {"experiments", "results_dir", "report_dir"}
 
 
@@ -145,15 +148,17 @@ def read_plan(path: str | Path, root: str | Path) -> ReproductionPlan:
     return ReproductionPlan(experiments=tuple(files), results_dir=dirs[0], report_dir=dirs[1])
 
 
-def download(url: str, destination: Path) -> None:
+def download(url: str, destination: Path, timeout: float = DOWNLOAD_TIMEOUT) -> None:
     """Scarica un file in un nome temporaneo e lo rinomina solo a download finito.
 
     Args:
         url: Indirizzo del file.
         destination: Percorso finale.
+        timeout: Secondi di attesa massima per la connessione e per ogni lettura: una rete
+            ferma interrompe il download con un errore invece di bloccare il comando.
     """
     partial = destination.with_suffix(destination.suffix + ".parziale")
-    with urllib.request.urlopen(url) as response, open(partial, "wb") as out:
+    with urllib.request.urlopen(url, timeout=timeout) as response, open(partial, "wb") as out:
         while block := response.read(1 << 20):
             out.write(block)
     partial.replace(destination)

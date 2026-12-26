@@ -3,7 +3,7 @@
 | Campo | Valore |
 |---|---|
 | Nome | YOLO11n (Ultralytics), pesi pre-addestrati su COCO |
-| Tipo | Modello di rilevamento a un passaggio; quarta rete proposta (decisione del 17/12, da confermare con Rocco) |
+| Tipo | Modello di rilevamento a un passaggio; quarta rete del banco, scelta il 17/12 |
 | Versione | File `yolo11n.pt` del rilascio Ultralytics; versione del pacchetto `ultralytics` fissata in `requirements.txt`, hash del file dei pesi nel README |
 | Licenza | AGPL-3.0 (codice e pesi) |
 | Link | https://docs.ultralytics.com/models/yolo11/ ; https://github.com/ultralytics/ultralytics |

@@ -104,6 +104,17 @@ def test_coco_include_crowd(tmp_path, cmap_coco):
     assert sorted(d.label for d in primo.ground_truth) == ["car", "person"]
 
 
+def test_coco_regioni_folla_a_parte(tmp_path, cmap_coco):
+    """Le annotazioni iscrowd escono da crowd_regions con etichetta comune, con o senza include_crowd."""
+    for include in (False, True):
+        regioni = _adattatore_coco(tmp_path, cmap_coco, include_crowd=include).crowd_regions()
+        assert list(regioni) == ["1"]
+        (auto,) = regioni["1"]
+        assert (auto.box, auto.label) == ((0, 0, 4, 4), "car")
+    annotazioni = [{"image_id": 1, "category_id": 25, "bbox": [0, 0, 4, 4], "iscrowd": 1}]
+    assert _adattatore_coco(tmp_path, cmap_coco, file=_coco(tmp_path, annotazioni)).crowd_regions() == {}
+
+
 def test_coco_max_images_e_metadati(tmp_path, cmap_coco):
     adattatore = _adattatore_coco(tmp_path, cmap_coco, max_images=2)
     assert len(adattatore) == 2
@@ -293,6 +304,7 @@ from boss_bench.data.adapters import (  # noqa: E402
     CityscapesFormatAdapter,
     FoggyCityscapesAdapter,
     boxes_from_instance_ids,
+    group_boxes_from_instance_ids,
 )
 
 
@@ -305,6 +317,24 @@ def test_boxes_from_instance_ids():
         ((7.0, 4.0, 8.0, 5.0), "person"),
         ((2.0, 1.0, 5.0, 3.0), "car"),
     ]
+
+
+def test_group_boxes_from_instance_ids():
+    mappa = np.zeros((6, 8), dtype=np.uint16)
+    mappa[0:2, 0:2] = 26  # primo gruppo di auto
+    mappa[2, 2] = 26  # tocca il primo in diagonale: stessa regione
+    mappa[4:6, 6:8] = 26  # secondo gruppo, staccato
+    mappa[5, 0] = 24  # gruppo di persone
+    mappa[1:3, 4:6] = 26001  # istanza: non è un gruppo
+    mappa[3, 3] = 7  # classe senza istanze (strada): ignorata
+    assert group_boxes_from_instance_ids(mappa) == [
+        ((0.0, 5.0, 1.0, 6.0), "person"),
+        ((0.0, 0.0, 3.0, 3.0), "car"),
+        ((6.0, 4.0, 8.0, 6.0), "car"),
+    ]
+    assert group_boxes_from_instance_ids(np.zeros((2, 2), dtype=np.uint16)) == []
+    with pytest.raises(ValueError):
+        group_boxes_from_instance_ids(np.zeros((2, 2, 3), dtype=np.uint16))
 
 
 def test_boxes_from_instance_ids_errori():
@@ -341,6 +371,23 @@ def test_foggy_cityscapes(tmp_path, cmap_cityscapes):
     assert (ciclista.box, ciclista.label) == ((0.0, 0.0, 3.0, 2.0), "person")
     assert adattatore.name == "foggy_cityscapes"
     assert "0.02" in adattatore.version
+
+
+def test_cityscapes_regioni_di_gruppo(tmp_path, cmap_cityscapes):
+    radice = _cityscapes(tmp_path)
+    gt = radice / "gt" / "val" / "a" / "a_000000_000001_gtFine_instanceIds.png"
+    mappa = np.array(Image.open(gt))
+    mappa[5, 0:2] = 25  # gruppo di ciclisti -> person
+    mappa[0, 7] = 30  # gruppo di rimorchi, classe esclusa
+    Image.fromarray(mappa).save(gt)
+    adattatore = FoggyCityscapesAdapter(radice / "img", radice / "gt", class_map=cmap_cityscapes)
+    regioni = adattatore.crowd_regions()
+    assert list(regioni) == ["a_000000_000001"]
+    (gruppo,) = regioni["a_000000_000001"]
+    assert (gruppo.box, gruppo.label) == ((0.0, 5.0, 2.0, 6.0), "person")
+    gt.unlink()
+    with pytest.raises(FileNotFoundError, match="annotazione"):
+        adattatore.crowd_regions()
 
 
 def test_cityscapes_senza_nebbia(tmp_path, cmap_cityscapes):

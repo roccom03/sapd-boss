@@ -22,6 +22,7 @@ from boss_bench.data.adapters.cityscapes import (
     CityscapesFormatAdapter,
     FoggyCityscapesAdapter,
     boxes_from_instance_ids,
+    group_boxes_from_instance_ids,
 )
 from boss_bench.data.adapters.coco import CocoAdapter
 from boss_bench.data.adapters.exdark import (
@@ -48,6 +49,7 @@ __all__ = [
     "CityscapesFormatAdapter",
     "FoggyCityscapesAdapter",
     "boxes_from_instance_ids",
+    "group_boxes_from_instance_ids",
     "HOMEOBJECTS_CLASSES",
     "IMAGE_DECODING",
     "CocoAdapter",

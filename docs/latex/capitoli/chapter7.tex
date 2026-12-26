@@ -138,6 +138,10 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
     due tipi di luce di ExDark hanno meno di 30 immagini.
   \item \textbf{Valutazione COCO.} Si contano al più 100 rilevamenti per immagine, come nella
     valutazione COCO; con la soglia di confidenza a 0,05 alcune immagini ne hanno di più.
+  \item \textbf{Regioni folla.} I rilevamenti che cadono nei gruppi di oggetti annotati insieme
+    (Cityscapes, ACDC, COCO) contano come falsi positivi, mentre la valutazione COCO li ignora.
+    L'effetto è piccolo: la mAP@.50 cresce al più di 0,010 e i cali di Foggy Cityscapes e di
+    COCO cambiano al più di 0,3 punti (capitolo~\ref{chap:validazione}).
   \item \textbf{Esecuzione su CPU.} Le serie sono state eseguite su CPU; la latenza non è stata
     misurata e non entra nei risultati.
   \item \textbf{ACDC} ha solo 50--53 coppie per condizione con il riferimento annotato, e

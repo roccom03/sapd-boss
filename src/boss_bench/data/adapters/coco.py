@@ -9,7 +9,7 @@ from typing import Any
 
 from boss_bench.data.adapters.base import DatasetAdapter, load_image
 from boss_bench.data.class_map import ClassMap
-from boss_bench.schema import Sample, SchemaValidationError
+from boss_bench.schema import Detection, Sample, SchemaValidationError
 
 
 class CocoAdapter(DatasetAdapter):
@@ -21,7 +21,8 @@ class CocoAdapter(DatasetAdapter):
 
     Le annotazioni ``iscrowd = 1`` marcano gruppi di oggetti non separabili. Il formato
     ``boss.perception/0.1`` non ha un campo per segnalarle, quindi si scartano
-    (``include_crowd=False``, predefinito) oppure si tengono come riquadri normali.
+    (``include_crowd=False``, predefinito) oppure si tengono come riquadri normali; in ogni
+    caso :meth:`crowd_regions` le restituisce a parte.
 
     Args:
         annotations: File JSON delle annotazioni.
@@ -66,12 +67,18 @@ class CocoAdapter(DatasetAdapter):
             raise ValueError(f"max_images deve essere positivo, trovato {max_images}")
         self.include_crowd = include_crowd
         self.max_images = max_images
-        self._images, self._boxes = self._read()
+        self._images, self._boxes, self._crowd = self._read()
 
     def _error(self, message: str, field: str | None = None) -> SchemaValidationError:
         return SchemaValidationError(message, field=field, path=self.annotations_path)
 
-    def _read(self) -> tuple[list[dict[str, Any]], dict[int, list[tuple[tuple[float, ...], str]]]]:
+    def _read(
+        self,
+    ) -> tuple[
+        list[dict[str, Any]],
+        dict[int, list[tuple[tuple[float, ...], str]]],
+        dict[int, list[tuple[tuple[float, ...], str]]],
+    ]:
         data = json.loads(self.annotations_path.read_text(encoding="utf-8"))
         for key in ("images", "annotations", "categories"):
             if not isinstance(data.get(key), list):
@@ -89,6 +96,7 @@ class CocoAdapter(DatasetAdapter):
                 raise self._error(f"id immagine ripetuto: {img['id']}", field=f"images[{i}].id")
             images[img["id"]] = img
         boxes: dict[int, list[tuple[tuple[float, ...], str]]] = {k: [] for k in images}
+        crowd: dict[int, list[tuple[tuple[float, ...], str]]] = {k: [] for k in images}
         for i, ann in enumerate(data["annotations"]):
             where = f"annotations[{i}]"
             if not isinstance(ann, dict) or not {"image_id", "category_id", "bbox"} <= ann.keys():
@@ -97,19 +105,22 @@ class CocoAdapter(DatasetAdapter):
                 raise self._error(f"image_id {ann['image_id']} sconosciuto", field=where)
             if ann["category_id"] not in categories:
                 raise self._error(f"category_id {ann['category_id']} sconosciuto", field=where)
-            if ann.get("iscrowd", 0) and not self.include_crowd:
-                continue
             bbox = ann["bbox"]
             if not isinstance(bbox, list) or len(bbox) != 4:
                 raise self._error("bbox deve avere quattro valori [x, y, w, h]", field=f"{where}.bbox")
             x, y, w, h = bbox
             if w < 0 or h < 0:
                 raise self._error(f"bbox con larghezza o altezza negativa: {bbox}", field=f"{where}.bbox")
-            boxes[ann["image_id"]].append(((x, y, x + w, y + h), categories[ann["category_id"]]))
+            entry = ((x, y, x + w, y + h), categories[ann["category_id"]])
+            if ann.get("iscrowd", 0):
+                crowd[ann["image_id"]].append(entry)
+                if not self.include_crowd:
+                    continue
+            boxes[ann["image_id"]].append(entry)
         ordered = [images[k] for k in sorted(images)]
         if self.max_images is not None:
             ordered = ordered[: self.max_images]
-        return ordered, boxes
+        return ordered, boxes, crowd
 
     def __len__(self) -> int:
         """Numero di immagini che :meth:`samples` restituisce."""
@@ -127,6 +138,23 @@ class CocoAdapter(DatasetAdapter):
             L'identificativo come stringa.
         """
         return str(image["id"])
+
+    def crowd_regions(self) -> dict[str, list[Detection]]:
+        """Annotazioni ``iscrowd`` delle immagini lette, con etichetta comune.
+
+        Returns:
+            Da identificativo del campione (:meth:`_image_id`) alle regioni; le immagini
+            senza annotazioni ``iscrowd`` mancano.
+
+        Raises:
+            UnmappedClassError: Se una categoria non è nella tabella delle classi.
+        """
+        regions = {}
+        for img in self._images:
+            found = self.ground_truth(self._crowd[img["id"]])
+            if found:
+                regions[self._image_id(img)] = found
+        return regions
 
     def samples(self) -> Iterator[Sample]:
         """Restituisce i campioni in ordine di ``id`` dell'immagine.

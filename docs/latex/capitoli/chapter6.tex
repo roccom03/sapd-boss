@@ -194,6 +194,27 @@ Su COCO le due YOLO soffrono molto più delle altre reti la sfocatura e la compr
 Su queste perturbazioni la gerarchia tra le reti è quindi un risultato, non un effetto del
   campione.
 
+\subsection{Regioni folla}
+
+Il banco conta come falsi positivi i rilevamenti che cadono nelle regioni folla di Cityscapes,
+  ACDC e COCO, che \texttt{COCOeval} invece ignora (capitolo~\ref{chap:metodologia}).
+Lo script \path{scripts/regioni_folla.py} rilegge i rilevamenti salvati e ricalcola la
+  mAP@.50 con le regioni folla ignorate, per le 192 combinazioni di rete, dataset e condizione
+  che ne hanno; senza le regioni folla ritrova la mAP@.50 del bootstrap.
+I risultati, in \path{results/regioni_folla.jsonl}, sono questi.
+\begin{itemize}
+  \item La mAP@.50 cresce al più di 0,010, in media di 0,0014. Su Cityscapes, dove 233
+    immagini su 500 hanno regioni di gruppo, cresce da 0,0005 a 0,0036 (YOLOv8n da 0,2607 a
+    0,2643).
+  \item I cali relativi con la nebbia di Foggy Cityscapes e con le perturbazioni sintetiche su
+    COCO cambiano al più di 0,3 punti percentuali.
+  \item I cali della mAP complessiva di ACDC cambiano fino a 16 punti, ma sono proprio quelli
+    che non si usano, perché confrontano annotazioni diverse.
+  \item La quota di oggetti grandi mancati non cambia, perché dipende solo dagli oggetti
+    annotati.
+\end{itemize}
+Nessuna conclusione dipende quindi da questa scelta.
+
 \subsection{Che cosa reggono le conclusioni}
 
 Riletti con gli intervalli, i risultati delle conclusioni si dividono in due gruppi.

@@ -29,16 +29,20 @@ TRACKED_PACKAGES = (
     "pyyaml",
 )
 
-#: Suffisso del commit quando i file tracciati hanno modifiche non registrate.
+#: Suffisso del commit quando il codice o le configurazioni hanno modifiche non registrate.
 DIRTY_SUFFIX = "-dirty"
+
+#: File e cartelle, relativi alla radice del repository, da cui dipendono i risultati: solo
+#: una loro modifica non registrata rende "sporco" il commit di un'esecuzione.
+CODE_PATHS = ("src", "configs", "pyproject.toml", "requirements.txt")
 
 
 def git_commit(root: str | Path) -> str:
     """Restituisce il commit Git del codice, con :data:`DIRTY_SUFFIX` se ci sono modifiche.
 
-    Si guardano solo i file tracciati fuori da ``results/``: il registro e i risultati che
-    il banco scrive in ``results/`` durante un batch non rendono "sporco" il commit delle
-    esecuzioni successive.
+    Si guardano solo i file tracciati di :data:`CODE_PATHS`, cioè codice, configurazioni e
+    dipendenze: il registro e i risultati che il banco scrive in ``results/`` durante un
+    batch, la documentazione e il grafo del codice non rendono "sporco" il commit.
 
     Args:
         root: Una cartella del repository.
@@ -61,7 +65,7 @@ def git_commit(root: str | Path) -> str:
         return done.stdout.strip()
 
     commit = run("rev-parse", "HEAD")
-    dirty = run("status", "--porcelain", "--untracked-files=no", "--", ":(top,exclude)results")
+    dirty = run("status", "--porcelain", "--untracked-files=no", "--", *(f":(top){p}" for p in CODE_PATHS))
     return commit + (DIRTY_SUFFIX if dirty else "")
 
 

@@ -1,6 +1,6 @@
 # Spazio di classi COCO delle reti pre-addestrate (torchvision e Ultralytics usano gli stessi 80 nomi).
-# Provvisorio: per ora le classi comuni coincidono con i nomi COCO. Quando il livello dati fissa
-# l'insieme delle classi comuni, basta cambiare la colonna di destra (null = classe esclusa).
+# Lo spazio comune usa questi nomi, quindi la tabella è l'identità. Per uno spazio diverso basta
+# cambiare la colonna di destra qui e nelle altre tabelle (null = classe esclusa).
 source: coco
 classes:
   "person": "person"

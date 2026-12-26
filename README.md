@@ -94,10 +94,11 @@ Il comando esegue ogni coppia di rete e dataset, prima sulle immagini pulite e p
 
 - l'hash della configurazione;
 - il seme;
-- il commit Git (con `-dirty` se ci sono modifiche non registrate);
-- le versioni delle librerie.
+- il commit Git (con `-dirty` se `src/`, `configs/`, `pyproject.toml` o `requirements.txt` hanno modifiche non registrate);
+- le versioni delle librerie;
+- il protocollo della rete: pre e post-elaborazione, soglia di confidenza, dispositivo.
 
-Un errore interrompe l'esecuzione con un messaggio esplicito. L'esempio usa YOLOv8n e Faster R-CNN su 5 immagini di ExDark: servono i pesi in `weights/` e ExDark in `data/exdark/`.
+Il file YAML e `--log` si leggono a partire da `--root`, che per impostazione predefinita è la cartella corrente. Un errore interrompe l'esecuzione con un messaggio esplicito. L'esempio usa YOLOv8n e Faster R-CNN su 5 immagini di ExDark: servono i pesi in `weights/` e ExDark in `data/exdark/`.
 
 ## Riprodurre il report
 
@@ -132,7 +133,7 @@ Per una prova veloce, per esempio nel video demo, c'è un piano ridotto: YOLOv8n
 boss-bench reproduce configs/demo/riproduzione.yaml
 ```
 
-Il report da solo, senza rieseguire gli esperimenti, si rigenera dai file in `results/` con `boss-bench report` (stesso piano, predefinito `configs/riproduzione.yaml`). Le tabelle della relazione si rigenerano dai file in `results/` con due script, che scrivono in `docs/latex/tabelle/`:
+Il report da solo, senza rieseguire gli esperimenti, si rigenera dai file in `results/` con `boss-bench report` (stesso piano, predefinito `configs/riproduzione.yaml`). Il comando usa solo le esecuzioni del registro che appartengono agli esperimenti del piano: un `boss-bench run` di prova che ha scritto nello stesso registro resta fuori. Le tabelle della relazione si rigenerano dai file in `results/` con due script, che scrivono in `docs/latex/tabelle/`:
 
 ```bash
 python scripts/tabelle_conclusioni.py --root .   # capitolo Conclusioni
@@ -145,7 +146,7 @@ Le metriche considerano solo le classi che il dataset annota: una persona trovat
 
 ### Risultati nel repository
 
-I file completi di un esperimento contengono tutti i rilevamenti e su BDD100K di notte superano i 100 MB, il limite di GitHub: git li ignora. Dopo una serie si esegue
+I file completi di un esperimento contengono tutti i rilevamenti e su BDD100K di notte superano i 100 MB, il limite di GitHub: git li ignora. Una serie si esegue con `boss-bench reproduce` oppure con `boss-bench run ... --log results/run_log.jsonl`, così finisce nel registro che leggono gli script qui sotto. Dopo la serie si esegue
 
 ```bash
 python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
@@ -153,7 +154,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (anch'esso validato) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`, passando il registro del piano, per esempio `boss-bench run configs/experiments/bdd100k_fattori.yaml --log results/run_log.jsonl`. Senza `--log` il registro finisce in `<output_dir>/run_log.jsonl`, che `estrai_metriche.py`, `intervalli.py` e `boss-bench report` non leggono, e che git ignora.
 
 ### Intervalli di confidenza
 

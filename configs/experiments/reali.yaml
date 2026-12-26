@@ -1,5 +1,5 @@
 # Dataset a condizioni reali avverse, quattro reti (parte di Rocco degli esperimenti).
-# ACDC si aggiunge quando l'account è approvato.
+# ACDC, con immagini avverse e di riferimento a coppie, è in acdc_coppie.yaml.
 # Metriche: tutte definite su ogni dataset, perché ognuno contiene oggetti piccoli, medi e
 # grandi (conteggio del 17/12 sull'area dei riquadri, soglie COCO). Una prova ridotta con
 # --max-images può fermarsi se le prime immagini non hanno oggetti di una dimensione.

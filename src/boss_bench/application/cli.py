@@ -3,7 +3,10 @@
 * ``boss-bench run <esperimenti.yaml>`` esegue gli esperimenti di un file;
 * ``boss-bench reproduce [piano.yaml]`` rigenera tutto: pesi, controllo dei dati,
   esperimenti del piano e report (:func:`~boss_bench.application.reproduce.reproduce`);
-* ``boss-bench report [piano.yaml]`` rigenera solo il report dalle esecuzioni del registro.
+* ``boss-bench report [piano.yaml]`` rigenera solo il report dalle esecuzioni del registro
+  che appartengono al piano.
+
+I percorsi relativi passati ai comandi (file YAML, ``--log``) sono relativi a ``--root``.
 """
 
 from __future__ import annotations
@@ -16,7 +19,14 @@ from pathlib import Path
 
 from boss_bench.application.commands import BatchRunner, Components, RunLog, RunRecord
 from boss_bench.application.loader import ConfigLoader
-from boss_bench.application.reproduce import DEFAULT_PLAN, RUN_LOG_NAME, ReportGenerator, read_plan, reproduce
+from boss_bench.application.reproduce import (
+    DEFAULT_PLAN,
+    RUN_LOG_NAME,
+    ReportGenerator,
+    ReproductionPlan,
+    read_plan,
+    reproduce,
+)
 from boss_bench.output import ReportGenerator as OutputReportGenerator
 
 
@@ -28,9 +38,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="esegue gli esperimenti di un file YAML")
-    run.add_argument("config", type=Path, help="file YAML degli esperimenti, per esempio configs/experiments/esempio_exdark.yaml")
+    run.add_argument("config", type=Path, help="file YAML degli esperimenti, relativo a --root, per esempio configs/experiments/esempio_exdark.yaml")
     run.add_argument("--root", type=Path, default=Path.cwd(), help="radice del repository (predefinita: cartella corrente)")
-    run.add_argument("--log", type=Path, help=f"registro delle esecuzioni (predefinito: <output_dir>/{RUN_LOG_NAME})")
+    run.add_argument(
+        "--log", type=Path,
+        help=f"registro delle esecuzioni, relativo a --root (predefinito: <output_dir>/{RUN_LOG_NAME}); "
+        f"per aggiornare i risultati del piano usare results/{RUN_LOG_NAME}",
+    )
     again = commands.add_parser("reproduce", help="rigenera pesi, esperimenti e report con un solo comando")
     again.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN, help=f"piano di riproduzione (predefinito: {DEFAULT_PLAN})")
     again.add_argument("--root", type=Path, default=Path.cwd(), help="radice del repository (predefinita: cartella corrente)")
@@ -43,23 +57,33 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _inside(path: Path, root: Path) -> Path:
+    """Rende ``path`` assoluto rispetto a ``root`` se è relativo."""
+    return path if path.is_absolute() else root / path
+
+
 def run_experiments(config: Path, root: Path, log: Path | None = None, components: Components | None = None) -> list:
     """Esegue tutti gli esperimenti di un file e li registra.
 
     Args:
-        config: File YAML degli esperimenti.
+        config: File YAML degli esperimenti; se relativo, relativo a ``root``.
         root: Radice del repository.
-        log: Registro delle esecuzioni; predefinito ``<output_dir>/run_log.jsonl`` del
-            primo esperimento.
+        log: Registro delle esecuzioni, se relativo relativo a ``root``; predefinito
+            ``<output_dir>/run_log.jsonl`` del primo esperimento. Gli script degli intervalli
+            e ``boss-bench report`` leggono ``results/run_log.jsonl``: per aggiornare i
+            risultati del piano si passa quel file.
         components: Registri; predefiniti quelli di :meth:`Components.from_directory`.
 
     Returns:
         I :class:`~boss_bench.application.commands.RunRecord` delle esecuzioni.
     """
+    root = Path(root)
     components = components or Components.from_directory(root)
-    commands = ConfigLoader(components, root).load(config)
+    commands = ConfigLoader(components, root).load(_inside(Path(config), root))
     if log is None:
         log = commands[0].results_path.parent / RUN_LOG_NAME
+    else:
+        log = _inside(Path(log), root)
     runner = BatchRunner(RunLog(log))
     for command in commands:
         runner.submit(command)
@@ -73,6 +97,34 @@ def report_generator(root: Path) -> ReportGenerator:
         root: Radice del repository.
     """
     return OutputReportGenerator(root)
+
+
+def plan_records(plan: ReproductionPlan, root: Path, components: Components | None = None) -> list[RunRecord]:
+    """Restituisce le esecuzioni del registro che appartengono agli esperimenti del piano.
+
+    Un'esecuzione registrata in ``<results_dir>/run_log.jsonl`` ma estranea al piano, per
+    esempio un ``boss-bench run`` di prova, resta fuori dal report.
+
+    Args:
+        plan: Piano di riproduzione.
+        root: Radice del repository.
+        components: Registri; predefiniti quelli di :meth:`Components.from_directory`.
+
+    Returns:
+        Le esecuzioni del piano, nell'ordine della loro ultima registrazione.
+
+    Raises:
+        ValueError: Se il registro non contiene nessuna esecuzione del piano.
+    """
+    root = Path(root)
+    components = components or Components.from_directory(root)
+    loader = ConfigLoader(components, root)
+    planned = {command.results_path.resolve() for file in plan.experiments for command in loader.load(file)}
+    log = plan.results_dir / RUN_LOG_NAME
+    records = [r for r in logged_records(log) if (root / r.results_path).resolve() in planned]
+    if not records:
+        raise ValueError(f"il registro {log} non contiene nessuna esecuzione degli esperimenti del piano")
+    return records
 
 
 def logged_records(log: Path) -> list[RunRecord]:
@@ -119,7 +171,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"report: {path}")
     elif args.command == "report":
         plan = read_plan(args.plan, root)
-        records = logged_records(plan.results_dir / RUN_LOG_NAME)
+        records = plan_records(plan, root)
         for path in report_generator(root).generate(records, plan.results_dir, plan.report_dir):
             print(f"report: {path}")
         return 0

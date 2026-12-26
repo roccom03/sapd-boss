@@ -336,8 +336,9 @@ def reproduce(
             if device is not None:
                 changes["device"] = device
             commands.append(RunExperiment(replace(command.config, **changes), loader.pipeline, components, root))
-    ids = [c.config.run_id + "@" + c.config.output_dir for c in commands]
-    repeated = sorted({i for i in ids if ids.count(i) > 1})
+    targets = [c.results_path.resolve() for c in commands]
+    repeated = sorted({t.relative_to(root).as_posix() if t.is_relative_to(root) else t.as_posix()
+                       for t in targets if targets.count(t) > 1})
     if repeated:
         raise ConfigError(f"esperimenti ripetuti nel piano, si sovrascriverebbero: {repeated}")
 

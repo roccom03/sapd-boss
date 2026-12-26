@@ -33,7 +33,14 @@ SIZE_RANGES = {
 
 
 def box_area(det: Detection) -> float:
-    """Area del riquadro ``xyxy`` in pixel quadrati."""
+    """Area del riquadro ``xyxy`` in pixel quadrati.
+
+    Args:
+        det: Rilevamento o oggetto annotato.
+
+    Returns:
+        L'area, 0 per un riquadro degenere.
+    """
     x1, y1, x2, y2 = det.box
     return max(0.0, x2 - x1) * max(0.0, y2 - y1)
 

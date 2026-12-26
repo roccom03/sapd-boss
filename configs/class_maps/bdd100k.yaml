@@ -1,5 +1,5 @@
 # Categorie di BDD100K con riquadro (etichette 2018 di bdd100k_labels.zip) verso lo spazio
-# comune, per ora uguale ai nomi COCO (provvisorio). null = classe senza equivalente COCO.
+# comune, che usa i nomi COCO delle reti pre-addestrate. null = classe senza equivalente COCO.
 source: bdd100k
 classes:
   "person": "person"

@@ -69,8 +69,21 @@ def test_configurazione_controllata(tmp_path):
     conf = s.leggi_configurazione(RADICE / "configs" / "intervalli.yaml")
     assert set(conf["statistics"]) <= set(s.STATISTICHE) and conf["paired"] and conf["independent"]
     sbagliata = tmp_path / "c.yaml"
-    sbagliata.write_text("resamples: 10\nseed: 0\nlevel: 0.95\nstatistics: [map99]\n")
-    with pytest.raises(ValueError, match="sconosciute"):
+    base = "resamples: 10\nseed: 0\nlevel: 0.95\n"
+    sbagliata.write_text(base + "statistics: [map99]\npaired: []\nindependent: []\n")
+    with pytest.raises(ValueError, match="statistiche sconosciute"):
+        s.leggi_configurazione(sbagliata)
+    # Un refuso nel nome di una chiave non deve far sparire i confronti senza messaggio.
+    sbagliata.write_text(base + "statistics: [map50]\npaired: []\nindipendent: []\n")
+    with pytest.raises(ValueError, match="mancano \\['independent'\\]"):
+        s.leggi_configurazione(sbagliata)
+    sbagliata.write_text(base + "statistics: [map50]\npaired: []\nindependent: []\nindipendent: []\n")
+    with pytest.raises(ValueError, match="chiavi sconosciute \\['indipendent'\\]"):
+        s.leggi_configurazione(sbagliata)
+    sbagliata.write_text(base + "statistics: [map50]\npaired:\nindependent: []\n")
+    assert s.leggi_configurazione(sbagliata)["paired"] == []
+    sbagliata.write_text("- una lista\n")
+    with pytest.raises(ValueError, match="atteso un dizionario"):
         s.leggi_configurazione(sbagliata)
 
 

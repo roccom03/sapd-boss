@@ -15,8 +15,9 @@ Il codice è il pacchetto Python \texttt{boss\_bench}, nella cartella \texttt{sr
       \texttt{boss-bench};
   \item \texttt{output}: il report e le curve di degrado.
 \end{itemize}
-Le dipendenze vanno in una sola direzione: il livello applicativo usa dominio e dati, il dominio
-  usa i dati, e tutti usano lo schema.
+Le dipendenze vanno in una sola direzione: il livello applicativo usa uscita, dominio e dati;
+  l'uscita usa il dominio, da cui prende l'IoU per gli intervalli bootstrap; il dominio usa i
+  dati; tutti usano lo schema.
 Nessun livello inferiore importa un livello superiore.
 Ogni classe e funzione pubblica ha una docstring in stile Google, da cui Sphinx genera la
   documentazione del codice (cartella \texttt{docs/api}).
@@ -153,9 +154,10 @@ Per ogni immagine si crea un generatore NumPy con questi tre valori, quindi la s
   (RNF1).
 \texttt{BatchRunner} esegue i comandi in ordine e scrive nel registro delle esecuzioni
   (\texttt{run\_log.jsonl}) una riga per esecuzione.
-La riga contiene il commit Git, con l'indicazione di eventuali modifiche non registrate,
-  l'hash della configurazione, il seme, le versioni delle librerie e il file dei risultati
-  (RNF6).
+La riga contiene il commit Git, con l'indicazione di eventuali modifiche non registrate al
+  codice, alle configurazioni o alle dipendenze, l'hash della configurazione, il seme, le
+  versioni delle librerie, il protocollo della rete (pre e post-elaborazione, soglia di
+  confidenza) e il file dei risultati (RNF6).
 
 Il comando \texttt{boss-bench reproduce} rigenera tutti i risultati e il report a partire dal
   piano \texttt{configs/riproduzione.yaml} (RNF7).

@@ -175,6 +175,9 @@ STATISTICHE = {
 }
 """Statistiche disponibili, per chiave di ``configs/intervalli.yaml``."""
 
+CHIAVI_CONFIGURAZIONE = ("resamples", "seed", "level", "statistics", "paired", "independent")
+"""Chiavi di ``configs/intervalli.yaml``: tutte obbligatorie, nessun'altra ammessa."""
+
 Abbinamenti = dict[str, dict[str, dict[str, Any]]]
 """Per statistica, per condizione, per ``image_id``: il riassunto dell'immagine."""
 
@@ -186,21 +189,30 @@ def leggi_configurazione(percorso: Path) -> dict[str, Any]:
         percorso: File YAML.
 
     Returns:
-        La configurazione, con ``paired`` e ``independent`` sempre presenti.
+        La configurazione, con tutte le chiavi di :data:`CHIAVI_CONFIGURAZIONE`.
 
     Raises:
-        ValueError: Se mancano campi o una statistica è sconosciuta.
+        ValueError: Se il file non è un dizionario, se manca o è in più una chiave (per esempio
+            un refuso come ``indipendent``) o se una statistica è sconosciuta.
     """
     with percorso.open(encoding="utf-8") as f:
         dati = yaml.safe_load(f)
-    for chiave in ("resamples", "seed", "level", "statistics"):
-        if chiave not in dati:
-            raise ValueError(f"{percorso}: manca {chiave!r}")
+    if not isinstance(dati, dict):
+        raise ValueError(f"{percorso}: atteso un dizionario, trovato {type(dati).__name__}")
+    mancanti = sorted(set(CHIAVI_CONFIGURAZIONE) - set(dati))
+    if mancanti:
+        raise ValueError(f"{percorso}: mancano {mancanti}")
+    estranee = sorted(set(dati) - set(CHIAVI_CONFIGURAZIONE))
+    if estranee:
+        raise ValueError(f"{percorso}: chiavi sconosciute {estranee}; ammesse {list(CHIAVI_CONFIGURAZIONE)}")
     sconosciute = set(dati["statistics"]) - set(STATISTICHE)
     if sconosciute:
         raise ValueError(f"{percorso}: statistiche sconosciute {sorted(sconosciute)}; ammesse {sorted(STATISTICHE)}")
     for chiave in ("paired", "independent"):
-        dati.setdefault(chiave, [])
+        if dati[chiave] is None:
+            dati[chiave] = []
+        if not isinstance(dati[chiave], list):
+            raise ValueError(f"{percorso}: {chiave} deve essere una lista, trovato {dati[chiave]!r}")
         for coppia in dati[chiave]:
             if set(coppia) != {"reference", "target"}:
                 raise ValueError(f"{percorso}: ogni voce di {chiave} vuole reference e target, trovato {coppia}")

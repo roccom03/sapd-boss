@@ -251,12 +251,69 @@ def test_reproduce_esperimenti_ripetuti(radice):
                   fetch=Scaricatore(), report=_zitto)
 
 
-def test_cli_collega_il_generatore_del_livello_di_uscita(radice):
-    from boss_bench.application.cli import report_generator
-    from boss_bench.output import ReportGenerator as Generatore
+def test_reproduce_esperimenti_ripetuti_con_percorsi_scritti_diversi(radice):
+    """``results/finti``, ``results/finti/`` e ``./results/finti`` sono la stessa cartella."""
+    esperimenti = radice / "configs" / "experiments"
+    for nome, uscita in (("a", "results/finti/"), ("b", "./results/finti")):
+        (esperimenti / nome).mkdir()
+        yaml_esperimento(esperimenti / nome, uscita)
+    _scrivi(radice / "configs" / "riproduzione.yaml", {
+        "results_dir": "results", "report_dir": "results/report",
+        "experiments": ["configs/experiments/a/esperimento.yaml", "configs/experiments/b/esperimento.yaml"],
+    })
+    with pytest.raises(ConfigError, match="results/finti/finta__finto.jsonl"):
+        reproduce("configs/riproduzione.yaml", radice, components=componenti(), skip_report=True,
+                  fetch=Scaricatore(), report=_zitto)
 
-    generatore = report_generator(radice)
-    assert isinstance(generatore, Generatore) and generatore.root == radice
+
+def test_cli_collega_il_generatore_del_livello_di_uscita(radice):
+    """Il generatore della CLI scrive davvero il report delle esecuzioni riprodotte."""
+    from boss_bench.application.cli import report_generator
+
+    risultato = reproduce("configs/riproduzione.yaml", radice, components=componenti(),
+                          report_generator=report_generator(radice), fetch=Scaricatore(), report=_zitto)
+    nomi = {p.relative_to(radice).as_posix() for p in risultato.report_paths}
+    assert {"results/report/finti/report.md", "results/report/finti/report.tex"} <= nomi
+    testo = (radice / "results/report/finti/report.md").read_text(encoding="utf-8")
+    assert "conteggio" in testo and "finta" in testo
+
+
+def test_cli_passa_le_opzioni_a_reproduce(tmp_path, monkeypatch, capsys):
+    from boss_bench.application import cli
+    from boss_bench.application.reproduce import ReproductionResult
+
+    chiamate = []
+
+    def finto(plan, root, **kwargs):
+        chiamate.append((plan, root, kwargs))
+        return ReproductionResult(records=(), log_path=root / "results" / RUN_LOG_NAME, report_paths=())
+
+    monkeypatch.setattr(cli, "reproduce", finto)
+    assert cli.main(["reproduce", "piano.yaml", "--root", str(tmp_path), "--max-images", "5",
+                     "--device", "cuda", "--skip-report"]) == 0
+    ((piano, radice_passata, opzioni),) = chiamate
+    assert str(piano) == "piano.yaml" and radice_passata == tmp_path.resolve()
+    assert (opzioni["max_images"], opzioni["device"], opzioni["skip_report"]) == (5, "cuda", True)
+    assert cli.main(["reproduce", "--root", str(tmp_path)]) == 0
+    assert (chiamate[1][2]["max_images"], chiamate[1][2]["device"], chiamate[1][2]["skip_report"]) == (None, None, False)
+    assert "registro delle esecuzioni" in capsys.readouterr().out
+
+
+def test_download_rinomina_solo_a_file_completo(tmp_path):
+    from urllib.error import URLError
+
+    from boss_bench.application.reproduce import download
+
+    sorgente = tmp_path / "sorgente.pt"
+    sorgente.write_bytes(b"x" * (3 << 20))  # piu' blocchi da 1 MiB
+    destinazione = tmp_path / "pesi" / "rete.pt"
+    destinazione.parent.mkdir()
+    download(sorgente.as_uri(), destinazione)
+    assert destinazione.read_bytes() == sorgente.read_bytes()
+    assert not (destinazione.parent / "rete.pt.parziale").exists()
+    with pytest.raises(URLError):
+        download((tmp_path / "manca.pt").as_uri(), tmp_path / "pesi" / "altra.pt")
+    assert sorted(p.name for p in destinazione.parent.iterdir()) == ["rete.pt"]
 
 
 def test_piano_del_repository_valido():

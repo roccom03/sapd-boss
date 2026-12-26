@@ -68,7 +68,10 @@ RNF5 Interoperabilità
 RNF6 Tracciabilità
 & Ogni file di risultati riporta rete e versione dei pesi, dataset, versione e licenza, seme,
   commit e versioni delle librerie; il registro \path{run_log.jsonl} collega ogni file alla
-  configurazione; il report indica per ogni tabella il file sorgente e il comando.
+  configurazione; il report indica per ogni tabella il file sorgente e il comando. Le 132
+  esecuzioni del registro hanno il commit marcato \path{-dirty}: il banco considerava
+  modificato anche \path{results/run_log.jsonl}, che aggiorna dopo ogni esecuzione, quindi il
+  marchio non distingue un codice modificato da un registro aggiornato.
 & \path{results/run_log.jsonl}; \path{tests/unit/output/test_report.py}. \\
 \addlinespace
 RNF7 Rigenerabilità
@@ -78,7 +81,10 @@ RNF7 Rigenerabilità
   piano alla volta. Il 19/12 un clone pulito su Linux, con un ambiente nuovo installato da
   \path{requirements.txt}, ha passato i test, ha rieseguito la demo con file identici a quelli
   della copia di lavoro e ha rigenerato da \path{results/} il report e le tabelle di questo
-  capitolo, identici byte per byte. Resta da ripetere la prova su un'altra macchina.
+  capitolo, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e
+  tabelle identici byte per byte e figure identiche pixel per pixel: i PNG differiscono solo
+  nella compressione. Rieseguendo la demo, mAP@.50 e quota di mancati sono identiche; la
+  mAP@.50 sui soli oggetti grandi differisce al più di 0,0003.
 & \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml}. \\
 \addlinespace
 RNF8 Gestione degli errori

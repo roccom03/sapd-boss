@@ -40,9 +40,10 @@ CODE_PATHS = ("src", "configs", "pyproject.toml", "requirements.txt")
 def git_commit(root: str | Path) -> str:
     """Restituisce il commit Git del codice, con :data:`DIRTY_SUFFIX` se ci sono modifiche.
 
-    Si guardano solo i file tracciati di :data:`CODE_PATHS`, cioè codice, configurazioni e
-    dipendenze: il registro e i risultati che il banco scrive in ``results/`` durante un
-    batch, la documentazione e il grafo del codice non rendono "sporco" il commit.
+    Si guardano solo i file di :data:`CODE_PATHS`, cioè codice, configurazioni e dipendenze,
+    compresi quelli nuovi non ancora aggiunti a Git (per esempio una tabella di classi in
+    ``configs/class_maps/``): il registro e i risultati che il banco scrive in ``results/``
+    durante un batch, la documentazione e il grafo del codice non rendono "sporco" il commit.
 
     Args:
         root: Una cartella del repository.
@@ -65,7 +66,7 @@ def git_commit(root: str | Path) -> str:
         return done.stdout.strip()
 
     commit = run("rev-parse", "HEAD")
-    dirty = run("status", "--porcelain", "--untracked-files=no", "--", *(f":(top){p}" for p in CODE_PATHS))
+    dirty = run("status", "--porcelain", "--", *(f":(top){p}" for p in CODE_PATHS))
     return commit + (DIRTY_SUFFIX if dirty else "")
 
 

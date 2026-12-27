@@ -31,7 +31,11 @@ from boss_bench.output import ReportGenerator as OutputReportGenerator
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Costruisce il parser della riga di comando."""
+    """Costruisce il parser della riga di comando.
+
+    Returns:
+        Il parser, con i comandi ``run``, ``reproduce`` e ``report``.
+    """
     parser = argparse.ArgumentParser(
         prog="boss-bench",
         description="Banco di prova del degrado delle reti di rilevamento (progetto BOSS, SAPD).",

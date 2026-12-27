@@ -250,10 +250,11 @@ def test_cli_errori_espliciti(tmp_path, capsys):
 
 
 def test_commit_sporco_solo_per_modifiche_a_codice_e_configurazioni(tmp_path):
-    """Registro, documentazione e file fuori dal codice non marcano il commit "-dirty"; codice e configurazioni sì (RNF6)."""
+    """Registro, documentazione e file fuori dal codice non marcano il commit "-dirty"; codice, configurazioni e dipendenze sì (RNF6)."""
     git = lambda *args: subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
     git("init", "-q")
-    for nome in ("results/run_log.jsonl", "docs/relazione.tex", "README.md", "src/codice.py", "configs/x.yaml"):
+    codice = ("src/codice.py", "configs/x.yaml", "pyproject.toml", "requirements.txt")
+    for nome in ("results/run_log.jsonl", "docs/relazione.tex", "README.md", *codice):
         (tmp_path / nome).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / nome).write_text("x = 1\n", encoding="utf-8")
     git("add", ".")
@@ -263,12 +264,20 @@ def test_commit_sporco_solo_per_modifiche_a_codice_e_configurazioni(tmp_path):
     for nome in ("results/run_log.jsonl", "docs/relazione.tex", "README.md"):
         with (tmp_path / nome).open("a", encoding="utf-8") as file:
             file.write("altro\n")
+    for nome in ("results/nuovo.jsonl", "docs/nuovo.tex"):
+        (tmp_path / nome).write_text("nuovo\n", encoding="utf-8")
     assert git_commit(tmp_path) == pulito
     assert git_commit(tmp_path / "results") == pulito
-    for nome in ("src/codice.py", "configs/x.yaml"):
+    for nome in codice:
         (tmp_path / nome).write_text("x = 2\n", encoding="utf-8")
         assert git_commit(tmp_path / "results") == pulito + "-dirty", nome
         git("checkout", "-q", "--", nome)
+    assert git_commit(tmp_path) == pulito
+    for nome in ("configs/class_maps/nuova.yaml", "src/nuovo.py"):  # file nuovi non ancora aggiunti a Git
+        (tmp_path / nome).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / nome).write_text("x = 3\n", encoding="utf-8")
+        assert git_commit(tmp_path) == pulito + "-dirty", nome
+        (tmp_path / nome).unlink()
 
 
 def test_ambiente(tmp_path):

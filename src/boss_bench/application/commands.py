@@ -84,6 +84,9 @@ class Components:
             **extra: ``perturbations``, ``metrics`` ed ``evaluator_factory`` da usare al posto
                 di quelli del dominio; ``None`` lascia il registro scollegato.
 
+        Returns:
+            I componenti, pronti per :class:`RunExperiment`.
+
         Raises:
             FileNotFoundError: Se manca un file di configurazione.
             TypeError: Se ``extra`` contiene una chiave diversa dalle tre ammesse.

@@ -2,7 +2,7 @@
 
 :class:`ReportDirector` legge una serie di risultati (:class:`~boss_bench.schema.ResultSet`) e
 guida un :class:`ReportBuilder` passo per passo: metadati, una tabella per metrica, le curve di
-degrado per rete e metrica, le note. :class:`MarkdownReportBuilder` e
+degrado per rete, dataset e metrica, le note. :class:`MarkdownReportBuilder` e
 :class:`LatexReportBuilder` producono lo stesso report in due formati; le curve sono disegnate
 con Matplotlib in file PNG condivisi.
 
@@ -136,7 +136,11 @@ class ReportBuilder(ABC):
 
     @abstractmethod
     def get_report(self) -> RobustnessReport:
-        """Scrive il report su disco e lo restituisce."""
+        """Scrive il report su disco e lo restituisce.
+
+        Returns:
+            Il report, con il file scritto, le figure e le fonti dei numeri.
+        """
 
 
 class MarkdownReportBuilder(ReportBuilder):

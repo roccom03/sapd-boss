@@ -316,6 +316,35 @@ def test_download_rinomina_solo_a_file_completo(tmp_path):
     assert sorted(p.name for p in destinazione.parent.iterdir()) == ["rete.pt"]
 
 
+def test_download_interrotto_non_lascia_il_file_finale(tmp_path, monkeypatch):
+    """Una connessione che cade a meta' non deve lasciare un file troncato con il nome finale."""
+    import urllib.request
+
+    from boss_bench.application.reproduce import download
+
+    class RispostaInterrotta:
+        def __init__(self):
+            self.letture = 0
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *errore):
+            return False
+
+        def read(self, dimensione):
+            self.letture += 1
+            if self.letture > 1:
+                raise OSError("connessione interrotta")
+            return b"x" * dimensione
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda url, timeout: RispostaInterrotta())
+    destinazione = tmp_path / "rete.pt"
+    with pytest.raises(OSError, match="interrotta"):
+        download("http://esempio.invalid/rete.pt", destinazione)
+    assert not destinazione.exists()
+
+
 def test_piano_del_repository_valido():
     piano = read_plan("configs/riproduzione.yaml", RADICE)
     assert piano.results_dir == RADICE / "results"

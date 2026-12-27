@@ -28,8 +28,8 @@ dependencies = [
     "jsonschema>=4.26.0",
     # imagecorruptions importa pkg_resources, che fa parte di setuptools: senza, nessuna
     # perturbazione si carica. pkg_resources è deprecato, quindi il limite resta alla serie
-    # verificata (78.1.0, come in requirements.txt).
-    "setuptools>=78.1,<79",
+    # verificata (78.1.1, come in requirements.txt: la 78.1.0 ha la CVE-2025-47273).
+    "setuptools>=78.1.1,<79",
 ]
 
 [project.scripts]

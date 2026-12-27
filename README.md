@@ -94,9 +94,9 @@ Il comando esegue ogni coppia di rete e dataset, prima sulle immagini pulite e p
 
 - l'hash della configurazione;
 - il seme;
-- il commit Git (con `-dirty` se `src/`, `configs/`, `pyproject.toml` o `requirements.txt` hanno modifiche non registrate);
+- il commit Git (con `-dirty` se `src/`, `configs/`, `pyproject.toml` o `requirements.txt` hanno modifiche non registrate o file nuovi non ancora aggiunti a Git);
 - le versioni delle librerie;
-- il protocollo della rete: pre e post-elaborazione, soglia di confidenza, dispositivo.
+- il protocollo della rete: pre e post-elaborazione, soglia di confidenza, dispositivo. Le 132 righe di `results/run_log.jsonl` sono state scritte prima che il registro lo includesse e non lo contengono.
 
 Il file YAML e `--log` si leggono a partire da `--root`, che per impostazione predefinita è la cartella corrente. Un errore interrompe l'esecuzione con un messaggio esplicito. L'esempio usa YOLOv8n e Faster R-CNN su 5 immagini di ExDark: servono i pesi in `weights/` e ExDark in `data/exdark/`.
 

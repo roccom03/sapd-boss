@@ -122,6 +122,19 @@ def test_comando_report_solo_esecuzioni_del_piano(tmp_path, monkeypatch):
     assert "finta" in testo and "yolov8n" not in testo and "faster_rcnn" not in testo
 
 
+def test_registro_con_righe_senza_protocollo_della_rete(tmp_path):
+    """Le righe scritte prima del campo ``detector`` si leggono ancora, con il protocollo vuoto."""
+    vecchia = RunRecord("finta__finto", "h", 0, "abc", {}, "results/finti/finta__finto.jsonl").to_dict()
+    del vecchia["detector"]
+    nuova = RunRecord("altra__finto", "h", 0, "abc", {}, "results/finti/altra__finto.jsonl",
+                      detector={"confidence_threshold": 0.001}).to_dict()
+    registro = tmp_path / "run_log.jsonl"
+    registro.write_text(json.dumps(vecchia) + "\n" + json.dumps(nuova) + "\n", encoding="utf-8")
+    letti = logged_records(registro)
+    assert [(r.run_id, r.detector) for r in letti] == [
+        ("finta__finto", {}), ("altra__finto", {"confidence_threshold": 0.001})]
+
+
 def test_comando_report_senza_esecuzioni_del_piano(tmp_path):
     from tests.unit.application.finti import componenti, yaml_esperimento
 

@@ -25,7 +25,7 @@ def _immagine(path: Path, larghezza=40, altezza=20, modo="RGB") -> None:
     Image.new(modo, (larghezza, altezza)).save(path)
 
 
-# --- load_image ---------------------------------------------------------------------------
+# load_image
 
 
 @pytest.mark.parametrize("modo", ["RGB", "L", "RGBA", "P"])
@@ -46,7 +46,7 @@ def test_load_image_mancante(tmp_path):
         load_image(tmp_path / "manca.png")
 
 
-# --- CocoAdapter -------------------------------------------------------------------------
+# CocoAdapter
 
 
 @pytest.fixture
@@ -206,7 +206,7 @@ def test_coco_val2017_vero():
     assert len(campione.ground_truth) == 20
 
 
-# --- YoloFormatAdapter -------------------------------------------------------------------
+# YoloFormatAdapter
 
 
 @pytest.fixture
@@ -270,7 +270,7 @@ def test_yolo_max_images(tmp_path, cmap_yolo):
     assert [c.image_id for c in adattatore.samples()] == ["a", "b"]
 
 
-# --- HomeObjects-3K ----------------------------------------------------------------------
+# HomeObjects-3K
 
 
 def test_tabella_homeobjects_copre_tutte_le_classi():
@@ -296,7 +296,7 @@ def test_homeobjects_vero():
     assert adattatore.license == "AGPL-3.0"
 
 
-# --- Cityscapes e Foggy Cityscapes ------------------------------------------------------
+# Cityscapes e Foggy Cityscapes
 
 from boss_bench.data.adapters import (  # noqa: E402
     FOGGY_BETAS,
@@ -484,7 +484,7 @@ def test_tabella_cityscapes_copre_le_istanze():
     assert set(cmap.labels("cityscapes")) == set(INSTANCE_CLASSES.values())
 
 
-# --- BDD100K -----------------------------------------------------------------------------
+# BDD100K
 
 from boss_bench.data.adapters import TIMES_OF_DAY, WEATHERS, Bdd100kAdapter, boxes_from_bdd_label  # noqa: E402
 
@@ -656,7 +656,7 @@ def test_tabella_bdd100k_copre_le_categorie_con_riquadro():
     }
 
 
-# --- ExDark ------------------------------------------------------------------------------
+# ExDark
 
 from boss_bench.data.adapters import (  # noqa: E402
     EXDARK_CLASSES,
@@ -879,7 +879,7 @@ def test_exdark_vero():
     assert campione.image.dtype == np.uint8 and campione.image.shape[2] == 3
 
 
-# --- ACDC --------------------------------------------------------------------------------
+# ACDC
 
 from boss_bench.data.adapters import (  # noqa: E402
     ACDC_CONDITIONS,

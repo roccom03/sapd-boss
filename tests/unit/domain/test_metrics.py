@@ -175,7 +175,7 @@ def test_recall_per_nome_dal_yaml():
     assert (r.name, r.value) == ("AR@[.5:.95]_small", pytest.approx(0.3))
 
 
-# --- Metriche per dimensione e quota di mancati (ostacoli vicini, ACDC) -----------------
+# Metriche per dimensione e quota di mancati (ostacoli vicini, ACDC)
 
 from boss_bench.domain.metrics import MapAt50BySize, MapAt50Large, MissRate, matched_ground_truth  # noqa: E402
 

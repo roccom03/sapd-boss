@@ -59,7 +59,7 @@ class ReteFinta(DetectorAdapter):
         return dict(self.descrizione)
 
 
-# --- DetectorAdapter ---------------------------------------------------------------------
+# DetectorAdapter
 
 
 def test_predict_converte_filtra_e_ordina(cmap, immagine):
@@ -149,7 +149,7 @@ def test_sorgente_delle_classi_assente(cmap):
         ReteFinta([], class_map=cmap, class_source="coco")
 
 
-# --- verifica dei pesi -----------------------------------------------------------------
+# Verifica dei pesi
 
 
 def test_check_weights(tmp_path):
@@ -163,7 +163,7 @@ def test_check_weights(tmp_path):
         check_weights(tmp_path / "manca.bin", None)
 
 
-# --- TorchvisionDetector ---------------------------------------------------------------
+# TorchvisionDetector
 
 
 class ModelloTorchvisionFinto(torch.nn.Module):
@@ -264,7 +264,7 @@ def test_torchvision_architettura_reale_senza_pesi(architettura):
     assert len(coco_categories(architettura)) == 91
 
 
-# --- UltralyticsDetector ---------------------------------------------------------------
+# UltralyticsDetector
 
 
 class YoloFinto:
@@ -354,7 +354,7 @@ def test_ultralytics_metadata(cmap):
     assert "BGR" in meta["preprocessing"]
 
 
-# --- pesi veri (solo se scaricati con scripts/scarica_pesi.py) ------------------------
+# Pesi veri (solo se scaricati con scripts/scarica_pesi.py)
 
 PESI = yaml.safe_load((RADICE / "configs" / "weights.yaml").read_text(encoding="utf-8"))
 MANCANTI = [n for n, v in PESI.items() if not (RADICE / "weights" / v["file"]).is_file()]

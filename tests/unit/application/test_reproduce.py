@@ -84,7 +84,7 @@ def _zitto(_):
     pass
 
 
-# --- Piano ------------------------------------------------------------------------------
+# Piano
 
 def test_read_plan(radice):
     piano = read_plan("configs/riproduzione.yaml", radice)
@@ -133,7 +133,7 @@ def test_read_plan_yaml_rotto(radice):
         read_plan(piano, radice)
 
 
-# --- Pesi -------------------------------------------------------------------------------
+# Pesi
 
 def test_fetch_weights_scarica_solo_i_mancanti(radice):
     scarica = Scaricatore()
@@ -157,7 +157,7 @@ def test_fetch_weights_elenco_non_valido(radice, dati):
         fetch_weights(elenco, radice / "weights", fetch=Scaricatore(), report=_zitto)
 
 
-# --- Dati -------------------------------------------------------------------------------
+# Dati
 
 def test_check_datasets():
     righe = []
@@ -173,7 +173,7 @@ def test_check_datasets_vuoto():
         check_datasets(comp, ["vuoto"], report=_zitto)
 
 
-# --- reproduce --------------------------------------------------------------------------
+# reproduce
 
 def test_reproduce_senza_generatore_si_ferma_prima_di_tutto(radice):
     scarica = Scaricatore()
@@ -305,7 +305,7 @@ def test_download_rinomina_solo_a_file_completo(tmp_path):
     from boss_bench.application.reproduce import download
 
     sorgente = tmp_path / "sorgente.pt"
-    sorgente.write_bytes(b"x" * (3 << 20))  # piu' blocchi da 1 MiB
+    sorgente.write_bytes(b"x" * (3 << 20))  # più blocchi da 1 MiB
     destinazione = tmp_path / "pesi" / "rete.pt"
     destinazione.parent.mkdir()
     download(sorgente.as_uri(), destinazione)

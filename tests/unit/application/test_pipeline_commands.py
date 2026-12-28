@@ -38,7 +38,7 @@ def _meta(run_id="r"):
     )
 
 
-# --- Pipeline ----------------------------------------------------------------------------
+# Pipeline
 
 
 def test_pipeline_pulito_con_metriche():
@@ -129,7 +129,7 @@ def test_image_rng_indipendente_dall_ordine():
     assert a != image_rng(1, (("fog", 1),), "img2").integers(0, 10**9)
 
 
-# --- RunExperiment, BatchRunner, RunLog --------------------------------------------------
+# RunExperiment, BatchRunner, RunLog
 
 
 def _config(tmp_path, **kw):
@@ -170,7 +170,7 @@ def test_run_experiment_senza_registri_collegati(tmp_path):
 
 def test_run_experiment_metrica_sconosciuta(tmp_path):
     with pytest.raises(KeyError):
-        RunExperiment(_config(tmp_path, metrics=("boh",)), Pipeline(), componenti(), RADICE).execute()
+        RunExperiment(_config(tmp_path, metrics=("inesistente",)), Pipeline(), componenti(), RADICE).execute()
     assert not (tmp_path / "out").exists()
 
 
@@ -202,7 +202,7 @@ def test_run_log_e_batch_runner(tmp_path):
     assert [c.nome for c in runner.queue] == ["c"]
 
 
-# --- ConfigLoader e CLI ------------------------------------------------------------------
+# ConfigLoader e CLI
 
 
 def test_config_loader(tmp_path):
@@ -278,7 +278,7 @@ def test_cli_errori_espliciti(tmp_path, capsys):
         main(["run", str(yaml_esperimento(tmp_path, tmp_path)), "--root", str(RADICE)])
 
 
-# --- Ambiente ----------------------------------------------------------------------------
+# Ambiente
 
 
 def test_commit_sporco_solo_per_modifiche_a_codice_e_configurazioni(tmp_path):

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
-# ponytail: imagecorruptions 1.1.2 (ultima versione) usa np.float_ in fog(), rimosso in NumPy 2.
-# Alias equivalente; togliere se requirements.txt fissa numpy<2.
+# imagecorruptions 1.1.2 (ultima versione) usa np.float_ in fog(), rimosso in NumPy 2:
+# l'alias equivalente si può togliere se requirements.txt fissa numpy<2.
 if not hasattr(np, "float_"):
     np.float_ = np.float64
 

@@ -54,10 +54,10 @@ def test_dataset_percorsi_relativi_alla_radice(tmp_path):
 
 
 def test_dataset_senza_adapter_o_con_tipo_ignoto():
-    registro = DatasetRegistry({"d": {"root": "x"}, "e": {"adapter": "boh"}}, CMAP, RADICE)
+    registro = DatasetRegistry({"d": {"root": "x"}, "e": {"adapter": "inesistente"}}, CMAP, RADICE)
     with pytest.raises(ValueError, match="adapter"):
         registro.create("d")
-    with pytest.raises(UnknownComponentError, match="boh"):
+    with pytest.raises(UnknownComponentError, match="inesistente"):
         registro.create("e")
     assert {"coco", "homeobjects", "foggy_cityscapes", "bdd100k", "exdark"} <= set(registro.adapters.names())
     assert registro.adapters.get("coco") is CocoAdapter and registro.adapters.get("exdark") is ExDarkAdapter

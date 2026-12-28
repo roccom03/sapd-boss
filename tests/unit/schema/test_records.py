@@ -17,7 +17,7 @@ from boss_bench.schema import (
 
 from .conftest import metadati
 
-# --- Detection -----------------------------------------------------------------------------
+# Detection
 
 
 def test_detection_valida_e_andata_ritorno():
@@ -66,7 +66,7 @@ def test_detection_from_dict_campi_mancanti_o_in_piu(dati, campo):
     assert exc.value.field == campo
 
 
-# --- Sample ---------------------------------------------------------------------------------
+# Sample
 
 
 def test_sample_valido():
@@ -94,7 +94,7 @@ def test_sample_non_valido(image_id, image, gt, campo):
     assert exc.value.field == campo
 
 
-# --- MetricResult ---------------------------------------------------------------------------
+# MetricResult
 
 
 def test_metric_result_valido_e_andata_ritorno():
@@ -119,7 +119,7 @@ def test_metric_result_non_valido(name, library, value, campo):
     assert exc.value.field == campo
 
 
-# --- RunMetadata ----------------------------------------------------------------------------
+# RunMetadata
 
 
 def test_run_metadata_contiene_i_campi_di_rnf3_e_rnf6(meta):
@@ -161,7 +161,7 @@ def test_run_metadata_from_dict_campo_mancante(meta):
     assert exc.value.field == "image_decoding"
 
 
-# --- Condizioni -----------------------------------------------------------------------------
+# Condizioni
 
 
 def test_normalize_perturbations_accetta_coppie_e_dizionari():

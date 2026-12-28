@@ -71,7 +71,8 @@ RNF6 Tracciabilità
   configurazione; il report indica per ogni tabella il file sorgente e il comando. Le 132
   esecuzioni del registro hanno il commit marcato \path{-dirty}: il banco considerava
   modificato anche \path{results/run_log.jsonl}, che aggiorna dopo ogni esecuzione, quindi il
-  marchio non distingue un codice modificato da un registro aggiornato.
+  marchio non distingue un codice modificato da un registro aggiornato. Ora il marchio guarda
+  solo codice, configurazioni e dipendenze.
 & \path{results/run_log.jsonl}; \path{tests/unit/output/test_report.py}. \\
 \addlinespace
 RNF7 Rigenerabilità
@@ -90,9 +91,9 @@ RNF7 Rigenerabilità
 RNF8 Gestione degli errori
 & File mancanti, classi non mappate, nomi sconosciuti nella configurazione, pesi con hash
   sbagliato e metriche non definite fermano l'esecuzione con un messaggio che dice cosa manca;
-  nel codice ogni \path{except} rilancia un errore esplicito, tranne due casi voluti: un
-  percorso fuori dalla radice si mostra assoluto, e un ricampionamento del bootstrap senza
-  statistica definita si conta nel campo \path{undefined}.
+  nel codice ogni \path{except} rilancia un errore esplicito, tranne un caso voluto: un
+  ricampionamento del bootstrap senza statistica definita si conta nel campo
+  \path{undefined}.
 & Test che citano RNF8 in \path{tests/unit/}; ricerca nel codice di \path{src/}. \\
 \addlinespace
 RNF9 Licenze e privacy

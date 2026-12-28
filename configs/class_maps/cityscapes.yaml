@@ -1,5 +1,5 @@
 # Classi di Cityscapes con istanze (usate anche da Foggy Cityscapes) verso lo spazio comune,
-# per ora uguale ai nomi COCO (provvisorio). null = classe senza equivalente COCO.
+# che usa i nomi COCO delle reti pre-addestrate. null = classe senza equivalente COCO.
 source: cityscapes
 classes:
   "person": "person"

@@ -68,6 +68,12 @@ class PluginRegistry:
     def get(self, name: str) -> Callable[..., Any]:
         """Restituisce la fabbrica registrata con ``name``.
 
+        Args:
+            name: Nome del componente.
+
+        Returns:
+            La fabbrica registrata.
+
         Raises:
             UnknownComponentError: Se il nome non è registrato.
         """
@@ -129,6 +135,14 @@ class DatasetRegistry:
     @classmethod
     def from_file(cls, path: str | Path, class_map: ClassMap, root: str | Path) -> DatasetRegistry:
         """Legge le definizioni da un file YAML.
+
+        Args:
+            path: File delle definizioni (``configs/datasets.yaml``).
+            class_map: Tabella di corrispondenza delle classi.
+            root: Radice del repository, da cui si risolvono le cartelle dei dati.
+
+        Returns:
+            Il registro dei dataset.
 
         Raises:
             FileNotFoundError: Se il file non esiste.
@@ -207,6 +221,14 @@ class DetectorRegistry:
     @classmethod
     def from_file(cls, path: str | Path, class_map: ClassMap, weights_dir: str | Path) -> DetectorRegistry:
         """Legge le definizioni da un file YAML.
+
+        Args:
+            path: File delle definizioni (``configs/weights.yaml``).
+            class_map: Tabella di corrispondenza delle classi.
+            weights_dir: Cartella dei pesi (``weights/``).
+
+        Returns:
+            Il registro delle reti.
 
         Raises:
             FileNotFoundError: Se il file non esiste.

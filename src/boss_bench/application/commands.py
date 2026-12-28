@@ -84,6 +84,9 @@ class Components:
             **extra: ``perturbations``, ``metrics`` ed ``evaluator_factory`` da usare al posto
                 di quelli del dominio; ``None`` lascia il registro scollegato.
 
+        Returns:
+            I componenti, pronti per :class:`RunExperiment`.
+
         Raises:
             FileNotFoundError: Se manca un file di configurazione.
             TypeError: Se ``extra`` contiene una chiave diversa dalle tre ammesse.
@@ -104,6 +107,13 @@ class Components:
     def perturbation(self, condition: Condition, seed: int) -> Perturbation:
         """Costruisce la perturbazione di una condizione non vuota.
 
+        Args:
+            condition: Condizione, cioè le coppie ``(perturbazione, intensità)`` da comporre.
+            seed: Seme della perturbazione.
+
+        Returns:
+            La perturbazione composta.
+
         Raises:
             ComponentNotAvailableError: Se il registro delle perturbazioni non è collegato.
         """
@@ -115,6 +125,12 @@ class Components:
 
     def evaluator(self, names: Sequence[str]) -> Evaluator:
         """Costruisce l'Evaluator con le metriche ``names``.
+
+        Args:
+            names: Nomi delle metriche registrate.
+
+        Returns:
+            L'Evaluator con le metriche, nell'ordine dato.
 
         Raises:
             ComponentNotAvailableError: Se il registro delle metriche o l'Evaluator non sono
@@ -139,6 +155,10 @@ class RunRecord:
         library_versions: Versioni di Python e delle librerie.
         results_path: File JSON Lines dei risultati.
         config: Configurazione completa dell'esperimento.
+        detector: Protocollo della rete come lo descrive ``Detector.metadata()``:
+            pre e post-elaborazione, soglia di confidenza, origine delle classi e dispositivo,
+            che influenzano le metriche ma non hanno un campo nel record ``run`` del formato.
+            Vuoto nelle righe del registro scritte prima che il campo esistesse.
     """
 
     run_id: str
@@ -148,6 +168,7 @@ class RunRecord:
     library_versions: dict[str, str]
     results_path: str
     config: dict[str, Any] = field(default_factory=dict)
+    detector: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Restituisce il record come dizionario serializzabile in JSON."""
@@ -170,6 +191,9 @@ class RunLog:
 
     def append(self, record: RunRecord) -> None:
         """Aggiunge un record al file e alla lista.
+
+        Args:
+            record: Traccia dell'esecuzione.
 
         Raises:
             TypeError: Se ``record`` non è un :class:`RunRecord`.
@@ -269,10 +293,7 @@ class RunExperiment(Command):
         path = self.results_path
         path.parent.mkdir(parents=True, exist_ok=True)
         results.to_jsonl(path)
-        try:
-            shown = path.relative_to(self.root).as_posix()
-        except ValueError:
-            shown = path.as_posix()
+        shown = path.relative_to(self.root).as_posix() if path.is_relative_to(self.root) else path.as_posix()
         return RunRecord(
             run_id=config.run_id,
             config_hash=config.hash(),
@@ -281,6 +302,7 @@ class RunExperiment(Command):
             library_versions=versions,
             results_path=shown,
             config=config.to_dict(),
+            detector=described,
         )
 
 
@@ -297,6 +319,9 @@ class BatchRunner:
 
     def submit(self, command: Command) -> None:
         """Mette in coda un comando.
+
+        Args:
+            command: Comando da eseguire con :meth:`run_all`.
 
         Raises:
             TypeError: Se ``command`` non è un :class:`Command`.

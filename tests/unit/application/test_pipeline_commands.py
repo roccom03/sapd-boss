@@ -1,6 +1,7 @@
 """Test di Pipeline, RunExperiment, BatchRunner, RunLog, ConfigLoader e CLI."""
 
 import json
+from pathlib import Path
 import subprocess
 
 import numpy as np
@@ -151,6 +152,9 @@ def test_run_experiment_scrive_risultati_validi(tmp_path):
     assert run.library_versions == record.library_versions
     assert [r["perturbations"] for r in rs.metric_table()] == [[], [{"name": "rumore", "severity": 1}], [{"name": "rumore", "severity": 3}]]
     assert record.config_hash == comando.config.hash() and record.config["seed"] == 7
+    # Il protocollo della rete, che non ha un campo nel record run, resta nel registro.
+    assert record.detector["preprocessing"] == "nessuno" and record.detector["score_threshold"] == 0.05
+    assert json.loads(json.dumps(record.to_dict()))["detector"] == record.detector
     assert componenti_finti.perturbations.chiamate == [([{"name": "rumore", "severity": 1}], 7), ([{"name": "rumore", "severity": 3}], 7)]
 
 
@@ -216,6 +220,55 @@ def test_run_experiments_e_registro_predefinito(tmp_path):
     assert (tmp_path / "out" / RUN_LOG_NAME).is_file()
 
 
+def test_run_experiments_percorsi_relativi_alla_radice(tmp_path, monkeypatch):
+    """File degli esperimenti e --log relativi si leggono da --root, non dalla cartella corrente."""
+    radice = tmp_path / "repo"
+    (radice / "configs").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(radice)], check=True)
+    subprocess.run(["git", "-C", str(radice), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "0"], check=True)
+    yaml_esperimento(radice / "configs", "results/finti")
+    altrove = tmp_path / "altrove"
+    altrove.mkdir()
+    monkeypatch.chdir(altrove)
+    (record,) = run_experiments(Path("configs/esperimento.yaml"), radice, Path("results/run_log.jsonl"), components=componenti())
+    assert record.results_path == "results/finti/finta__finto.jsonl"
+    assert (radice / "results" / RUN_LOG_NAME).is_file()
+    assert not (radice / "results" / "finti" / RUN_LOG_NAME).exists()
+    assert not any(altrove.iterdir())
+
+
+def test_run_serie_del_piano_nel_registro_del_piano(tmp_path):
+    """Una serie del piano si registra in results/run_log.jsonl anche senza --log; un altro registro è un errore (RNF6)."""
+    radice = tmp_path / "repo"
+    (radice / "configs" / "altro").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(radice)], check=True)
+    subprocess.run(["git", "-C", str(radice), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "0"], check=True)
+    del_piano = yaml_esperimento(radice / "configs", "results/finti")
+    (radice / "configs" / "riproduzione.yaml").write_text(
+        "results_dir: results\nreport_dir: results/report\nexperiments:\n  - configs/esperimento.yaml\n", encoding="utf-8"
+    )
+    registro = radice / "results" / RUN_LOG_NAME
+    righe = lambda: registro.read_text(encoding="utf-8").splitlines()
+
+    run_experiments(Path("configs/esperimento.yaml"), radice, components=componenti())
+    assert len(righe()) == 1
+    assert not (radice / "results" / "finti" / RUN_LOG_NAME).exists()
+
+    risultati = radice / "results" / "finti" / "finta__finto.jsonl"
+    prima = risultati.stat().st_mtime_ns
+    with pytest.raises(ConfigError, match="serie di"):
+        run_experiments(del_piano, radice, Path("results/finti/run_log.jsonl"), components=componenti())
+    assert risultati.stat().st_mtime_ns == prima  # fermato prima di eseguire
+    assert not (radice / "results" / "finti" / RUN_LOG_NAME).exists()
+
+    run_experiments(del_piano, radice, radice / "results" / "." / RUN_LOG_NAME, components=componenti())
+    assert len(righe()) == 2
+
+    run_experiments(yaml_esperimento(radice / "configs" / "altro", "results/altro"), radice, components=componenti())
+    assert (radice / "results" / "altro" / RUN_LOG_NAME).is_file()
+    assert len(righe()) == 2
+
+
 def test_cli_errori_espliciti(tmp_path, capsys):
     with pytest.raises(SystemExit):
         main([])
@@ -228,23 +281,35 @@ def test_cli_errori_espliciti(tmp_path, capsys):
 # --- Ambiente ----------------------------------------------------------------------------
 
 
-def test_commit_sporco_solo_per_modifiche_fuori_da_results(tmp_path):
-    """Il registro aggiornato in ``results/`` non marca il commit come "-dirty"; il codice sì (RNF6)."""
+def test_commit_sporco_solo_per_modifiche_a_codice_e_configurazioni(tmp_path):
+    """Registro, documentazione e file fuori dal codice non marcano il commit "-dirty"; codice, configurazioni e dipendenze sì (RNF6)."""
     git = lambda *args: subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
     git("init", "-q")
-    (tmp_path / "results").mkdir()
-    (tmp_path / "results/run_log.jsonl").write_text("{}\n", encoding="utf-8")
-    (tmp_path / "codice.py").write_text("x = 1\n", encoding="utf-8")
+    codice = ("src/codice.py", "configs/x.yaml", "pyproject.toml", "requirements.txt")
+    for nome in ("results/run_log.jsonl", "docs/relazione.tex", "README.md", *codice):
+        (tmp_path / nome).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / nome).write_text("x = 1\n", encoding="utf-8")
     git("add", ".")
     git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "inizio")
     pulito = git_commit(tmp_path)
     assert len(pulito) == 40
-    with (tmp_path / "results/run_log.jsonl").open("a", encoding="utf-8") as file:
-        file.write("{}\n")
+    for nome in ("results/run_log.jsonl", "docs/relazione.tex", "README.md"):
+        with (tmp_path / nome).open("a", encoding="utf-8") as file:
+            file.write("altro\n")
+    for nome in ("results/nuovo.jsonl", "docs/nuovo.tex"):
+        (tmp_path / nome).write_text("nuovo\n", encoding="utf-8")
     assert git_commit(tmp_path) == pulito
     assert git_commit(tmp_path / "results") == pulito
-    (tmp_path / "codice.py").write_text("x = 2\n", encoding="utf-8")
-    assert git_commit(tmp_path / "results") == pulito + "-dirty"
+    for nome in codice:
+        (tmp_path / nome).write_text("x = 2\n", encoding="utf-8")
+        assert git_commit(tmp_path / "results") == pulito + "-dirty", nome
+        git("checkout", "-q", "--", nome)
+    assert git_commit(tmp_path) == pulito
+    for nome in ("configs/class_maps/nuova.yaml", "src/nuovo.py"):  # file nuovi non ancora aggiunti a Git
+        (tmp_path / nome).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / nome).write_text("x = 3\n", encoding="utf-8")
+        assert git_commit(tmp_path) == pulito + "-dirty", nome
+        (tmp_path / nome).unlink()
 
 
 def test_ambiente(tmp_path):

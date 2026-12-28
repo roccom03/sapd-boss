@@ -1,5 +1,5 @@
-# Le 12 classi di ExDark (nomi dei file bbGt) verso lo spazio comune, per ora uguale ai nomi
-# COCO (provvisorio). Tutte hanno un equivalente COCO.
+# Le 12 classi di ExDark (nomi dei file bbGt) verso lo spazio comune, che usa i nomi COCO
+# delle reti pre-addestrate. Tutte hanno un equivalente COCO.
 source: exdark
 classes:
   "Bicycle": "bicycle"

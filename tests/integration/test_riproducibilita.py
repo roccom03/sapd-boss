@@ -128,3 +128,27 @@ def test_yolov8n_perturbata_con_metriche_su_exdark_vero(tmp_path):
     assert risultati[0] == risultati[1]
     assert risultati[0].count(b'"record":"prediction"') == 6
     assert risultati[0].count(b'"record":"metric"') == 6
+
+
+def test_perturbazioni_uguali_in_un_altro_processo():
+    """RNF1: un processo Python nuovo produce gli stessi byte per ogni perturbazione e intensità.
+
+    Esclude stati nascosti del processo (semi globali, cache) che due chiamate nello stesso
+    processo non vedrebbero.
+    """
+    import hashlib
+    import json
+    import subprocess
+    import sys
+
+    codice = (
+        "import hashlib, json\n"
+        "from tests.integration.test_riproducibilita import _perturbata, _tutte\n"
+        "print(json.dumps([hashlib.sha256(_perturbata(n, i, 0)).hexdigest() for n, i in _tutte()]))\n"
+    )
+    fatto = subprocess.run(
+        [sys.executable, "-W", "ignore", "-c", codice], cwd=RADICE, capture_output=True, text=True, check=True
+    )
+    altro_processo = json.loads(fatto.stdout.strip().splitlines()[-1])
+    questo_processo = [hashlib.sha256(_perturbata(n, i, 0)).hexdigest() for n, i in _tutte()]
+    assert altro_processo == questo_processo

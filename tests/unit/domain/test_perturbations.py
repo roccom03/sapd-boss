@@ -110,6 +110,16 @@ def test_invalid_severity(severity):
         Rain(Identity(), severity)
 
 
+@pytest.mark.parametrize("name", NAMES)
+def test_change_grows_with_severity(name):
+    """Ogni perturbazione si allontana di più dall'immagine pulita a ogni livello di intensità."""
+    y, x = np.mgrid[0:120, 0:160]
+    img = np.stack([x * 1.5, y * 2, (x + y) * 0.9], axis=-1).astype(np.uint8)
+    img[30:90, 40:120] = np.random.default_rng(5).integers(0, 255, (60, 80, 3))
+    change = [np.abs(run([{"name": name, "severity": s}], img, 0).astype(float) - img).mean() for s in range(1, 6)]
+    assert all(a < b for a, b in zip(change, change[1:])), change
+
+
 def test_darkness_gets_darker_with_severity(image):
     means = [run([{"name": "darkness", "severity": s}], image, 0).mean() for s in range(1, 6)]
     assert means == sorted(means, reverse=True)

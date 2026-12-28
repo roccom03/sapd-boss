@@ -1,4 +1,4 @@
-# HomeObjects-3K (12 classi) verso lo spazio comune, per ora uguale ai nomi COCO (provvisorio).
+# HomeObjects-3K (12 classi) verso lo spazio comune, che usa i nomi COCO delle reti pre-addestrate.
 # null = classe senza equivalente COCO: i riquadri si scartano, perché le reti pre-addestrate
 # su COCO non possono riconoscerla.
 source: homeobjects

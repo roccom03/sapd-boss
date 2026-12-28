@@ -2,7 +2,7 @@
 
 :class:`ReportDirector` legge una serie di risultati (:class:`~boss_bench.schema.ResultSet`) e
 guida un :class:`ReportBuilder` passo per passo: metadati, una tabella per metrica, le curve di
-degrado per rete e metrica, le note. :class:`MarkdownReportBuilder` e
+degrado per rete, dataset e metrica, le note. :class:`MarkdownReportBuilder` e
 :class:`LatexReportBuilder` producono lo stesso report in due formati; le curve sono disegnate
 con Matplotlib in file PNG condivisi.
 
@@ -81,7 +81,12 @@ class ReportBuilder(ABC):
         """
 
     def add_degradation_curve(
-        self, metric: str, network: str, points: dict[str, list[tuple[int, float]]], source: str
+        self,
+        metric: str,
+        network: str,
+        points: dict[str, list[tuple[int, float]]],
+        source: str,
+        dataset: str | None = None,
     ) -> None:
         """Disegna le curve di degrado di una rete per una metrica e le aggiunge al report.
 
@@ -91,22 +96,31 @@ class ReportBuilder(ABC):
             points: Per ogni perturbazione, le coppie ``(intensità, valore)``; l'intensità 0 è
                 il riferimento pulito.
             source: File dei risultati da cui vengono i numeri.
+            dataset: Dataset delle curve; entra nel nome del file e nel titolo, così due
+                dataset perturbati della stessa serie non si sovrascrivono.
+
+        Raises:
+            FileExistsError: Se questo report ha già scritto una figura con lo stesso nome.
         """
         self.directory.mkdir(parents=True, exist_ok=True)
-        path = self.directory / f"curva_{_slug(network)}_{_slug(metric)}.png"
+        parts = [network] if dataset is None else [network, dataset]
+        path = self.directory / f"curva_{'_'.join(_slug(p) for p in parts)}_{_slug(metric)}.png"
+        if path in self.figures:
+            raise FileExistsError(f"figura già scritta in questo report: {path}")
         fig, ax = plt.subplots(figsize=(6, 4))
         for perturbation, values in sorted(points.items()):
             ax.plot([s for s, _ in values], [v for _, v in values], marker="o", label=perturbation)
         ax.set_xlabel("intensità (0 = pulito)")
         ax.set_ylabel(metric)
-        ax.set_title(f"{network}: {metric}")
+        ax.set_title(f"{network}: {metric}" if dataset is None else f"{network}, {dataset}: {metric}")
         ax.grid(alpha=0.3)
         ax.legend(fontsize="small")
         fig.tight_layout()
         fig.savefig(path, dpi=150)
         plt.close(fig)
         self.figures.append(path)
-        self._add_figure(path, f"{network}, {metric}", source)
+        label = network if dataset is None else f"{network} su {dataset}"
+        self._add_figure(path, f"{label}, {metric}", source)
 
     @abstractmethod
     def _add_figure(self, path: Path, caption: str, source: str) -> None:
@@ -122,7 +136,11 @@ class ReportBuilder(ABC):
 
     @abstractmethod
     def get_report(self) -> RobustnessReport:
-        """Scrive il report su disco e lo restituisce."""
+        """Scrive il report su disco e lo restituisce.
+
+        Returns:
+            Il report, con il file scritto, le figure e le fonti dei numeri.
+        """
 
 
 class MarkdownReportBuilder(ReportBuilder):
@@ -132,7 +150,12 @@ class MarkdownReportBuilder(ReportBuilder):
         super().__init__(directory)
         self.lines: list[str] = ["# Report di robustezza", ""]
 
-    def add_metadata(self, meta: dict[str, Any]) -> None:  # noqa: D102
+    def add_metadata(self, meta: dict[str, Any]) -> None:
+        """Aggiunge i metadati come elenco puntato in grassetto.
+
+        Args:
+            meta: Coppie nome-valore; un valore lista diventa un elenco annidato.
+        """
         for key, value in meta.items():
             if isinstance(value, list):
                 self.lines += [f"- **{key}**:", *(f"  - {v}" for v in value)]
@@ -140,7 +163,14 @@ class MarkdownReportBuilder(ReportBuilder):
                 self.lines.append(f"- **{key}**: {value}")
         self.lines.append("")
 
-    def add_table(self, title: str, rows: list[list[str]], source: str) -> None:  # noqa: D102
+    def add_table(self, title: str, rows: list[list[str]], source: str) -> None:
+        """Aggiunge una tabella Markdown con il titolo come sezione e la fonte sotto.
+
+        Args:
+            title: Titolo della tabella.
+            rows: Righe di celle già formattate; la prima è l'intestazione.
+            source: File dei risultati da cui vengono i numeri.
+        """
         self.sources.append(source)
         self.lines += [f"## {title}", "", "| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
         self.lines += ["| " + " | ".join(row) + " |" for row in rows[1:]]
@@ -150,10 +180,20 @@ class MarkdownReportBuilder(ReportBuilder):
         self.sources.append(source)
         self.lines += [f"![{caption}]({path.name})", "", f"Fonte: `{source}`", ""]
 
-    def add_notes(self, text: str) -> None:  # noqa: D102
+    def add_notes(self, text: str) -> None:
+        """Aggiunge la sezione delle note.
+
+        Args:
+            text: Testo semplice.
+        """
         self.lines += ["## Note", "", text, ""]
 
-    def get_report(self) -> RobustnessReport:  # noqa: D102
+    def get_report(self) -> RobustnessReport:
+        """Scrive ``report.md`` e lo restituisce con le figure e le fonti.
+
+        Returns:
+            Il report scritto.
+        """
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / "report.md"
         path.write_text("\n".join(self.lines), encoding="utf-8", newline="\n")
@@ -175,14 +215,26 @@ class LatexReportBuilder(ReportBuilder):
         self.graphics_dir = graphics_dir
         self.lines: list[str] = []
 
-    def add_metadata(self, meta: dict[str, Any]) -> None:  # noqa: D102
+    def add_metadata(self, meta: dict[str, Any]) -> None:
+        """Aggiunge i metadati come ``itemize``, con i caratteri speciali protetti.
+
+        Args:
+            meta: Coppie nome-valore; un valore lista diventa un elenco separato da virgole.
+        """
         self.lines.append(r"\begin{itemize}")
         for key, value in meta.items():
             text = ", ".join(map(str, value)) if isinstance(value, list) else str(value)
             self.lines.append(rf"  \item \textbf{{{_tex(key)}}}: {_tex(text)}")
         self.lines += [r"\end{itemize}", ""]
 
-    def add_table(self, title: str, rows: list[list[str]], source: str) -> None:  # noqa: D102
+    def add_table(self, title: str, rows: list[list[str]], source: str) -> None:
+        """Aggiunge una tabella ``booktabs`` con la fonte nella didascalia.
+
+        Args:
+            title: Titolo della tabella.
+            rows: Righe di celle già formattate; la prima è l'intestazione.
+            source: File dei risultati da cui vengono i numeri.
+        """
         self.sources.append(source)
         self.lines += [
             r"\begin{table}[htbp]",
@@ -214,10 +266,20 @@ class LatexReportBuilder(ReportBuilder):
         """Percorso della figura come lo vede LaTeX."""
         return path.name if self.graphics_dir is None else f"{self.graphics_dir}/{path.name}"
 
-    def add_notes(self, text: str) -> None:  # noqa: D102
+    def add_notes(self, text: str) -> None:
+        """Aggiunge le note come paragrafo, con i caratteri speciali protetti.
+
+        Args:
+            text: Testo semplice.
+        """
         self.lines += [_tex(text), ""]
 
-    def get_report(self) -> RobustnessReport:  # noqa: D102
+    def get_report(self) -> RobustnessReport:
+        """Scrive ``report.tex`` e lo restituisce con le figure e le fonti.
+
+        Returns:
+            Il report scritto.
+        """
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.directory / "report.tex"
         path.write_text("\n".join(self.lines), encoding="utf-8", newline="\n")
@@ -265,11 +327,12 @@ class ReportDirector:
                 cells = [_fmt(values.get((dataset, condition, n))) for n in networks]
                 table.append([dataset, condition, *cells])
             self.builder.add_table(metric, table, source)
-        curves: dict[tuple[str, str], dict[str, list[tuple[int, float]]]] = {}
+        curves: dict[tuple[str, str, str], dict[str, list[tuple[int, float]]]] = {}
         for curve in results.curves():
-            curves.setdefault((curve["network"], curve["metric"]), {})[curve["perturbation"]] = curve["points"]
-        for (network, metric), points in sorted(curves.items()):
-            self.builder.add_degradation_curve(metric, network, points, source)
+            key = (curve["network"], _dataset(curve), curve["metric"])
+            curves.setdefault(key, {})[curve["perturbation"]] = curve["points"]
+        for (network, dataset, metric), points in sorted(curves.items()):
+            self.builder.add_degradation_curve(metric, network, points, source, dataset=dataset)
         self.builder.add_notes(
             "Valori calcolati dal banco sui file della serie indicati come fonte; una cella vuota "
             "indica una condizione non misurata per quella rete. Nelle curve l'intensità 0 è il "

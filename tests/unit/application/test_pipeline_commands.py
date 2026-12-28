@@ -237,6 +237,38 @@ def test_run_experiments_percorsi_relativi_alla_radice(tmp_path, monkeypatch):
     assert not any(altrove.iterdir())
 
 
+def test_run_serie_del_piano_nel_registro_del_piano(tmp_path):
+    """Una serie del piano si registra in results/run_log.jsonl anche senza --log; un altro registro è un errore (RNF6)."""
+    radice = tmp_path / "repo"
+    (radice / "configs" / "altro").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(radice)], check=True)
+    subprocess.run(["git", "-C", str(radice), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "0"], check=True)
+    del_piano = yaml_esperimento(radice / "configs", "results/finti")
+    (radice / "configs" / "riproduzione.yaml").write_text(
+        "results_dir: results\nreport_dir: results/report\nexperiments:\n  - configs/esperimento.yaml\n", encoding="utf-8"
+    )
+    registro = radice / "results" / RUN_LOG_NAME
+    righe = lambda: registro.read_text(encoding="utf-8").splitlines()
+
+    run_experiments(Path("configs/esperimento.yaml"), radice, components=componenti())
+    assert len(righe()) == 1
+    assert not (radice / "results" / "finti" / RUN_LOG_NAME).exists()
+
+    risultati = radice / "results" / "finti" / "finta__finto.jsonl"
+    prima = risultati.stat().st_mtime_ns
+    with pytest.raises(ConfigError, match="serie di"):
+        run_experiments(del_piano, radice, Path("results/finti/run_log.jsonl"), components=componenti())
+    assert risultati.stat().st_mtime_ns == prima  # fermato prima di eseguire
+    assert not (radice / "results" / "finti" / RUN_LOG_NAME).exists()
+
+    run_experiments(del_piano, radice, radice / "results" / "." / RUN_LOG_NAME, components=componenti())
+    assert len(righe()) == 2
+
+    run_experiments(yaml_esperimento(radice / "configs" / "altro", "results/altro"), radice, components=componenti())
+    assert (radice / "results" / "altro" / RUN_LOG_NAME).is_file()
+    assert len(righe()) == 2
+
+
 def test_cli_errori_espliciti(tmp_path, capsys):
     with pytest.raises(SystemExit):
         main([])

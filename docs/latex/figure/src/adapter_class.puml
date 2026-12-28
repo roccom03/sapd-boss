@@ -32,7 +32,7 @@ package "Livello di dominio" {
     - model: ultralytics.YOLO
   }
   class "Faster R-CNN, SSDlite\n(torchvision)" as TV <<Adaptee>>
-  class "YOLOv8n\n(Ultralytics)" as YO <<Adaptee>>
+  class "YOLOv8n, YOLO11n\n(Ultralytics)" as YO <<Adaptee>>
 }
 
 class Sample <<boss.perception/0.1>> {

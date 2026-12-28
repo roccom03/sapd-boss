@@ -227,6 +227,18 @@ def test_miss_rate_filtra_per_area_solo_gli_oggetti_annotati():
         MissRate("large").compute([[det(grande, 0.9)]], [[gt(sotto_soglia)]])
 
 
+def test_miss_rate_estremi_delle_fasce_inclusi_come_pycocotools():
+    """Un oggetto di area esattamente 32² o 96² conta in entrambe le fasce vicine, come nella mAP per fascia."""
+    confine_32, confine_96 = (0, 0, 32, 32), (0, 0, 96, 96)
+    for riquadro, fasce in ((confine_32, ("small", "medium")), (confine_96, ("medium", "large"))):
+        for fascia in fasce:
+            assert MissRate(fascia).compute([[]], [[gt(riquadro)]]).value == 1.0, fascia
+            trovato = MapAt50BySize(fascia).compute([[det(riquadro, 0.9)]], [[gt(riquadro)]])
+            assert trovato.value == pytest.approx(1.0), fascia
+    with pytest.raises(ValueError, match="nessun oggetto"):
+        MissRate("large").compute([[]], [[gt(confine_32)]])
+
+
 def test_miss_rate_soglia_operativa():
     """Due grandi: uno trovato a 0,9, l'altro solo a 0,2 (sotto 0,25); il piccolo non conta."""
     truth = [[gt(GRANDE_1), gt(GRANDE_2), gt(PICCOLO)]]

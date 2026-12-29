@@ -496,5 +496,11 @@
     "seen": 1798558025.3566115,
     "ast_hash": "e6cf3b4a2d6fc7269a5f5dce4279ff54",
     "semantic_hash": ""
+  },
+  "tests/integration/test_confronta_riproduzione.py": {
+    "mtime": 1798578405.212472,
+    "seen": 1798578413.10408,
+    "ast_hash": "562553031d6d535444ca328cf44019a1",
+    "semantic_hash": ""
   }
 }

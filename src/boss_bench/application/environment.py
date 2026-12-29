@@ -91,6 +91,27 @@ def library_versions(packages: tuple[str, ...] = TRACKED_PACKAGES) -> dict[str, 
     return versions
 
 
+def processor_name() -> str:
+    """Nome del processore, per accompagnare le misure di tempo (RNF10).
+
+    Returns:
+        Su Linux il ``model name`` di ``/proc/cpuinfo``, altrove :func:`platform.processor`.
+
+    Raises:
+        RuntimeError: Se il sistema non dice quale processore ha.
+    """
+    cpuinfo = Path("/proc/cpuinfo")
+    if cpuinfo.is_file():
+        for line in cpuinfo.read_text(encoding="utf-8", errors="replace").splitlines():
+            key, _, value = line.partition(":")
+            if key.strip() == "model name" and value.strip():
+                return value.strip()
+    name = platform.processor().strip()
+    if not name:
+        raise RuntimeError("il sistema non indica il nome del processore")
+    return name
+
+
 def config_hash(config: dict[str, Any]) -> str:
     """Calcola lo SHA-256 di una configurazione in forma canonica (chiavi ordinate, JSON).
 

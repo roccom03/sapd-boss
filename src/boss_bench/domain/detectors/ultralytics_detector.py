@@ -134,28 +134,31 @@ class UltralyticsDetector(DetectorAdapter):
     def _raw_predict(
         self, image: np.ndarray
     ) -> list[tuple[tuple[float, float, float, float], str, float]]:
-        bgr = np.ascontiguousarray(image[..., ::-1])
-        results = self.model.predict(
-            source=bgr,
-            imgsz=self.imgsz,
-            conf=self.score_threshold,
-            iou=self.iou,
-            max_det=self.max_det,
-            device=self.device,
-            verbose=False,
-        )
-        if len(results) != 1:
-            raise RuntimeError(f"{self.network}: attesi i risultati di 1 immagine, ricevuti {len(results)}")
-        boxes = results[0].boxes
-        names = results[0].names
-        result = []
-        for box, index, score in zip(
-            boxes.xyxy.cpu().tolist(), boxes.cls.cpu().tolist(), boxes.conf.cpu().tolist(), strict=True
-        ):
-            index = int(index)
-            if index not in names:
-                raise IndexError(f"{self.network}: indice di classe {index} senza nome")
-            result.append((tuple(box), names[index], float(score)))
+        with self._stage("preprocess"):
+            bgr = np.ascontiguousarray(image[..., ::-1])
+        with self._stage("model"):
+            results = self.model.predict(
+                source=bgr,
+                imgsz=self.imgsz,
+                conf=self.score_threshold,
+                iou=self.iou,
+                max_det=self.max_det,
+                device=self.device,
+                verbose=False,
+            )
+        with self._stage("postprocess"):
+            if len(results) != 1:
+                raise RuntimeError(f"{self.network}: attesi i risultati di 1 immagine, ricevuti {len(results)}")
+            boxes = results[0].boxes
+            names = results[0].names
+            result = []
+            for box, index, score in zip(
+                boxes.xyxy.cpu().tolist(), boxes.cls.cpu().tolist(), boxes.conf.cpu().tolist(), strict=True
+            ):
+                index = int(index)
+                if index not in names:
+                    raise IndexError(f"{self.network}: indice di classe {index} senza nome")
+                result.append((tuple(box), names[index], float(score)))
         return result
 
     def _describe(self) -> dict[str, Any]:

@@ -84,7 +84,7 @@ Le pagine finiscono in `docs/api/_build/html/index.html`.
 
 ## Eseguire un esperimento
 
-Un esperimento si descrive in un file YAML in `configs/experiments/`: reti, dataset, perturbazioni con le intensità, metriche e seme. Reti e dataset si indicano per nome, come sono definiti in `configs/weights.yaml` e `configs/datasets.yaml`. Il formato completo è descritto in `src/boss_bench/application/config.py`.
+Un esperimento si descrive in un file YAML in `configs/experiments/`: reti, dataset, perturbazioni con le intensità, metriche e seme. Con `measure_cost: true` misura anche il costo delle reti (sezione [Costo delle reti](#costo-delle-reti)). Reti e dataset si indicano per nome, come sono definiti in `configs/weights.yaml` e `configs/datasets.yaml`. Il formato completo è descritto in `src/boss_bench/application/config.py`.
 
 ```bash
 boss-bench run configs/experiments/esempio_exdark.yaml   # oppure: python -m boss_bench run ...
@@ -138,6 +138,7 @@ Il report da solo, senza rieseguire gli esperimenti, si rigenera dai file in `re
 ```bash
 python scripts/tabelle_conclusioni.py --root .   # capitolo Conclusioni
 python scripts/tabelle_validazione.py --root .   # capitolo Validazione, dagli intervalli
+python scripts/tabella_costi.py --root .         # capitolo Validazione, costo delle reti
 ```
 
 Il numero di parametri delle reti citato nella relazione viene da `scripts/conta_parametri_reti.py`, che lo riscrive in `results/parametri_reti.json` (con `--uscita` scrive altrove).
@@ -177,6 +178,22 @@ python scripts/regioni_folla.py --root . --archivio ../sapd-boss-risultati
 ```
 
 Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; su un portatile ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non può cambiare, perché dipende solo dagli oggetti annotati (capitolo Validazione della relazione).
+
+### Costo delle reti
+
+Con `measure_cost: true` nel file YAML ogni rete gira in un processo nuovo e ogni predizione registra nel campo `latency_ms` i millisecondi di tre stadi, uguali per tutte le reti:
+
+- `preprocess`: la conversione dell'immagine fatta dal banco;
+- `model`: la chiamata alla libreria della rete, con il ridimensionamento e la NMS che la libreria fa al suo interno;
+- `postprocess`: la lettura dell'uscita, la soglia e la conversione delle classi.
+
+Le misure partono dopo le inferenze di riscaldamento e la perturbazione resta fuori. Ogni condizione riceve la mediana di ogni stadio e il 95° percentile del totale; l'esecuzione riceve la memoria residente di picco del processo e i thread di PyTorch usati. Il record `run` aggiunge al `runtime` il processore e i thread, perché i tempi valgono solo per la macchina che li ha misurati. `threads: N` fissa i thread di PyTorch dopo il riscaldamento: senza, Ultralytics li porta a `min(8, CPU - 1)` e le reti di torchvision ne usano un altro numero. Se cambiano durante le misure, l'esecuzione si ferma con un errore.
+
+La serie del piano è `configs/experiments/costi.yaml`: le quattro reti sulle 500 immagini pulite di COCO, 4 thread, risultati in `results/costi/`. Va eseguita con la macchina scarica, perché un altro processo falsa i tempi:
+
+```bash
+boss-bench run configs/experiments/costi.yaml
+```
 
 ## Dataset e pesi
 

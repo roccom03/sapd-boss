@@ -9,7 +9,7 @@ from typing import Any, Protocol
 import numpy as np
 
 from boss_bench.data.adapters import DatasetAdapter
-from boss_bench.domain.detectors import DetectorAdapter, check_image
+from boss_bench.domain.detectors import COST_STAGES, DetectorAdapter, check_image
 from boss_bench.schema import (
     Detection,
     MetricResult,
@@ -56,6 +56,31 @@ def image_rng(seed: int, condition: tuple[tuple[str, int], ...], image_id: str) 
     return np.random.default_rng([seed, zlib.crc32(label), zlib.crc32(image_id.encode("utf-8"))])
 
 
+def latency_summary(latencies: Sequence[dict[str, float]]) -> list[MetricResult]:
+    """Riassume i millisecondi per stadio di una condizione (RNF10).
+
+    Args:
+        latencies: Un dizionario per immagine, come quelli di
+            :meth:`DetectorAdapter.predict_timed`.
+
+    Returns:
+        La mediana di ogni stadio e del totale (``latency_ms_median_<stadio>``) e il 95°
+        percentile del totale (``latency_ms_p95_total``), calcolati con NumPy.
+
+    Raises:
+        ValueError: Se non ci sono misure.
+    """
+    if not latencies:
+        raise ValueError("nessuna misura di latenza da riassumere")
+    results = []
+    for stage in (*COST_STAGES, "total"):
+        values = np.array([lat[stage] for lat in latencies])
+        results.append(MetricResult(f"latency_ms_median_{stage}", "numpy", float(np.median(values))))
+    total = np.array([lat["total"] for lat in latencies])
+    results.append(MetricResult("latency_ms_p95_total", "numpy", float(np.percentile(total, 95))))
+    return results
+
+
 class Pipeline:
     """Esegue una rete su un dataset in una condizione e raccoglie rilevamenti e metriche.
 
@@ -77,6 +102,7 @@ class Pipeline:
         condition: Iterable[Any] = (),
         seed: int,
         results: ResultSet | None = None,
+        measure_cost: bool = False,
     ) -> ResultSet:
         """Esegue la condizione e restituisce i risultati.
 
@@ -91,6 +117,9 @@ class Pipeline:
             seed: Seme dell'esperimento.
             results: Insieme a cui aggiungere i risultati, che contiene già ``run``; se
                 ``None`` se ne crea uno nuovo con ``run``.
+            measure_cost: Se vero, ogni predizione registra i millisecondi per stadio della
+                rete nel campo ``latency_ms`` e la condizione riceve le metriche di
+                :func:`latency_summary` (RNF10). La perturbazione resta fuori dalla misura.
 
         Returns:
             L'insieme dei risultati con questa condizione.
@@ -111,6 +140,7 @@ class Pipeline:
             results.add_run(run)
         predictions: list[list[Detection]] = []
         ground_truth: list[list[Detection]] = []
+        latencies: list[dict[str, float]] = []
         for sample in dataset.samples():
             image = sample.image
             if perturbation is not None:
@@ -122,8 +152,12 @@ class Pipeline:
                         f"la perturbazione {condition_label(condition)} ha cambiato la forma "
                         f"dell'immagine {sample.image_id}: {original_shape} -> {image.shape}"
                     )
-            detections = detector.predict(image)
-            results.add_prediction(run.run_id, sample.image_id, condition, detections)
+            if measure_cost:
+                detections, latency = detector.predict_timed(image)
+                latencies.append(latency)
+            else:
+                detections, latency = detector.predict(image), None
+            results.add_prediction(run.run_id, sample.image_id, condition, detections, latency_ms=latency)
             predictions.append(detections)
             ground_truth.append(list(sample.ground_truth))
         if not predictions:
@@ -132,4 +166,6 @@ class Pipeline:
             annotated = dataset.annotated_classes
             evaluated = [[d for d in image if d.label in annotated] for image in predictions]
             results.add_metrics(run.run_id, condition, evaluator.evaluate(evaluated, ground_truth))
+        if measure_cost:
+            results.add_metrics(run.run_id, condition, latency_summary(latencies))
         return results

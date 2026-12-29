@@ -1,0 +1,17 @@
+# Costo delle reti (RNF10): tempo per stadio e memoria di picco sulla CPU, con le stesse
+# 500 immagini pulite di COCO val2017 di coco_perturbate.yaml. Ogni rete gira in un processo
+# nuovo, con 10 inferenze di riscaldamento e 4 thread di PyTorch fissati per tutte: senza,
+# Ultralytics porta i thread a min(8, CPU - 1) e le reti di torchvision ne userebbero un altro
+# numero. Quattro thread sono quelli di una CPU a quattro core, come nei dispositivi
+# indossabili. I tempi dipendono dalla macchina: il registro ne riporta le versioni delle
+# librerie, non il processore, che va dichiarato insieme ai numeri.
+seed: 0
+networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
+datasets: [coco_val2017]
+metrics: [map50]
+max_images: 500
+warmup_iterations: 10
+device: cpu
+measure_cost: true
+threads: 4
+output_dir: results/costi

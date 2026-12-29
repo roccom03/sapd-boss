@@ -10,6 +10,7 @@ import yaml
 
 from boss_bench.data import ClassMap, UnmappedClassError
 from boss_bench.domain.detectors import (
+    COST_STAGES,
     DetectorAdapter,
     TorchvisionDetector,
     UltralyticsDetector,
@@ -401,3 +402,65 @@ def test_ultralytics_uguale_alla_lettura_del_file(bus):
     attesi = sorted(riferimento.boxes.xyxy.tolist())
     ottenuti = sorted(list(d.box) for d in rete.predict(bus))
     assert np.allclose(attesi, ottenuti)
+
+
+# Costo per stadio (RNF10)
+
+
+class ReteFintaMisurata(ReteFinta):
+    """Rete finta che dichiara gli stadi come le reti vere."""
+
+    def _raw_predict(self, image):
+        with self._stage("preprocess"):
+            pass
+        with self._stage("model"):
+            uscite = super()._raw_predict(image)
+        with self._stage("postprocess"):
+            return list(uscite)
+
+
+def test_predict_timed_stessi_rilevamenti_e_tempi_per_stadio(cmap, immagine):
+    uscite = [((0, 0, 10, 10), "gatto", 0.4), ((1, 1, 5, 5), "cane", 0.9)]
+    rete = ReteFintaMisurata(uscite, class_map=cmap)
+    rilevamenti, tempi = rete.predict_timed(immagine)
+    assert rilevamenti == rete.predict(immagine)
+    assert set(tempi) == {*COST_STAGES, "total"}
+    assert all(v >= 0 for v in tempi.values())
+    assert sum(tempi[s] for s in COST_STAGES) <= tempi["total"]
+
+
+def test_predict_timed_senza_stadio_model_si_ferma(cmap, immagine):
+    rete = ReteFinta([((0, 0, 10, 10), "gatto", 0.4)], class_map=cmap)
+    with pytest.raises(RuntimeError, match="non misura lo stadio 'model'"):
+        rete.predict_timed(immagine)
+    # dopo l'errore la rete torna a non misurare
+    assert rete.predict(immagine)
+
+
+def test_stadio_sconosciuto(cmap):
+    rete = ReteFinta([], class_map=cmap)
+    with pytest.raises(ValueError, match="stadio sconosciuto"), rete._stage("inferenza"):
+        pass
+
+
+def test_predict_timed_errore_della_rete_si_propaga(cmap, immagine):
+    class Rotta(ReteFinta):
+        def _raw_predict(self, image):
+            with self._stage("model"):
+                raise IndexError("indice fuori dalle categorie")
+
+    rete = Rotta([], class_map=cmap)
+    with pytest.raises(IndexError, match="fuori dalle categorie"):
+        rete.predict_timed(immagine)
+    assert rete._stage_ns is None
+
+
+@pytest.mark.skipif(bool(MANCANTI), reason=f"pesi non scaricati: {MANCANTI}")
+@pytest.mark.parametrize("nome", sorted(PESI))
+def test_pesi_veri_misurano_tutti_gli_stadi(nome, bus):
+    rete = _carica(nome, ClassMap.from_directory(CLASS_MAPS))
+    rilevamenti, tempi = rete.predict_timed(bus)
+    assert {"bus", "person"} <= {d.label for d in rilevamenti}
+    assert all(tempi[s] > 0 for s in COST_STAGES)
+    assert tempi["model"] > tempi["preprocess"]
+    assert sum(tempi[s] for s in COST_STAGES) <= tempi["total"]

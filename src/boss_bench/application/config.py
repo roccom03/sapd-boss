@@ -12,6 +12,8 @@ Un file YAML descrive un gruppo di esperimenti, uno per ogni coppia di rete e da
     max_images: 50                   # facoltativo; stesso sottoinsieme per tutte le reti
     warmup_iterations: 3             # facoltativo, predefinito 0
     device: cpu                      # facoltativo, predefinito cpu
+    measure_cost: false              # facoltativo: tempi per stadio e memoria (RNF10)
+    threads: 4                       # facoltativo: thread di PyTorch sulla CPU
     output_dir: results/esempio      # facoltativo, predefinito results
 
 Ogni voce di ``perturbations`` dà una o più condizioni: ``{name, severities}`` una
@@ -33,7 +35,7 @@ from boss_bench.schema import condition_label, normalize_perturbations
 Condition = tuple[tuple[str, int], ...]
 
 _REQUIRED = {"seed", "networks", "datasets"}
-_OPTIONAL = {"metrics", "perturbations", "max_images", "warmup_iterations", "device", "output_dir"}
+_OPTIONAL = {"metrics", "perturbations", "max_images", "warmup_iterations", "device", "measure_cost", "threads", "output_dir"}
 
 
 class ConfigError(ValueError):
@@ -115,6 +117,11 @@ class ExperimentConfig:
         max_images: Se dato, solo le prime immagini del dataset.
         warmup_iterations: Inferenze di riscaldamento prima delle misure (RNF3).
         device: Dispositivo PyTorch.
+        measure_cost: Se vero, misura il tempo di ogni stadio della rete e la memoria di
+            picco, in un processo isolato (RNF10).
+        threads: Se dato, numero di thread di PyTorch sulla CPU durante le misure. Senza,
+            decidono le librerie: Ultralytics, per esempio, porta PyTorch a
+            ``min(8, CPU - 1)`` thread quando sceglie il dispositivo.
     """
 
     network: str
@@ -126,6 +133,8 @@ class ExperimentConfig:
     max_images: int | None = None
     warmup_iterations: int = 0
     device: str = "cpu"
+    measure_cost: bool = False
+    threads: int | None = None
 
     @property
     def run_id(self) -> str:
@@ -138,8 +147,12 @@ class ExperimentConfig:
         return ((), *self.perturbations)
 
     def to_dict(self) -> dict[str, Any]:
-        """Restituisce la configurazione come dizionario serializzabile in JSON."""
-        return {
+        """Restituisce la configurazione come dizionario serializzabile in JSON.
+
+        ``measure_cost`` e ``threads`` compaiono solo se usati, così le configurazioni scritte
+        prima di RNF10 conservano lo stesso dizionario e lo stesso hash.
+        """
+        data = {
             "network": self.network,
             "dataset": self.dataset,
             "perturbations": [[{"name": n, "severity": s} for n, s in c] for c in self.perturbations],
@@ -150,6 +163,11 @@ class ExperimentConfig:
             "warmup_iterations": self.warmup_iterations,
             "device": self.device,
         }
+        if self.measure_cost:
+            data["measure_cost"] = True
+        if self.threads is not None:
+            data["threads"] = self.threads
+        return data
 
     def hash(self) -> str:
         """SHA-256 della configurazione in forma canonica (RNF1, RNF6).
@@ -195,6 +213,12 @@ def parse_experiments(data: Any, path: Path | None = None) -> list[ExperimentCon
         max_images = _non_negative_int(max_images, "max_images", path, positive=True)
     warmup = _non_negative_int(data.get("warmup_iterations", 0), "warmup_iterations", path)
     device = data.get("device", "cpu")
+    measure_cost = data.get("measure_cost", False)
+    if not isinstance(measure_cost, bool):
+        raise ConfigError(f"atteso true o false, trovato {measure_cost!r}", path, "measure_cost")
+    threads = data.get("threads")
+    if threads is not None:
+        threads = _non_negative_int(threads, "threads", path, positive=True)
     output_dir = data.get("output_dir", "results")
     for key, value in (("device", device), ("output_dir", output_dir)):
         if not isinstance(value, str) or not value.strip():
@@ -203,6 +227,7 @@ def parse_experiments(data: Any, path: Path | None = None) -> list[ExperimentCon
         ExperimentConfig(
             network=network, dataset=dataset, perturbations=conditions, seed=seed, metrics=metrics,
             output_dir=output_dir, max_images=max_images, warmup_iterations=warmup, device=device,
+            measure_cost=measure_cost, threads=threads,
         )
         for network in networks
         for dataset in datasets

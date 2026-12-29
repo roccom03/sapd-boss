@@ -41,6 +41,14 @@ class ReteFinta(DetectorAdapter):
         return {"input_resolution": "nativa", "runtime": "NumPy", "preprocessing": "nessuno", "postprocessing": "nessuno"}
 
 
+class ReteFintaMisurata(ReteFinta):
+    """Come :class:`ReteFinta`, ma dichiara lo stadio ``model`` come le reti vere (RNF10)."""
+
+    def _raw_predict(self, image):
+        with self._stage("model"):
+            return super()._raw_predict(image)
+
+
 class Rumore:
     """Perturbazione finta: aggiunge rumore casuale proporzionale all'intensità."""
 
@@ -89,8 +97,19 @@ def componenti(perturbazioni=True, metriche=True) -> Components:
     """Registri con il dataset ``finto`` e la rete ``finta`` registrati da fuori (RNF4)."""
     datasets = DatasetRegistry({"finto": {"adapter": "finto", "n": 3}}, CMAP, RADICE)
     datasets.adapters.register("finto", DatasetFinto)
-    reti = DetectorRegistry({"finta": {"library": "finta", "file": "nessuno", "sha256": "0"}}, CMAP, RADICE)
+    reti = DetectorRegistry(
+        {
+            "finta": {"library": "finta", "file": "nessuno", "sha256": "0"},
+            "finta_misurata": {"library": "finta_misurata", "file": "nessuno", "sha256": "0"},
+        },
+        CMAP,
+        RADICE,
+    )
     reti.libraries.register("finta", lambda name, entry, path, cmap, device: ReteFinta(network=name, class_map=cmap, device=device))
+    reti.libraries.register(
+        "finta_misurata",
+        lambda name, entry, path, cmap, device: ReteFintaMisurata(network=name, class_map=cmap, device=device),
+    )
     return Components(
         datasets=datasets,
         detectors=reti,

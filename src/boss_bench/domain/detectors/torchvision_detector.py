@@ -182,22 +182,24 @@ class TorchvisionDetector(DetectorAdapter):
     def _raw_predict(
         self, image: np.ndarray
     ) -> list[tuple[tuple[float, float, float, float], str, float]]:
-        # Copia: torch non accetta array in sola lettura (per esempio letti con PIL).
-        tensor = torch.from_numpy(np.array(image, copy=True)).permute(2, 0, 1)
-        tensor = tensor.to(self.device, dtype=torch.float32).div_(255.0)
-        with torch.inference_mode():
+        with self._stage("preprocess"):
+            # Copia: torch non accetta array in sola lettura (per esempio letti con PIL).
+            tensor = torch.from_numpy(np.array(image, copy=True)).permute(2, 0, 1)
+            tensor = tensor.to(self.device, dtype=torch.float32).div_(255.0)
+        with self._stage("model"), torch.inference_mode():
             output = self.model([tensor])[0]
-        boxes = output["boxes"].cpu().tolist()
-        labels = output["labels"].cpu().tolist()
-        scores = output["scores"].cpu().tolist()
-        result = []
-        for box, index, score in zip(boxes, labels, scores, strict=True):
-            if not 0 <= index < len(self.categories):
-                raise IndexError(
-                    f"{self.network}: indice di classe {index} fuori dalle "
-                    f"{len(self.categories)} categorie"
-                )
-            result.append((tuple(box), self.categories[index], float(score)))
+        with self._stage("postprocess"):
+            boxes = output["boxes"].cpu().tolist()
+            labels = output["labels"].cpu().tolist()
+            scores = output["scores"].cpu().tolist()
+            result = []
+            for box, index, score in zip(boxes, labels, scores, strict=True):
+                if not 0 <= index < len(self.categories):
+                    raise IndexError(
+                        f"{self.network}: indice di classe {index} fuori dalle "
+                        f"{len(self.categories)} categorie"
+                    )
+                result.append((tuple(box), self.categories[index], float(score)))
         return result
 
     def _describe(self) -> dict[str, Any]:

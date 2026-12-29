@@ -9,8 +9,10 @@ raccoglie in ``<gruppo>_Final-Submission_<Portavoce>_<Piattaforma>.zip``:
   tracciati, quindi senza dataset, pesi e cartelle locali;
 - ``Repository.txt``, con l'indirizzo del repository, il commit e come scaricare dati e pesi.
 
-Un file mancante, un commit inesistente o un albero di lavoro con modifiche non salvate
-fermano lo script con un errore esplicito.
+Un file mancante, un commit inesistente o, se si consegna ``HEAD``, un albero di lavoro con
+modifiche non salvate fermano lo script con un errore esplicito. Lo zip si scrive prima con
+un nome provvisorio e prende il nome finale solo quando è completo: un'interruzione non
+lascia uno zip a metà con il nome della consegna.
 
 Uso::
 
@@ -109,8 +111,10 @@ def risolvi_commit(radice: Path, riferimento: str, consenti_modifiche: bool) -> 
     Args:
         radice: Cartella del repository.
         riferimento: Ramo, etichetta o hash del commit.
-        consenti_modifiche: Se falso, modifiche non salvate ai file tracciati fermano lo
-            script: il codice consegnato non sarebbe quello della cartella.
+        consenti_modifiche: Se falso e il commit è ``HEAD``, modifiche non salvate ai file
+            tracciati fermano lo script: il codice consegnato non sarebbe quello della
+            cartella. Un commit diverso da ``HEAD`` si estrae da git e non dipende dalla
+            cartella di lavoro, quindi le sue modifiche non contano.
 
     Returns:
         L'hash completo del commit.
@@ -119,7 +123,7 @@ def risolvi_commit(radice: Path, riferimento: str, consenti_modifiche: bool) -> 
         RuntimeError: Se il riferimento non esiste o ci sono modifiche non salvate.
     """
     commit = git(radice, "rev-parse", "--verify", f"{riferimento}^{{commit}}")
-    if not consenti_modifiche:
+    if not consenti_modifiche and commit == git(radice, "rev-parse", "HEAD"):
         modifiche = git(radice, "status", "--porcelain", "--untracked-files=no")
         if modifiche:
             raise RuntimeError(
@@ -205,14 +209,20 @@ def prepara(
     commit = risolvi_commit(radice, riferimento, consenti_modifiche)
     data = git(radice, "show", "-s", "--format=%cI", commit)
     cartella = nome.removesuffix(".zip")
-    with tempfile.TemporaryDirectory() as temporanea:
-        codice = Path(temporanea) / "Codice.zip"
-        git(radice, "archive", "--format=zip", "--prefix=sapd-boss/", f"--output={codice}", commit)
-        with zipfile.ZipFile(destinazione, "x", compression=zipfile.ZIP_DEFLATED) as archivio:
-            for nome_interno, sorgente in documenti.items():
-                archivio.write(sorgente, f"{cartella}/{nome_interno}")
-            archivio.write(codice, f"{cartella}/Codice.zip")
-            archivio.writestr(f"{cartella}/Repository.txt", testo_repository(commit, data))
+    provvisorio = destinazione.with_name(destinazione.name + ".parziale")
+    try:
+        with tempfile.TemporaryDirectory() as temporanea:
+            codice = Path(temporanea) / "Codice.zip"
+            git(radice, "archive", "--format=zip", "--prefix=sapd-boss/", f"--output={codice}", commit)
+            with zipfile.ZipFile(provvisorio, "w", compression=zipfile.ZIP_DEFLATED) as archivio:
+                for nome_interno, sorgente in documenti.items():
+                    archivio.write(sorgente, f"{cartella}/{nome_interno}")
+                archivio.write(codice, f"{cartella}/Codice.zip")
+                archivio.writestr(f"{cartella}/Repository.txt", testo_repository(commit, data))
+    except BaseException:
+        provvisorio.unlink(missing_ok=True)  # lo zip incompleto non serve; l'errore prosegue
+        raise
+    provvisorio.replace(destinazione)
     return destinazione
 
 

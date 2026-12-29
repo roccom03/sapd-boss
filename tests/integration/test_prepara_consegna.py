@@ -81,6 +81,42 @@ def test_modifiche_non_salvate_fermano_lo_script(tmp_path):
     assert zip_scritto.is_file()
 
 
+def test_commit_diverso_da_head_non_guarda_la_cartella_di_lavoro(tmp_path):
+    """Il commit indicato si estrae da git: le modifiche non salvate non lo toccano e non lo bloccano."""
+    modulo = _script()
+    repo = _repo(tmp_path)
+    documenti = _documenti(tmp_path)
+    primo = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    (repo / "codice.py").write_text("print('secondo')\n", encoding="utf-8")
+    _git(repo, "commit", "-q", "-am", "secondo")
+    (repo / "codice.py").write_text("print('non salvato')\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="modifiche non salvate"):
+        modulo.prepara(repo, portavoce="Mitola", uscita=tmp_path, riferimento="HEAD", **documenti)
+    zip_scritto = modulo.prepara(repo, portavoce="Mitola", uscita=tmp_path, riferimento=primo, **documenti)
+    cartella = "11_Final-Submission_Mitola_BOSS"
+    with zipfile.ZipFile(zip_scritto) as archivio:
+        archivio.extract(f"{cartella}/Codice.zip", tmp_path)
+    with zipfile.ZipFile(tmp_path / cartella / "Codice.zip") as codice:
+        assert codice.read("sapd-boss/codice.py") == b"print('ciao')\n"
+
+
+def test_scrittura_interrotta_non_lascia_lo_zip(tmp_path, monkeypatch):
+    """Un errore a metà scrittura non lascia né lo zip della consegna né quello provvisorio."""
+    modulo = _script()
+    repo = _repo(tmp_path)
+    documenti = _documenti(tmp_path)
+
+    def interrotta(self, *argomenti, **opzioni):
+        raise OSError("disco pieno")
+
+    monkeypatch.setattr(zipfile.ZipFile, "writestr", interrotta)
+    with pytest.raises(OSError, match="disco pieno"):
+        modulo.prepara(repo, portavoce="Mitola", uscita=tmp_path, **documenti)
+    assert not list(tmp_path.glob("11_Final-Submission_*"))
+    monkeypatch.undo()
+    assert modulo.prepara(repo, portavoce="Mitola", uscita=tmp_path, **documenti).is_file()
+
+
 @pytest.mark.parametrize(
     ("modifica", "errore", "messaggio"),
     [

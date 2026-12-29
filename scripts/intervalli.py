@@ -54,7 +54,7 @@ import yaml
 
 import numpy as np
 
-from boss_bench.domain.metrics import SIZE_RANGES, MissRateLarge, box_area, matched_ground_truth
+from boss_bench.domain.metrics import MissRateLarge, box_area, in_size_range, matched_ground_truth
 from boss_bench.output.bootstrap import (
     ImageMatches,
     Interval,
@@ -125,10 +125,9 @@ class StatisticaMancati:
 
     def per_immagine(self, rilevamenti: list[Detection], verita: list[Detection]) -> tuple[int, int]:
         """Restituisce ``(mancati, totale)`` degli oggetti grandi dell'immagine."""
-        basso, alto = SIZE_RANGES[self.metrica.size]
         tenuti = [d for d in rilevamenti if d.score >= self.metrica.score_threshold]
         trovati = matched_ground_truth(tenuti, verita, self.metrica.iou_threshold)
-        grandi = [i for i, g in enumerate(verita) if basso <= box_area(g) < alto]
+        grandi = [i for i, g in enumerate(verita) if in_size_range(box_area(g), self.metrica.size)]
         return sum(i not in trovati for i in grandi), len(grandi)
 
     @staticmethod

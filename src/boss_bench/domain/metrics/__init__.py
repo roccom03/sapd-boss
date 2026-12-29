@@ -26,7 +26,7 @@ from boss_bench.domain.metrics.coco import (
     RecallSmall,
     coco_eval,
 )
-from boss_bench.domain.metrics.miss_rate import SIZE_RANGES, MissRate, MissRateLarge, box_area
+from boss_bench.domain.metrics.miss_rate import SIZE_RANGES, MissRate, MissRateLarge, box_area, in_size_range
 from boss_bench.domain.metrics.registry import MetricRegistry
 from boss_bench.domain.metrics.relative import RelativeDrop
 
@@ -61,6 +61,7 @@ __all__ = [
     "MissRateLarge",
     "SIZE_RANGES",
     "box_area",
+    "in_size_range",
     "matched_ground_truth",
     "ExpectedCalibrationError",
     "RelativeDrop",

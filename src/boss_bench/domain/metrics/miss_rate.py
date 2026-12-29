@@ -12,8 +12,9 @@ Protocollo (da riportare nel documento di protocollo e nel report):
   greedy per confidenza decrescente, uno a uno, stessa classe, IoU almeno ``iou_threshold``.
   L'abbinamento usa tutti i riquadri di riferimento, di ogni dimensione.
 * **Conteggio**: tra i riquadri di riferimento della fascia scelta (dimensioni COCO, calcolate
-  sull'area del riquadro: piccoli sotto 32² pixel, medi fino a 96², grandi oltre) si conta
-  la quota di quelli non abbinati.
+  sull'area del riquadro: piccoli fino a 32² pixel, medi da 32² a 96², grandi da 96² in su)
+  si conta la quota di quelli non abbinati. Come in pycocotools gli estremi sono inclusi:
+  un oggetto di area esattamente 32² o 96² appartiene a entrambe le fasce vicine.
 
 Se non c'è alcun oggetto della fascia la metrica non è definita e :meth:`MissRate.compute`
 solleva ``ValueError`` (RNF8).
@@ -24,12 +25,30 @@ from boss_bench.schema import Detection, MetricResult
 from boss_bench.domain.metrics.base import Metric, PerImage, check_inputs
 from boss_bench.domain.metrics.calibration import matched_ground_truth
 
-#: Fasce di area COCO in pixel quadrati: ``[minimo, massimo)``.
+#: Fasce di area COCO in pixel quadrati: ``[minimo, massimo]``, estremi inclusi come in
+#: pycocotools (``COCOeval.evaluateImg`` ignora un oggetto solo se l'area è fuori dall'intervallo).
 SIZE_RANGES = {
     "small": (0.0, 32.0**2),
     "medium": (32.0**2, 96.0**2),
     "large": (96.0**2, float("inf")),
 }
+
+
+def in_size_range(area: float, size: str) -> bool:
+    """Dice se un'area cade nella fascia COCO ``size``, estremi inclusi.
+
+    Args:
+        area: Area del riquadro in pixel quadrati.
+        size: ``"small"``, ``"medium"`` o ``"large"``.
+
+    Returns:
+        ``True`` se ``minimo <= area <= massimo``.
+
+    Raises:
+        KeyError: Se ``size`` non è una fascia di :data:`SIZE_RANGES`.
+    """
+    low, high = SIZE_RANGES[size]
+    return low <= area <= high
 
 
 def box_area(det: Detection) -> float:
@@ -87,13 +106,12 @@ class MissRate(Metric):
             ValueError: Se non ci sono oggetti della fascia scelta.
         """
         check_inputs(predictions, ground_truth)
-        low, high = SIZE_RANGES[self.size]
         total = missed = 0
         for preds, gts in zip(predictions, ground_truth):
             kept = [d for d in preds if d.score >= self.score_threshold]
             found = matched_ground_truth(kept, gts, self.iou_threshold)
             for i, g in enumerate(gts):
-                if low <= box_area(g) < high:
+                if in_size_range(box_area(g), self.size):
                     total += 1
                     missed += i not in found
         if total == 0:

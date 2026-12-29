@@ -8,7 +8,7 @@ participant "cmd:\nRunExperiment" as C
 participant "pipeline:\nPipeline" as P
 participant "log:\nRunLog" as G
 
-U -> L : load("experiments/yolov8n_coco.yaml")
+U -> L : load("configs/experiments/coco_perturbate.yaml")
 L -> L : legge e valida il YAML
 create C
 L -> C : RunExperiment(config, pipeline)

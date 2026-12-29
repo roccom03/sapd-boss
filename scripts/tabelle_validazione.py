@@ -58,7 +58,7 @@ CONFRONTI_REALI = [
         ("bdd100k_clear_day", "bdd100k_rainy_day", "pioggia di giorno"),
         ("bdd100k_clear_day", "bdd100k_snowy_day", "neve di giorno"),
     ]),
-    ("ACDC, rispetto alle stesse scene in buone condizioni (appaiato)", [
+    ("ACDC, rispetto agli stessi luoghi in buone condizioni (appaiato)", [
         (f"acdc_{c}_val_ref", f"acdc_{c}_val", nome)
         for c, nome in (("fog", "nebbia"), ("night", "notte"), ("rain", "pioggia"), ("snow", "neve"))
     ]),
@@ -163,13 +163,17 @@ def intestazione(sorgenti: list[str]) -> str:
     return "\n".join(righe) + "\n"
 
 
-def tabella(etichetta: str, didascalia: str, prima: str, righe: list[str], sorgenti: list[str]) -> str:
-    """Compone una tabella con la prima colonna di testo e una colonna per rete."""
+def tabella(etichetta: str, breve: str, didascalia: str, prima: str, righe: list[str], sorgenti: list[str]) -> str:
+    """Compone una tabella con la prima colonna di testo e una colonna per rete.
+
+    La didascalia sta in alto; ``breve`` è la voce dell'elenco delle tabelle.
+    """
     colonne = " & ".join(f"\\textbf{{{n}}}" for n in RETI.values())
     return (
         intestazione(sorgenti)
-        + "\\begin{table}[H]\n\\centering\n\\scriptsize\n"
-        + f"\\caption{{{didascalia}}}\n\\label{{{etichetta}}}\n"
+        + "\\begin{table}[H]\n"
+        + f"\\caption[{breve}]{{{didascalia}}}\n\\label{{{etichetta}}}\n"
+        + "\\centering\n\\scriptsize\n"
         + "\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}X" + "r" * len(RETI) + "@{}}\n"
         + "\\toprule\n"
         + f"\\textbf{{{prima}}} & {colonne}\\\\\n\\midrule\n"
@@ -194,8 +198,9 @@ def tabella_mancati_reali(intervalli: dict) -> str:
             righe.append(f"{nome} & " + " & ".join(celle) + "\\\\")
     return tabella(
         "tab:val-mancati-reali",
+        "Aumento della quota di oggetti grandi mancati",
         "Aumento della quota di oggetti grandi mancati (area oltre $96^2$ pixel, confidenza almeno "
-        "0,25, IoU almeno 0,5) nelle condizioni reali, in punti percentuali, con l'intervallo di "
+        "0,25, IoU almeno 0,5) nelle condizioni avverse, in punti percentuali, con l'intervallo di "
         "confidenza al 95\\% (bootstrap sulle immagini, 1000 ricampionamenti). In grassetto gli "
         "aumenti significativi, giudicati sui valori non arrotondati.",
         "Condizione", righe, ["results/intervalli/confronti_*.jsonl"],
@@ -215,10 +220,11 @@ def tabella_map_reali(intervalli: dict) -> str:
             righe.append(f"{nome} ({unita}) & " + " & ".join(celle) + "\\\\")
     return tabella(
         "tab:val-map-reali",
-        "Calo della mAP@.50 nelle condizioni reali con l'intervallo di confidenza al 95\\%: "
-        "relativo al riferimento (\\%) per i confronti appaiati sulle stesse immagini, differenza "
-        "assoluta in punti per BDD100K, dove le immagini sono diverse. Un valore negativo vuol dire "
-        "che la rete va meglio che nel riferimento. In grassetto i cali significativi, giudicati "
+        "Calo della mAP@.50 nelle condizioni avverse",
+        "Calo della mAP@.50 nelle condizioni avverse con l'intervallo di confidenza al 95\\%: "
+        "relativo al riferimento (\\%) per i confronti appaiati sulle stesse scene, differenza "
+        "assoluta in punti per BDD100K, dove le immagini sono diverse. Un valore negativo indica "
+        "un valore più alto che nel riferimento. In grassetto i cali significativi, giudicati "
         "sui valori non arrotondati.",
         "Condizione", righe, ["results/intervalli/confronti_*.jsonl"],
     )
@@ -235,6 +241,7 @@ def tabella_sintetiche(intervalli: dict) -> str:
             righe.append(f"{mostrato} & " + " & ".join(celle) + "\\\\")
     return tabella(
         "tab:val-sintetiche",
+        f"Calo relativo della mAP@.50 all'intensità {INTENSITA}",
         f"Calo relativo della mAP@.50 (\\%) con ogni perturbazione sintetica all'intensità {INTENSITA}, "
         "rispetto alle stesse immagini pulite, con l'intervallo di confidenza al 95\\% "
         "(bootstrap appaiato sulle immagini). In grassetto i cali significativi, giudicati sui "

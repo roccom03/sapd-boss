@@ -1,11 +1,11 @@
+
 \section{Decorator: composizione delle perturbazioni}\label{sec:dp-decorator}
 
 \subsection{Problema}
 Il banco applica sette perturbazioni (pioggia, nebbia, buio, controluce, sfocatura da movimento,
   rumore e compressione JPEG) con cinque intensità ciascuna.
-Gli esperimenti devono anche combinarle, per esempio pioggia seguita da sfocatura,
-  in qualsiasi ordine.
-Una classe per ogni combinazione porterebbe a un numero di classi che cresce in modo combinatorio.
+Gli esperimenti devono anche combinarle in qualsiasi ordine, per esempio applicando la pioggia e poi la sfocatura.
+Con una classe per ogni combinazione il numero di classi crescerebbe in modo combinatorio.
 Inoltre ogni perturbazione casuale deve produrre la stessa immagine a parità di seme (RNF1).
 
 \subsection{Struttura}
@@ -14,14 +14,14 @@ L'interfaccia \texttt{Perturbation} (Component) dichiara il solo metodo
   \texttt{apply(image, rng)}, che riceve un'immagine e un generatore di numeri casuali
   \texttt{numpy.random.Generator} e restituisce l'immagine perturbata.
 \texttt{Identity} (ConcreteComponent) restituisce l'immagine senza modificarla
-  ed è il riferimento pulito.
+  e rappresenta il riferimento pulito.
 La classe astratta \texttt{PerturbationDecorator} (Decorator) implementa \texttt{Perturbation}
-  e contiene un riferimento \texttt{inner} a un'altra \texttt{Perturbation} e l'intensità
+  e contiene due attributi: il riferimento \texttt{inner} a un'altra \texttt{Perturbation} e l'intensità
   \texttt{severity}, un intero da 1 a 5.
 Le sette perturbazioni concrete (ConcreteDecorator) ridefiniscono solo il metodo
   \texttt{perturb}.
 \texttt{Fog}, \texttt{MotionBlur}, \texttt{GaussianNoise} e \texttt{JpegCompression}
-  richiamano la libreria imagecorruptions~\cite{michaelis2019},
+  richiamano la libreria \textit{imagecorruptions}~\cite{michaelis2019},
   mentre \texttt{Rain}, \texttt{Darkness} e \texttt{Backlight} sono implementate dal gruppo.
 \texttt{PerturbationRegistry} è il registro a plug-in della sezione~\ref{sec:stili}:
   associa un nome a ogni classe e costruisce la catena a partire dalla configurazione.
@@ -30,34 +30,32 @@ Le sette perturbazioni concrete (ConcreteDecorator) ridefiniscono solo il metodo
 
 \subsection{Funzionamento}
 Il metodo \texttt{apply} di \texttt{PerturbationDecorator} chiama prima \texttt{inner.apply} e
-  poi applica la propria perturbazione al risultato con \texttt{perturb}.
-Le perturbazioni vengono quindi eseguite dalla più interna alla più esterna.
-La Figura~\ref{fig:dp-decorator-seq} mostra il caso pioggia di intensità 3 seguita da sfocatura
-  di intensità 2:
-  il registro costruisce \texttt{MotionBlur(Rain(Identity()))} e la pipeline chiama
-  \texttt{apply} solo sull'oggetto più esterno, senza sapere quante perturbazioni contiene.
+  poi applica al risultato la propria perturbazione con \texttt{perturb}: le perturbazioni sono quindi eseguite dalla più interna alla più esterna.
+La Figura~\ref{fig:dp-decorator-seq} mostra il caso della pioggia di intensità 3 seguita da sfocatura
+  di intensità 2.
+Il registro costruisce \texttt{MotionBlur(Rain(Identity()))} e la pipeline chiama
+  \texttt{apply} solo sull'oggetto più esterno, senza conoscere il numero di perturbazioni che contiene.
 
 \dpfig{decorator_seq}{Diagramma di sequenza: pioggia seguita da sfocatura da movimento.}{fig:dp-decorator-seq}
 
 Ogni decoratore usa solo il generatore \texttt{rng} che riceve, creato dall'esperimento a
   partire dal seme della configurazione.
-Per le perturbazioni di imagecorruptions, che usano il generatore globale di NumPy,
-  il decoratore inizializza quel generatore con un valore estratto da \texttt{rng} prima della
-  chiamata, così anche queste restano riproducibili.
+Le perturbazioni di \textit{imagecorruptions} usano invece il generatore globale di NumPy: prima della chiamata
+  il decoratore lo inizializza con un valore estratto da \texttt{rng}, così che anche queste restino riproducibili.
 
 \subsection{Scopo nell'applicazione e requisiti}
-Il Decorator è il cuore della libreria di perturbazioni consegnata ai referenti.
+Il Decorator è l'elemento centrale della libreria di perturbazioni destinata ai referenti.
 Permette di descrivere nel file YAML una lista di perturbazioni con le rispettive intensità e di
   ottenere qualsiasi combinazione senza scrivere codice nuovo (RF1).
 Aggiungere una perturbazione richiede solo una nuova sottoclasse di
-  \texttt{PerturbationDecorator} registrata per nome (RNF4).
-Il generatore passato in modo esplicito rende le immagini perturbate identiche tra due esecuzioni
-  con lo stesso seme, cosa verificabile con l'hash delle immagini (RNF1).
+  \texttt{PerturbationDecorator}, registrata per nome (RNF4).
+Il generatore passato in modo esplicito rende identiche le immagini perturbate di due esecuzioni
+  con lo stesso seme, proprietà verificabile con l'hash delle immagini (RNF1).
 
 \subsection{Alternativa scartata}
 La Chain of Responsibility ha una struttura simile, ma la richiesta si ferma al primo anello che
-  la gestisce, mentre qui ogni perturbazione deve essere applicata e passare l'immagine alla
+  la gestisce; qui, invece, ogni perturbazione deve essere applicata e deve passare l'immagine alla
   successiva~\cite{gamma1994}.
-Una funzione unica con un parametro per ogni perturbazione è stata scartata perché le combinazioni
-  e l'ordine andrebbero gestiti con rami condizionali e aggiungere una perturbazione obbligherebbe
-  a modificarla, contro RNF4.
+È stata scartata anche una funzione unica con un parametro per ogni perturbazione: le combinazioni
+  e l'ordine andrebbero gestiti con rami condizionali e ogni aggiunta obbligherebbe
+  a modificarla, in contrasto con RNF4.

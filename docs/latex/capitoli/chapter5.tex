@@ -1,38 +1,30 @@
+
 \chapter{Implementazione e design pattern}
 \label{chap:dp}
-
-% I nomi di classe in \texttt non vanno a capo: più elasticità tra le parole.
-\setlength{\emergencystretch}{3em}
-
-% Figura di un diagramma PlantUML esportato in figure/<nome>.png.
-% Finché l'immagine non è stata esportata compare un riquadro segnaposto.
 \newcommand{\dpfig}[4][0.95]{%
   \begin{figure}[H]
   \centering
-  \IfFileExists{figure/#2.png}%
-    {\includegraphics[width=#1\textwidth,height=0.8\textheight,keepaspectratio]{figure/#2.png}}%
-    {\fbox{\parbox[c][4cm][c]{0.8\textwidth}{\centering Diagramma \texttt{figure/src/\detokenize{#2}.puml}
-      da esportare}}}%
+  \includegraphics[width=#1\textwidth,height=0.8\textheight,keepaspectratio]{figure/#2.png}
   \caption{#3}\label{#4}
   \end{figure}}
 
-Questo capitolo descrive nel dettaglio i cinque design pattern~\cite{gamma1994} dichiarati nella
+Questo capitolo descrive nel dettaglio i cinque design pattern~\cite{gamma1994} introdotti nella
   sezione~\ref{sec:pattern}: Decorator per le perturbazioni (sezione~\ref{sec:dp-decorator}),
   Adapter per dataset e reti (sezione~\ref{sec:dp-adapter}),
   Strategy per le metriche (sezione~\ref{sec:dp-strategy}),
   Command per gli esperimenti (sezione~\ref{sec:dp-command})
   e Builder per il report (sezione~\ref{sec:dp-builder}).
-La sezione~\ref{sec:dp-insieme} mostra come i cinque pattern collaborano.
+La sezione~\ref{sec:dp-insieme} mostra come i cinque pattern collaborano; le sezioni successive descrivono la struttura del codice, il formato dei risultati e i livelli del banco.
 
 Per ogni pattern sono riportati il problema che risolve nel banco di prova,
-  il diagramma delle classi con i ruoli di Gamma et al.\ indicati come stereotipi,
+  il diagramma delle classi, con i ruoli di Gamma et al.\ indicati come stereotipi,
   un diagramma di sequenza, il funzionamento, lo scopo nell'applicazione con i requisiti
   soddisfatti e l'alternativa scartata.
 I nomi delle classi e dei metodi sono quelli del codice in \texttt{src/boss\_bench}; i
-  diagrammi ne mostrano solo la parte che serve a spiegare ciascun pattern.
-Il linguaggio è Python, quindi i metodi seguono la convenzione \texttt{snake\_case} e le
+  diagrammi ne mostrano solo la parte necessaria a spiegare ciascun pattern.
+Il linguaggio è Python: i metodi seguono quindi la convenzione \texttt{snake\_case} e le
   interfacce sono classi astratte.
-I sorgenti PlantUML dei diagrammi sono nella cartella \texttt{figure/src} del repository.
+I sorgenti PlantUML dei diagrammi si trovano nella cartella \texttt{docs/latex/figure/src} del repository.
 
 \input{capitoli/dp/decorator}
 \input{capitoli/dp/adapter}
@@ -43,7 +35,7 @@ I sorgenti PlantUML dei diagrammi sono nella cartella \texttt{figure/src} del re
 \section{Collaborazione tra i pattern}\label{sec:dp-insieme}
 La Figura~\ref{fig:dp-insieme} riprende l'architettura a strati della sezione~\ref{sec:stili}
   e mostra dove si colloca ciascun pattern.
-I pattern non si conoscono direttamente: comunicano attraverso le interfacce e il formato comune
+I pattern non dipendono direttamente l'uno dall'altro: comunicano attraverso le interfacce e il formato comune
   \texttt{boss.perception/0.1}.
 
 \dpfig{overview}{Collaborazione tra i cinque pattern nei livelli del banco di prova.}{fig:dp-insieme}
@@ -63,11 +55,11 @@ Un'esecuzione segue questo percorso:
       costruzione del report di robustezza (Builder).
 \end{enumerate}
 
-Ogni punto di estensione richiesto da RNF4 coincide con un pattern:
+I punti di estensione richiesti da RNF4 coincidono con i pattern:
   una nuova perturbazione è un nuovo decoratore,
-  una nuova rete o un nuovo dataset è un nuovo adattatore,
-  una nuova metrica è una nuova strategia
-  e un nuovo formato di report è un nuovo costruttore concreto.
-In tutti i casi basta registrare la classe e aggiungere una voce alla configurazione YAML.
+  una nuova rete o un nuovo formato di dataset è un nuovo adattatore e
+  una nuova metrica è una nuova strategia.
+In questi casi basta registrare la classe e aggiungere una voce alla configurazione YAML.
+Anche un nuovo formato di report si aggiunge con un nuovo costruttore concreto, senza modificare il Director.
 
 \input{capitoli/implementazione}

@@ -1,0 +1,11 @@
+\chapter*{Sommario}
+\addcontentsline{toc}{chapter}{Sommario}
+BOSS è un sistema di assistenza alla mobilità per persone non vedenti e ipovedenti, che rileva gli ostacoli con un dispositivo indossabile dalle risorse di calcolo limitate.
+Questo lavoro presenta BOSS bench, un banco di prova riproducibile che misura quanto peggiorano i rilevatori di oggetti leggeri in condizioni avverse.
+Quattro reti pre-addestrate su COCO (Faster R-CNN con MobileNetV3, SSDlite, YOLOv8n e YOLO11n) sono valutate con lo stesso protocollo su sette perturbazioni sintetiche a cinque intensità e su dataset pubblici con nebbia, notte, pioggia, neve e scarsa illuminazione.
+Per i confronti principali si riportano intervalli di confidenza al 95\%, stimati con il metodo bootstrap.
+
+Tra le condizioni riprese dal vero la notte è la più dannosa: su BDD100K riduce la mAP@.50 tra il 25\% e il 36\% e aumenta di 9--16 punti percentuali la quota di oggetti grandi mancati.
+Tra le perturbazioni sintetiche, all'intensità massima, il rumore, la pioggia e il buio causano i cali maggiori su HomeObjects-3K, tra il 70\% e il 95\%.
+Le due reti YOLO sono le più accurate sulle immagini pulite, ma non sempre le più robuste.
+Dai risultati si ricava una specifica dei dati reali da raccogliere, che assegna la priorità alle riprese notturne con il rumore reale del sensore, appaiate a un riferimento negli stessi luoghi.

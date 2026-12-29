@@ -1,11 +1,11 @@
+
 \section{Command: esperimenti eseguibili e ripetibili}\label{sec:dp-command}
 
 \subsection{Problema}
-Il banco esegue almeno 144 valutazioni per dataset (sezione~\ref{sec:gestione}).
-Ogni valutazione è definita da rete, dataset, perturbazioni con intensità, seme e metriche,
-  e deve poter essere rieseguita, messa in coda con le altre e ricondotta al file di
+Per ogni dataset perturbato il banco esegue almeno 144 valutazioni (sezione~\ref{sec:gestione}).
+Ogni valutazione è definita da rete, dataset, perturbazioni con intensità, seme e metriche; deve poter essere rieseguita, messa in coda con le altre e ricondotta al file di
   configurazione e al commit che l'hanno prodotta.
-Serve quindi trattare un esperimento come un oggetto, separato da chi decide quando eseguirlo.
+Serve quindi trattare un esperimento come un oggetto, separato dal componente che decide quando eseguirlo.
 
 \subsection{Struttura}
 Nella Figura~\ref{fig:dp-command-classi} l'interfaccia \texttt{Command} dichiara
@@ -22,29 +22,29 @@ Il \texttt{RunRecord} contiene l'hash della configurazione, il seme, il commit, 
 
 \subsection{Funzionamento}
 La Figura~\ref{fig:dp-command-seq} mostra l'esecuzione di un esperimento.
-Il membro del gruppo lancia il comando unico, che chiede a \texttt{ConfigLoader} di leggere la
+L'utente avvia il comando unico, che chiede a \texttt{ConfigLoader} di leggere la
   configurazione e passa i comandi ottenuti a \texttt{BatchRunner}.
 Quando l'Invoker chiama \texttt{execute()}, \texttt{RunExperiment} crea dai registri l'adattatore
   del dataset, la catena di perturbazioni, l'adattatore della rete e le metriche,
   li passa a \texttt{Pipeline.run} e salva risultati e metadati.
-\texttt{BatchRunner} non conosce il contenuto dell'esperimento: tratta tutti i comandi allo stesso
+\texttt{BatchRunner} non conosce il contenuto dell'esperimento e tratta tutti i comandi allo stesso
   modo.
 Se un comando fallisce, l'errore interrompe il batch con un messaggio esplicito.
-L'operazione di annullamento prevista da Gamma et al.\ non serve, perché un esperimento non
-  modifica dati esistenti ma scrive solo nuovi file di risultati.
+L'operazione di annullamento descritta da Gamma et al.\ non è necessaria, perché un esperimento non
+  modifica i dataset né la configurazione: scrive soltanto file di risultati, che si possono rigenerare.
 
 \dpfig{command_seq}{Diagramma di sequenza: esecuzione di un esperimento descritto in YAML.}{fig:dp-command-seq}
 
 \subsection{Scopo nell'applicazione e requisiti}
 Il Command realizza l'approccio guidato dalla configurazione della sezione~\ref{sec:stili}.
-Lo stesso file YAML, alla stessa versione del codice, produce lo stesso comando e quindi gli
+Lo stesso file YAML, con la stessa versione del codice e delle librerie, produce lo stesso comando e, sulla stessa macchina, gli
   stessi risultati (RNF1).
-Il \texttt{RunLog} lega ogni file di risultati a configurazione, seme e commit (RNF6).
-L'esecuzione in coda di tutti i comandi permette di rigenerare tutti i risultati con un solo
+Il \texttt{RunLog} collega ogni file di risultati a configurazione, seme e commit (RNF6).
+L'esecuzione in coda di tutti i comandi permette di rigenerare i risultati con un solo
   comando (RNF7), e l'interruzione esplicita in caso di errore soddisfa RNF8.
 
 \subsection{Alternativa scartata}
-Uno script con argomenti diversi per ogni esperimento, o un notebook con configurazione non
-  versionata, farebbe perdere la traccia di cosa è stato eseguito e con quali parametri.
-In quel caso la riproducibilità dipenderebbe dalla memoria di chi ha lanciato l'esperimento,
-  contro RNF1 e RNF6.
+Con uno script dagli argomenti diversi per ogni esperimento, o con un notebook dalla configurazione non
+  versionata, si perderebbe la traccia di quanto è stato eseguito e con quali parametri.
+La riproducibilità dipenderebbe allora dalla memoria di chi ha avviato l'esperimento,
+  in contrasto con RNF1 e RNF6.

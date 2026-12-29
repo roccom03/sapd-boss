@@ -145,14 +145,18 @@ def intestazione(sorgenti: list[str]) -> str:
     return "\n".join(righe) + "\n"
 
 
-def tabella(etichetta: str, didascalia: str, prima: str, righe: list[str], sorgenti: list[str]) -> str:
-    """Compone una tabella con la prima colonna di testo e una colonna per rete."""
+def tabella(etichetta: str, breve: str, didascalia: str, prima: str, righe: list[str], sorgenti: list[str]) -> str:
+    """Compone una tabella con la prima colonna di testo e una colonna per rete.
+
+    La didascalia sta in alto; ``breve`` è la voce dell'elenco delle tabelle.
+    """
     colonne = " & ".join(f"\\textbf{{{n}}}" for n in RETI.values())
     corpo = "\n".join(righe)
     return (
         intestazione(sorgenti)
-        + "\\begin{table}[H]\n\\centering\n\\footnotesize\n"
-        + f"\\caption{{{didascalia}}}\n\\label{{{etichetta}}}\n"
+        + "\\begin{table}[H]\n"
+        + f"\\caption[{breve}]{{{didascalia}}}\n\\label{{{etichetta}}}\n"
+        + "\\centering\n\\footnotesize\n"
         + "\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}X" + "r" * len(RETI) + "@{}}\n"
         + "\\toprule\n"
         + f"\\textbf{{{prima}}} & {colonne}\\\\\n\\midrule\n"
@@ -189,7 +193,8 @@ def tabella_reali(root: Path, archivio: dict) -> str:
         righe.append(riga(f"{nome} ({n})", [cella(v, (r, ds, ()), (r, confronto, ()) if confronto else None) for r in RETI]))
     return tabella(
         "tab:concl-reali",
-        "mAP@.50 su condizioni reali con un riferimento sulle stesse scene o sullo stesso dataset, "
+        "mAP@.50 nelle condizioni avverse di Cityscapes e BDD100K",
+        "mAP@.50 nelle condizioni avverse con un riferimento sulle stesse scene o sullo stesso dataset, "
         "con il numero di immagini; tra parentesi la variazione relativa rispetto al riferimento "
         "(senza nebbia, giorno sereno), negativa quando la rete peggiora.",
         "Condizione", righe,
@@ -217,6 +222,7 @@ def tabella_sintetiche(root: Path) -> str:
         righe.append(riga(mostrato, [cella(c, (r, ds, condizione), (r, ds, ())) for r in RETI]))
     return tabella(
         "tab:concl-sintetiche",
+        "mAP@.50 su HomeObjects-3K con le perturbazioni sintetiche",
         "mAP@.50 su HomeObjects-3K (validazione, 403 immagini) con le perturbazioni sintetiche alle "
         "intensità 3 e 5 e con tre combinazioni all'intensità 3; tra parentesi la variazione "
         "relativa rispetto alle stesse immagini pulite, negativa quando la rete peggiora. Sfocatura: da movimento; rumore: gaussiano.",
@@ -236,6 +242,7 @@ def tabella_exdark(root: Path, archivio: dict) -> str:
         righe.append(riga(f"\\texttt{{{luce}}} ({n})", [cella(v, (r, ds, ())) for r in RETI]))
     return tabella(
         "tab:concl-exdark",
+        "mAP@.50 su ExDark per tipo di illuminazione",
         "mAP@.50 sul test di ExDark diviso per tipo di illuminazione, ordinato per media sulle "
         "quattro reti; tra parentesi il numero di immagini. ExDark non ha una controparte con buona luce.",
         "Illuminazione (immagini)", righe,
@@ -262,10 +269,11 @@ def tabella_acdc(root: Path, archivio: dict) -> str:
             righe.append(riga(f"{nome} ({n})", celle))
     return tabella(
         "tab:concl-acdc",
-        "ACDC, validazione: le stesse scene con buone condizioni (riferimento) e con la condizione "
+        "ACDC: riferimento e condizione avversa",
+        "ACDC, validazione: gli stessi luoghi in buone condizioni (riferimento) e nella condizione "
         "avversa, nella forma riferimento $\\to$ avversa; tra parentesi il numero di coppie con "
         "entrambe le versioni annotate. Oggetti grandi: area oltre $96^2$ pixel; mancato: nessuna "
-        "previsione con confidenza almeno 0,25 e IoU almeno 0,5.",
+        "predizione con confidenza almeno 0,25 e IoU almeno 0,5.",
         "Condizione (coppie)", righe,
         ["results/acdc_coppie/*.metriche.jsonl", "results/archivio.json (numero di coppie)"],
     )

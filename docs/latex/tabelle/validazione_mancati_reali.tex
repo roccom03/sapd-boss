@@ -2,10 +2,10 @@
 % Comando: python scripts/tabelle_validazione.py --root . --uscita docs/latex/tabelle
 % Sorgente: results/intervalli/confronti_*.jsonl
 \begin{table}[H]
+\caption[Aumento della quota di oggetti grandi mancati]{Aumento della quota di oggetti grandi mancati (area oltre $96^2$ pixel, confidenza almeno 0,25, IoU almeno 0,5) nelle condizioni avverse, in punti percentuali, con l'intervallo di confidenza al 95\% (bootstrap sulle immagini, 1000 ricampionamenti). In grassetto gli aumenti significativi, giudicati sui valori non arrotondati.}
+\label{tab:val-mancati-reali}
 \centering
 \scriptsize
-\caption{Aumento della quota di oggetti grandi mancati (area oltre $96^2$ pixel, confidenza almeno 0,25, IoU almeno 0,5) nelle condizioni reali, in punti percentuali, con l'intervallo di confidenza al 95\% (bootstrap sulle immagini, 1000 ricampionamenti). In grassetto gli aumenti significativi, giudicati sui valori non arrotondati.}
-\label{tab:val-mancati-reali}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
 \toprule
 \textbf{Condizione} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
@@ -20,7 +20,7 @@ notte serena & \textbf{+16 [+14; +18]} & \textbf{+9 [+7; +10]} & \textbf{+13 [+1
 pioggia di giorno & \textbf{+5 [+2; +8]} & $-$2 [$-$6; +1] & +3 [0; +6] & +3 [0; +6]\\
 neve di giorno & 0 [$-$3; +3] & $-$3 [$-$6; +1] & 0 [$-$2; +3] & +1 [$-$2; +4]\\
 \midrule
-\multicolumn{5}{@{}l}{\textit{ACDC, rispetto alle stesse scene in buone condizioni (appaiato)}}\\
+\multicolumn{5}{@{}l}{\textit{ACDC, rispetto agli stessi luoghi in buone condizioni (appaiato)}}\\
 nebbia & +10 [$-$2; +23] & +3 [$-$13; +20] & \textbf{+13 [0; +26]} & \textbf{+15 [+3; +28]}\\
 notte & +21 [$-$4; +44] & +2 [$-$16; +18] & \textbf{+34 [+14; +54]} & \textbf{+26 [+3; +47]}\\
 pioggia & $-$8 [$-$23; +9] & +1 [$-$14; +18] & +8 [$-$7; +23] & +1 [$-$16; +19]\\

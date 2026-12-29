@@ -1,7 +1,10 @@
-\documentclass[12pt,oneside]{settingsTemplate}
-\usepackage[italian]{babel}
+\documentclass[12pt,oneside,a4paper]{report}
+
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[a4paper,textwidth=15cm,textheight=9in,hcentering,vcentering]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -9,30 +12,42 @@
 \usepackage{float}
 \usepackage{caption}
 \captionsetup{skip=7pt,font={stretch=1.0},hypcap=false}
-\captionsetup[table]{position=bottom}
-\usepackage{hyperref}
-\hypersetup{
-    colorlinks=false,
-    pdfborder={0 0 0}
-}
+\captionsetup[table]{position=top}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={BOSS bench: robustezza dei rilevatori di oggetti leggeri in condizioni avverse},pdflang={it-IT}}
+\DeclareCaptionType[within=chapter,placement=H]{listato}[Listato][Elenco dei listati]
+\captionsetup[listato]{position=top}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack
+  \@for\@citeb:=#2\do{%
+    \edef\@citeb{\expandafter\@firstofone\@citeb}%
+    \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}%
+  \@esphack}
+\makeatother
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\include{capitoli/frontespizio}
 
 \baselineskip=18pt plus1pt
 
-\setcounter{secnumdepth}{3}
+\pagenumbering{roman}
 
-\makeatletter
-\renewcommand{\ps@plain}{%
-    \renewcommand{\@oddfoot}{\mbox{}\hfill\thepage}
-    \renewcommand{\@evenfoot}{\mbox{}\hfill\thepage}
-}
-\makeatother
-\pagestyle{plain}
-
-\renewcommand{\contentsname}{\scshape Indice}
+\include{capitoli/sommario}
 \tableofcontents
+\listoffigures
+\listoftables
 \clearpage
+\pagenumbering{arabic}
 
 \include{capitoli/chapter1}
 \include{capitoli/chapter2}
@@ -42,8 +57,9 @@
 \include{capitoli/chapter6}
 \include{capitoli/chapter7}
 
-\renewcommand{\bibname}{\scshape Bibliografia}
-\addcontentsline{toc}{chapter}{\scshape Bibliografia}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografia}
 \bibliographystyle{IEEEtran}
 \bibliography{bibliography}
 

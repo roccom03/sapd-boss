@@ -1,12 +1,11 @@
+
 \section{Builder: costruzione del report di robustezza}\label{sec:dp-builder}
 
 \subsection{Problema}
 Il report di robustezza si compone di parti diverse:
   metadati e versioni, tabelle delle metriche per rete, condizione e intensità,
   curve di degrado e commenti.
-Per ogni tabella e curva deve indicare il file sorgente e il comando che l'ha generata,
-  e deve potersi produrre in più formati di uscita senza duplicare la logica che decide cosa
-  contiene.
+Per ogni tabella e per ogni curva deve indicare il file sorgente e il comando che l'ha generata; deve inoltre poter essere prodotto in più formati, senza duplicare la logica che ne decide il contenuto.
 
 \subsection{Struttura}
 Nella Figura~\ref{fig:dp-builder-classi} l'interfaccia \texttt{ReportBuilder} è il Builder e
@@ -26,19 +25,18 @@ Il Product è \texttt{RobustnessReport}, con il percorso del documento e l'elenc
 Come mostra la Figura~\ref{fig:dp-builder-seq}, lo script di report sceglie il costruttore
   concreto e lo passa al \texttt{ReportDirector}.
 Il metodo \texttt{construct} legge dal \texttt{ResultSet} i metadati, le tabelle e le curve e
-  chiama i metodi del costruttore nell'ordine stabilito, passando ogni volta il file sorgente.
-Alla fine chiede il prodotto con \texttt{get\_report}.
-Il Director non sa in quale formato si scrive, e il costruttore non sa quali risultati esistono.
+  chiama i metodi del costruttore nell'ordine stabilito, indicando ogni volta il file sorgente; infine ottiene il prodotto con \texttt{get\_report}.
+Il Director non conosce il formato di uscita, e il costruttore non conosce l'insieme dei risultati disponibili.
 
 \dpfig{builder_seq}{Diagramma di sequenza: costruzione del report in LaTeX.}{fig:dp-builder-seq}
 
 \subsection{Scopo nell'applicazione e requisiti}
-Il Builder produce il report di robustezza consegnato ai referenti (RF6).
-Poiché ogni tabella e curva passa dal costruttore insieme al suo file sorgente,
-  il report riporta per ogni numero da dove viene (RNF6).
-Il report si costruisce solo dai file di risultati, quindi si rigenera da zero con un solo
+Il Builder produce il report di robustezza destinato ai referenti (RF6).
+Poiché ogni tabella e ogni curva passano dal costruttore insieme al proprio file sorgente,
+  il report indica la provenienza di ogni valore (RNF6).
+Il report si costruisce solo dai file di risultati e si rigenera quindi da zero con un solo
   comando (RNF7).
-Un nuovo formato di uscita è un nuovo costruttore concreto, senza cambiare il Director (RNF4).
+Un nuovo formato di uscita richiede un nuovo costruttore concreto, senza modifiche al Director (RNF4).
 
 \subsection{Alternativa scartata}
 Un costruttore unico con molti parametri, o un modello di documento monolitico,

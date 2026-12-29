@@ -1,45 +1,49 @@
+
 \chapter{Validazione}
 \label{chap:validazione}
 
-La validazione ha due parti.
+La validazione è divisa in due parti.
 La prima verifica che il banco di prova soddisfi i requisiti non funzionali del
   capitolo~\ref{chap:ad}, ciascuno con il metodo di verifica fissato nella
-  tabella~\ref{tab:rnf}.
-La seconda stima quanto sono solidi i risultati: per ogni confronto riportato nelle
-  conclusioni dà l'intervallo di confidenza al 95\% calcolato con il protocollo della
+  Tabella~\ref{tab:rnf}.
+La seconda valuta la solidità dei risultati: per i confronti discussi nelle
+  conclusioni riporta l'intervallo di confidenza al 95\%, calcolato con il protocollo della
   sezione~\ref{sec:met-confronti}.
+I valori assoluti delle metriche sono nelle tabelle del capitolo~\ref{chap:conclusioni}.
 
 \section{Verifica dei requisiti non funzionali}\label{sec:val-rnf}
 
-La tabella~\ref{tab:val-rnf} riassume, per ogni requisito, la prova che lo verifica e dove si
-  trova.
-I test sono in \texttt{tests/}, divisi in unitari, uno per livello, e di integrazione; il
-  repository non ha un'integrazione continua, quindi li esegue chi rivede ogni pull request
+La Tabella~\ref{tab:val-rnf} riassume, per ogni requisito, la prova che lo verifica e la sua collocazione nel repository.
+I test si trovano in \texttt{tests/}, divisi in unitari, organizzati per livello, e di integrazione.
+Il
+  repository non dispone di integrazione continua: i test sono eseguiti da chi rivede ogni pull request,
   prima dell'unione in \texttt{main}.
-Le prove sugli esiti reali usano i file della serie completa in \texttt{results/}.
+Le verifiche sui risultati effettivi usano i file della serie completa in \texttt{results/}.
+Due requisiti non sono verificati per intero: RNF7, perché il comando unico è stato eseguito dall'inizio alla fine solo sul piano ridotto, e RNF10, che è facoltativo.
 
 {\footnotesize\renewcommand{\UrlFont}{\ttfamily\footnotesize}\def\UrlBreaks{\do\/\do\_\do\.}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\caption{Verifica dei requisiti non funzionali.}\label{tab:val-rnf}\\
 \toprule
-\textbf{Requisito} & \textbf{Prova} & \textbf{Dove} \\
+\textbf{Requisito} & \textbf{Prova} & \textbf{Collocazione} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Requisito} & \textbf{Prova} & \textbf{Dove} \\
+\textbf{Requisito} & \textbf{Prova} & \textbf{Collocazione} \\
 \midrule
 \endhead
 RNF1 Riproducibilità
-& Due esecuzioni della stessa configurazione producono file identici; con un seme diverso cambiano.
-  Ogni perturbazione dà la stessa immagine con lo stesso generatore e non tocca lo stato casuale
+& Due esecuzioni della stessa configurazione producono file identici; con un seme diverso i file cambiano.
+  Ogni perturbazione produce la stessa immagine con lo stesso generatore e non altera lo stato casuale
   globale di NumPy.
 & \path{tests/integration/test_riproducibilita.py}; \path{test_same_seed_same_image} e
   \path{test_global_numpy_state_untouched} in \path{tests/unit/domain}. \\
 \addlinespace
 RNF2 Correttezza delle metriche
-& IoU, mAP, richiamo per dimensione, ECE, calo relativo e quota di mancati sono confrontati con
-  valori calcolati a mano; mAP@.50 e mAP@[.5:.95] danno valori diversi sullo stesso caso.
-  L'abbinamento del bootstrap restituisce la stessa mAP@.50 di \path{COCOeval}; le mAP del
-  registro, calcolate con TorchMetrics, possono scostarsene di qualche decimillesimo, perché
+& IoU, mAP, richiamo per dimensione, ECE, calo relativo e quota di oggetti grandi mancati sono confrontati con
+  valori calcolati a mano; mAP@.50 e mAP@[.5:.95] producono valori diversi sullo stesso caso.
+  L'abbinamento del bootstrap restituisce la stessa mAP@.50 di \path{COCOeval}. Le mAP dei file di
+  risultati, calcolate con TorchMetrics, possono differirne di qualche decimillesimo, perché
   TorchMetrics costruisce le soglie di richiamo in precisione singola (su COCO al massimo
   0,0005, senza effetto sulle tabelle).
 & \path{tests/unit/domain/test_metrics.py}; \path{tests/unit/output/test_bootstrap.py}. \\
@@ -68,164 +72,162 @@ RNF5 Interoperabilità
 RNF6 Tracciabilità
 & Ogni file di risultati riporta rete e versione dei pesi, dataset, versione e licenza, seme,
   commit e versioni delle librerie; il registro \path{run_log.jsonl} collega ogni file alla
-  configurazione; il report indica per ogni tabella il file sorgente e il comando. Le 132
-  esecuzioni del registro hanno il commit marcato \path{-dirty}: il banco considerava
+  configurazione; il report indica per ogni tabella il file sorgente e il comando. Limite: le 132
+  esecuzioni del registro hanno il commit marcato \path{-dirty}. Il banco considerava
+  infatti
   modificato anche \path{results/run_log.jsonl}, che aggiorna dopo ogni esecuzione, quindi il
-  marchio non distingue un codice modificato da un registro aggiornato. Ora il marchio guarda
+  marchio non distingue un codice modificato da un registro aggiornato. Nella versione attuale il controllo riguarda
   solo codice, configurazioni e dipendenze.
 & \path{results/run_log.jsonl}; \path{tests/unit/output/test_report.py}. \\
 \addlinespace
 RNF7 Rigenerabilità
-& \path{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
+& \texttt{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
   tutto il piano e rigenera il report. È stato eseguito per intero sul piano ridotto della
-  demo; la serie completa è stata prodotta con \path{boss-bench run}, una configurazione del
-  piano alla volta. Il 19/12 un clone pulito su Linux, con un ambiente nuovo installato da
-  \path{requirements.txt}, ha passato i test, ha rieseguito la demo con file identici a quelli
+  demo; la serie completa è stata prodotta con \texttt{boss-bench run}, una configurazione del
+  piano alla volta. Il 19 dicembre 2026 un clone pulito su Linux, con un ambiente nuovo installato da
+  \path{requirements.txt}, ha superato i test, ha rieseguito la demo con file identici a quelli
   della copia di lavoro e ha rigenerato da \path{results/} il report e le tabelle di questo
-  capitolo, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e
-  tabelle identici byte per byte e figure identiche pixel per pixel: i PNG differiscono solo
-  nella compressione. Rieseguendo la demo, mAP@.50 e quota di mancati sono identiche; la
+  capitolo, identici byte per byte. Il 20 dicembre 2026 la stessa prova su Windows 11 ha prodotto report e
+  tabelle identici byte per byte e figure identiche pixel per pixel (i file PNG differiscono solo
+  nella compressione).
+  Nella demo rieseguita mAP@.50 e quota di oggetti grandi mancati sono identiche; la
   mAP@.50 sui soli oggetti grandi differisce al più di 0,0003.
 & \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml}. \\
 \addlinespace
 RNF8 Gestione degli errori
 & File mancanti, classi non mappate, nomi sconosciuti nella configurazione, pesi con hash
-  sbagliato e metriche non definite fermano l'esecuzione con un messaggio che dice cosa manca;
-  nel codice ogni \path{except} rilancia un errore esplicito, tranne un caso voluto: un
-  ricampionamento del bootstrap senza statistica definita si conta nel campo
+  errato e metriche non definite interrompono l'esecuzione con un messaggio che ne indica la causa.
+  Nel codice ogni \path{except} rilancia un errore esplicito, con una sola eccezione voluta: un
+  ricampionamento del bootstrap in cui la statistica non è definita è contato nel campo
   \path{undefined}.
 & Test che citano RNF8 in \path{tests/unit/}; ricerca nel codice di \path{src/}. \\
 \addlinespace
 RNF9 Licenze e privacy
 & Ogni dataset e ogni rete ha un datasheet con nome, versione, licenza e link; dati e pesi non
-  sono nel repository. Nelle release entrano le predizioni immagine per immagine di COCO e
+  sono nel repository. Le release contengono le predizioni immagine per immagine di COCO e
   HomeObjects-3K, che hanno licenze aperte, e di Cityscapes, Foggy Cityscapes e ACDC, come
-  derivati astratti ammessi dalle loro licenze; quelle di BDD100K ed ExDark restano fuori,
-  perché le loro licenze non sono verificabili, mentre metriche e intervalli restano in
+  derivati astratti ammessi dalle rispettive licenze. Quelle di BDD100K ed ExDark sono escluse,
+  perché non è stato possibile verificare che le licenze ne permettano la pubblicazione; le metriche e gli intervalli sono comunque in
   \path{results/}.
 & \path{datasheets/}; \path{.gitignore}. \\
 \addlinespace
 RNF10 Costo (facoltativo)
-& Non verificato: le serie girano su CPU e non misurano la latenza. Il formato prevede il campo
-  \path{latency_ms} e il validatore lo controlla quando c'è.
+& Non verificato: le serie sono state eseguite su CPU senza misurare la latenza. Il formato prevede il campo
+  \path{latency_ms}, che il validatore controlla quando è presente.
 & Sviluppo futuro (capitolo~\ref{chap:conclusioni}). \\
 \bottomrule
-\caption{Verifica dei requisiti non funzionali.}\label{tab:val-rnf}\\
 \end{longtable}}
 
 \section{Intervalli di confidenza dei risultati}\label{sec:val-intervalli}
 
-I risultati delle conclusioni vengono da insiemi di immagini finiti, in qualche caso piccoli.
-Gli intervalli di confidenza dicono quali differenze resterebbero con un'altra scelta di
-  immagini dalla stessa distribuzione e quali potrebbero essere un effetto del caso.
+I risultati discussi nelle conclusioni provengono da insiemi di immagini finiti, in alcuni casi piccoli.
+Gli intervalli di confidenza aiutano a distinguere le differenze che si ritroverebbero verosimilmente con un'altra scelta di
+  immagini dalla stessa distribuzione da quelle che possono essere un effetto del caso.
 Sono calcolati da \texttt{scripts/intervalli.py} sui file completi della serie e salvati in
-  \texttt{results/intervalli/}; le tabelle di questa sezione sono generate da
+  \texttt{results/intervalli/}.
+Le tabelle di questa sezione sono generate da
   \texttt{scripts/tabelle\_validazione.py} e indicano in grassetto le differenze il cui
-  intervallo non contiene lo zero.
+  intervallo non contiene lo zero; un valore positivo indica sempre un peggioramento.
 Per ogni confronto il campo \texttt{campione} dei file riporta il numero di immagini e, per la
-  quota di mancati, di oggetti grandi su cui si basa la stima.
+  quota di oggetti grandi mancati, il numero di oggetti grandi su cui si basa la stima.
 
-\subsection{Condizioni reali}
+\subsection{Dataset con condizioni avverse}
 
-La tabella~\ref{tab:val-mancati-reali} riporta l'aumento della quota di oggetti grandi mancati,
-  la tabella~\ref{tab:val-map-reali} il calo della mAP@.50.
+La Tabella~\ref{tab:val-mancati-reali} riporta l'aumento della quota di oggetti grandi mancati,
+  la Tabella~\ref{tab:val-map-reali} il calo della mAP@.50.
 
 \input{tabelle/validazione_mancati_reali}
 \input{tabelle/validazione_map_reali}
 
 \paragraph{Nebbia di Foggy Cityscapes.}
-Il confronto è appaiato sulle stesse 500 scene, e gli intervalli sono stretti.
-Il calo della mAP@.50 cresce con la densità della nebbia per tutte le reti ed è significativo
-  per tutte da $\beta=0{,}01$ in su; alla densità più bassa lo è per tutte tranne SSDlite.
-Anche la quota di oggetti grandi mancati sale con la densità, fino a 5--8 punti percentuali a
-  $\beta=0{,}02$; l'aumento è significativo per tutte da $\beta=0{,}01$ in su e, alla densità
-  più bassa, per tutte tranne SSDlite, come per la mAP.
-È il risultato più solido sulle condizioni reali, perché qui l'unica differenza tra le due
-  immagini di ogni coppia è la nebbia.
+Il confronto è appaiato sulle stesse 500 scene.
+Il calo della mAP@.50 cresce con la densità della nebbia per tutte le reti; è significativo per tutte da $\beta=0{,}01$ in su e, alla densità
+  più bassa, per tutte tranne SSDlite.
+Anche la quota di oggetti grandi mancati aumenta con la densità, fino a 5--8 punti percentuali a $\beta=0{,}02$, e l'aumento è significativo negli stessi casi.
+Tra i confronti con i dataset di guida è il risultato più solido, perché l'unica differenza tra le due
+  immagini di ogni coppia è la nebbia; la nebbia, tuttavia, è simulata.
 
 \paragraph{BDD100K.}
 I sottoinsiemi contengono immagini diverse e il ricampionamento è indipendente.
-La notte serena peggiora tutte le reti in modo significativo: la quota di oggetti grandi
-  mancati sale tra 9 e 16 punti percentuali e la mAP@.50 scende tra 2 e 8 punti.
+Di notte, con cielo sereno, tutte le reti peggiorano in modo significativo: la quota di oggetti grandi
+  mancati aumenta di 9--16 punti percentuali e la mAP@.50 scende di 2--8 punti.
 Con la pioggia di giorno, invece, la mAP@.50 è più alta che con il sereno, in modo
-  significativo per SSDlite e per le due YOLO, e la quota di mancati aumenta in modo
+  significativo per SSDlite e per le due YOLO, mentre la quota di oggetti grandi mancati aumenta in modo
   significativo solo per Faster R-CNN.
-Questo non vuol dire che la pioggia aiuti le reti: le scene piovose sono diverse da quelle
+Questo risultato non dimostra che la pioggia favorisca le reti: le scene piovose sono diverse da quelle
   serene, e il confronto misura anche la differenza di composizione.
 Con la neve nessuna differenza è significativa.
 
 \paragraph{ACDC.}
-Le coppie mostrano le stesse scene, ma sono poche: 50--53 per condizione, con 34--91 oggetti
+Le coppie mostrano gli stessi luoghi, ma sono poche: 50--53 per condizione, con 34--91 oggetti
   grandi.
-Gli intervalli sono quindi larghi.
-Il calo relativo della mAP@.50 è quasi sempre negativo, cioè le reti sembrano andare meglio con
-  la condizione avversa, e quasi mai significativo: le sole due differenze significative,
+Gli intervalli sono quindi ampi.
+Il calo relativo della mAP@.50 è quasi sempre negativo: i valori sono cioè più alti nella condizione avversa.
+Le sole due differenze significative,
   YOLOv8n con la nebbia e YOLO11n con la neve, sono anch'esse miglioramenti apparenti. Come
-  spiegato nel
+  discusso nel
   capitolo~\ref{chap:conclusioni}, le immagini di riferimento hanno molti più oggetti piccoli
-  annotati, quindi la mAP complessiva confronta due compiti diversi.
-La quota di oggetti grandi mancati non ha questo problema.
-Di notte sale in modo significativo per YOLOv8n (34 punti, intervallo da 14 a 54) e per YOLO11n
-  (26 punti, da 3 a 47), non per Faster R-CNN (21 punti, da $-4$ a 44) né per SSDlite.
-Con la nebbia l'aumento è significativo, di poco, solo per le due YOLO; con pioggia e neve per
+  annotati, quindi la mAP complessiva confronta due compiti di difficoltà diversa.
+La quota di oggetti grandi mancati è meno esposta a questo problema.
+Di notte aumenta in modo significativo per YOLOv8n (34 punti, intervallo da 14 a 54) e per YOLO11n
+  (26 punti, da 3 a 47), ma non per Faster R-CNN (21 punti, da $-4$ a 44) né per SSDlite.
+Con la nebbia l'aumento è significativo solo per le due YOLO, e per YOLOv8n l'estremo inferiore dell'intervallo è di poco superiore allo zero; con pioggia e neve non lo è per
   nessuna rete.
 
-Un limite riguarda proprio il risultato notturno.
-Nelle immagini notturne di ACDC gli oggetti grandi annotati sono 34, contro 62 nei riferimenti
-  delle stesse scene.
-Se gli annotatori non hanno segnato gli oggetti che di notte non si vedono, mancano proprio
-  quelli che una rete ha più probabilità di perdere, e la quota di mancati notturna è
+Anche il risultato notturno ha però un limite.
+Nelle immagini notturne di ACDC gli oggetti grandi annotati sono 34, contro i 62 dei riferimenti
+  degli stessi luoghi.
+Se gli annotatori non hanno segnato gli oggetti che di notte non sono visibili, mancano proprio
+  quelli che una rete ha più probabilità di non rilevare, e la quota notturna di oggetti mancati è
   probabilmente sottostimata.
 
 \subsection{Perturbazioni sintetiche}
 
-Con le perturbazioni sintetiche il confronto è appaiato sulle stesse immagini, che cambiano
-  solo per la perturbazione: è il caso in cui gli intervalli sono più stretti.
-La tabella~\ref{tab:val-sintetiche} riporta il calo all'intensità 5 su HomeObjects-3K e su
+Con le perturbazioni sintetiche il confronto è appaiato sulle stesse immagini, che differiscono
+  solo per la perturbazione.
+La Tabella~\ref{tab:val-sintetiche} riporta il calo all'intensità 5 su HomeObjects-3K e su
   COCO.
 
 \input{tabelle/validazione_sintetiche}
 
-Tutti i 56 cali sono significativi, e 51 intervalli su 56 sono larghi al massimo 15 punti.
-Gli effetti più forti sono il buio e il rumore su COCO, dove le due YOLO perdono fino al
-  98--99\% della mAP@.50; il più debole è la nebbia, tra il 18 e il 35\%.
-Su COCO le due YOLO soffrono molto più delle altre reti la sfocatura e la compressione JPEG
-  (oltre l'80\%, contro il 38--57\% di Faster R-CNN e SSDlite), e gli intervalli non si
+Tutti i 56 cali sono significativi, e 51 intervalli su 56 hanno un'ampiezza non superiore a 15 punti.
+Gli effetti più forti si osservano su COCO con il buio e il rumore, dove le due YOLO perdono tra il 96 e il 99\% della mAP@.50.
+La nebbia è tra le perturbazioni meno dannose, con cali tra il 18 e il 35\%, ma su HomeObjects-3K non è la più debole per tutte le reti: Faster R-CNN perde meno con la compressione JPEG, SSDlite con la sfocatura e la compressione.
+Su COCO le due YOLO risentono molto più delle altre reti della sfocatura e della compressione JPEG
+  (oltre l'80\%, contro il 38--57\% di Faster R-CNN e SSDlite), e gli intervalli dei due gruppi non si
   sovrappongono.
-Su queste perturbazioni la gerarchia tra le reti è quindi un risultato, non un effetto del
+Per queste due perturbazioni su COCO la differenza tra i due gruppi di reti non è quindi spiegabile con la sola scelta del
   campione.
 
-\subsection{Regioni folla}
+\subsection{Regioni folla}\label{sec:val-folla}
 
 Il banco conta come falsi positivi i rilevamenti che cadono nelle regioni folla di Cityscapes,
-  ACDC e COCO, che \texttt{COCOeval} invece ignora (capitolo~\ref{chap:metodologia}).
+  ACDC e COCO, che \texttt{COCOeval} invece ignora (sezione~\ref{sec:met-dataset}).
 Lo script \path{scripts/regioni_folla.py} rilegge i rilevamenti salvati e ricalcola la
-  mAP@.50 con le regioni folla ignorate, per le 192 combinazioni di rete, dataset e condizione
-  che ne hanno; senza le regioni folla ritrova la mAP@.50 del bootstrap.
-I risultati, in \path{results/regioni_folla.jsonl}, sono questi.
+  mAP@.50 ignorando le regioni folla, per le 192 combinazioni di rete, dataset e condizione
+  che ne contengono; come controllo, senza questa correzione ritrova la mAP@.50 del bootstrap.
+I risultati, salvati in \path{results/regioni_folla.jsonl}, sono i seguenti:
 \begin{itemize}
   \item La mAP@.50 cresce al più di 0,0104, in media di 0,0014. Su Cityscapes e Foggy
     Cityscapes, dove le stesse 233 immagini su 500 hanno regioni di gruppo, cresce da 0,0005 a
-    0,0036 (YOLOv8n su Cityscapes da 0,2607 a 0,2643). Le regioni di Cityscapes si ricavano
-    dalle maschere, e un gruppo coperto in parte da un oggetto davanti diventa più regioni: un
-    rilevamento a cavallo di due frammenti può non essere ignorato, quindi qui l'effetto è
-    forse un po' sottostimato.
+    0,0036 (YOLOv8n su Cityscapes passa da 0,2607 a 0,2643). Le regioni di Cityscapes si ricavano
+    dalle maschere, e un gruppo coperto in parte da un oggetto in primo piano si divide in più regioni: un
+    rilevamento a cavallo di due frammenti può non essere ignorato, quindi in questo caso l'effetto potrebbe essere leggermente sottostimato.
   \item I cali relativi con la nebbia di Foggy Cityscapes e con le perturbazioni sintetiche su
     COCO cambiano al più di 0,3 punti percentuali.
-  \item I cali della mAP complessiva di ACDC cambiano fino a 16 punti, ma sono proprio quelli
-    che non si usano, perché confrontano annotazioni diverse.
+  \item I cali della mAP complessiva di ACDC cambiano fino a 16 punti, ma si tratta dei valori
+    che non sono usati nelle conclusioni, perché confrontano annotazioni diverse.
   \item La quota di oggetti grandi mancati non cambia, perché dipende solo dagli oggetti
     annotati.
 \end{itemize}
 Nessuna conclusione dipende quindi da questa scelta.
 
-\subsection{Che cosa reggono le conclusioni}
+\subsection{Solidità delle conclusioni}
 
-Riletti con gli intervalli, i risultati delle conclusioni si dividono in due gruppi.
-Reggono il peggioramento con la nebbia di Foggy Cityscapes, il peggioramento notturno di
-  BDD100K per tutte le reti e l'aumento degli oggetti grandi mancati di notte in ACDC per le
-  due YOLO: sono tutti significativi.
-Reggono anche tutti i cali con le perturbazioni sintetiche, su HomeObjects-3K e su COCO.
-Vanno letti come tendenze, invece, il miglioramento apparente con la pioggia di BDD100K, che
-  mescola condizione e scene, e tutte le differenze di ACDC non in grassetto, che con 50 coppie
-  restano compatibili con un effetto nullo.
+Alla luce degli intervalli, i risultati si dividono in due gruppi.
+Sono statisticamente significativi il peggioramento con la nebbia simulata di Foggy Cityscapes (per tutte le reti da $\beta=0{,}01$ in su), il peggioramento notturno di
+  BDD100K per tutte le reti e, in ACDC, l'aumento degli oggetti grandi mancati dalle due YOLO di notte e, con un margine minore, con la nebbia.
+Lo sono anche tutti i cali con le perturbazioni sintetiche all'intensità 5, su HomeObjects-3K e su COCO.
+Vanno invece interpretati con cautela due risultati.
+Il miglioramento con la pioggia di BDD100K, pur significativo per tre reti, non è attribuibile alla pioggia, perché il confronto combina la condizione con la composizione delle scene.
+Le differenze di ACDC non in grassetto, stimate su circa 50 coppie, sono compatibili con un effetto nullo; questo non dimostra che l'effetto sia assente.

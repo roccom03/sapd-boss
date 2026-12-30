@@ -13,9 +13,10 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
 > - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
 > - la misura dell'effetto delle regioni folla (`scripts/regioni_folla.py`);
-> - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
+> - i risultati della serie completa del 18/12 (`results/`, file completi nella release);
+> - la misura del costo delle reti, tempo per stadio e memoria di picco (`results/costi/`).
 >
-> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e tabelle identici byte per byte; nella demo rieseguita mAP@.50 e quota di mancati sono identiche e la mAP@.50 sui soli oggetti grandi differisce al più di 0,0003 (RNF7, capitolo Validazione della relazione).
+> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e tabelle identici byte per byte; nella demo rieseguita mAP@.50 e quota di mancati sono identiche e la mAP@.50 sui soli oggetti grandi differisce al più di 0,0003 (RNF7, capitolo Validazione della relazione). Il 29-30/12 `boss-bench reproduce` ha rieseguito tutto il piano (132 esecuzioni) in un clone pulito di `main`, in 9 h 37 min su CPU: 127 esecuzioni sono identiche e nelle altre 5, tutte di Faster R-CNN, cambiano 65 record su 215.180, i punteggi al più di 9,7·10⁻⁶ in termini relativi, per il numero di thread di PyTorch; nessuna mAP cambia (`results/riproduzione_completa.json`).
 
 ## Struttura
 
@@ -84,7 +85,7 @@ Le pagine finiscono in `docs/api/_build/html/index.html`.
 
 ## Eseguire un esperimento
 
-Un esperimento si descrive in un file YAML in `configs/experiments/`: reti, dataset, perturbazioni con le intensità, metriche e seme. Reti e dataset si indicano per nome, come sono definiti in `configs/weights.yaml` e `configs/datasets.yaml`. Il formato completo è descritto in `src/boss_bench/application/config.py`.
+Un esperimento si descrive in un file YAML in `configs/experiments/`: reti, dataset, perturbazioni con le intensità, metriche e seme. Con `measure_cost: true` misura anche il costo delle reti (sezione [Costo delle reti](#costo-delle-reti)). Reti e dataset si indicano per nome, come sono definiti in `configs/weights.yaml` e `configs/datasets.yaml`. Il formato completo è descritto in `src/boss_bench/application/config.py`.
 
 ```bash
 boss-bench run configs/experiments/esempio_exdark.yaml   # oppure: python -m boss_bench run ...
@@ -96,7 +97,7 @@ Il comando esegue ogni coppia di rete e dataset, prima sulle immagini pulite e p
 - il seme;
 - il commit Git (con `-dirty` se `src/`, `configs/`, `pyproject.toml` o `requirements.txt` hanno modifiche non registrate o file nuovi non ancora aggiunti a Git);
 - le versioni delle librerie;
-- il protocollo della rete: pre e post-elaborazione, soglia di confidenza, dispositivo. Le 132 righe di `results/run_log.jsonl` sono state scritte prima che il registro lo includesse e non lo contengono.
+- il protocollo della rete: pre e post-elaborazione, soglia di confidenza, dispositivo. Le prime 132 righe di `results/run_log.jsonl` sono state scritte prima che il registro lo includesse e non lo contengono.
 
 Il registro è `results/run_log.jsonl` se `output_dir` è una serie di `configs/riproduzione.yaml`, lo stesso che scrive `boss-bench reproduce` e che leggono `boss-bench report` e gli script dei risultati; per gli altri file, come l'esempio, è `<output_dir>/run_log.jsonl`. Un `--log` diverso per una serie del piano è un errore: i risultati cambierebbero mentre il registro del piano conserva il commit dell'esecuzione precedente. Il file YAML e `--log` si leggono a partire da `--root`, che per impostazione predefinita è la cartella corrente. Un errore interrompe l'esecuzione con un messaggio esplicito. L'esempio usa YOLOv8n e Faster R-CNN su 5 immagini di ExDark: servono i pesi in `weights/` e ExDark in `data/exdark/`.
 
@@ -119,6 +120,14 @@ Il comando esegue, nell'ordine:
 
 Ogni `output_dir` degli esperimenti deve stare dentro `results/`, perché ogni numero del report deve venire da un file lì (RNF6). Un errore in qualunque passo interrompe il comando con un messaggio esplicito.
 
+Per confrontare una riproduzione completa, fatta in un'altra copia del repository, con i risultati consegnati, record per record:
+
+```bash
+python scripts/confronta_riproduzione.py --riproduzione ../altra-copia --uscita results/riproduzione_completa.json
+```
+
+I file completi servono in entrambe le copie; dove mancano, il confronto usa i `*.metriche.jsonl`.
+
 Opzioni utili:
 
 - `--max-images N`: prova ridotta, con le prime N immagini di ogni dataset. Risultati e registro vanno in `results/prova-N/`, che git ignora, così non si mescolano con quelli veri. Con N piccolo una metrica può non essere definita, per esempio il richiamo sugli oggetti piccoli se le prime immagini non ne hanno, e il comando si ferma con un messaggio esplicito: con `--max-images 50` il piano attuale gira.
@@ -138,6 +147,7 @@ Il report da solo, senza rieseguire gli esperimenti, si rigenera dai file in `re
 ```bash
 python scripts/tabelle_conclusioni.py --root .   # capitolo Conclusioni
 python scripts/tabelle_validazione.py --root .   # capitolo Validazione, dagli intervalli
+python scripts/tabella_costi.py --root .         # capitolo Validazione, costo delle reti
 ```
 
 Il numero di parametri delle reti citato nella relazione viene da `scripts/conta_parametri_reti.py`, che lo riscrive in `results/parametri_reti.json` (con `--uscita` scrive altrove).
@@ -154,7 +164,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (anch'esso validato) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`, per esempio `boss-bench run configs/experiments/bdd100k_fattori.yaml`: l'esecuzione si registra in `results/run_log.jsonl`, come per `boss-bench reproduce`.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, pubblica. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`, per esempio `boss-bench run configs/experiments/bdd100k_fattori.yaml`: l'esecuzione si registra in `results/run_log.jsonl`, come per `boss-bench reproduce`.
 
 ### Intervalli di confidenza
 
@@ -177,6 +187,22 @@ python scripts/regioni_folla.py --root . --archivio ../sapd-boss-risultati
 ```
 
 Per ogni esecuzione su un dataset con regioni folla e per ogni condizione calcola con `pycocotools` la mAP@.50 come il banco (e controlla che coincida con quella del bootstrap) e con le regioni folla ignorate. Scrive anche i cali appaiati nei due modi e una riga finale con gli scarti massimi, in `results/regioni_folla.jsonl`. Servono i dataset in `data/`; su un portatile ci sono voluti 11 minuti su CPU. Esito: la mAP@.50 cresce al più di 0,0104, i cali di Foggy Cityscapes e di COCO cambiano al più di 0,3 punti, la quota di oggetti grandi mancati non può cambiare, perché dipende solo dagli oggetti annotati (capitolo Validazione della relazione).
+
+### Costo delle reti
+
+Con `measure_cost: true` nel file YAML ogni rete gira in un processo nuovo e ogni predizione registra nel campo `latency_ms` i millisecondi di tre stadi, uguali per tutte le reti:
+
+- `preprocess`: la conversione dell'immagine fatta dal banco;
+- `model`: la chiamata alla libreria della rete, con il ridimensionamento e la NMS che la libreria fa al suo interno;
+- `postprocess`: la lettura dell'uscita, la soglia e la conversione delle classi.
+
+Le misure partono dopo le inferenze di riscaldamento e la perturbazione resta fuori. Ogni condizione riceve la mediana di ogni stadio e il 95° percentile del totale; l'esecuzione riceve la memoria residente di picco del processo e i thread di PyTorch usati. Il record `run` aggiunge al `runtime` il processore e i thread, perché i tempi valgono solo per la macchina che li ha misurati. `threads: N` fissa i thread di PyTorch dopo il riscaldamento: senza, Ultralytics li porta a `min(8, CPU - 1)` e le reti di torchvision ne usano un altro numero. Se cambiano durante le misure, l'esecuzione si ferma con un errore.
+
+La serie del piano è `configs/experiments/costi.yaml`: le quattro reti sulle 500 immagini pulite di COCO, 4 thread, risultati in `results/costi/`. Va eseguita con la macchina scarica, perché un altro processo falsa i tempi:
+
+```bash
+boss-bench run configs/experiments/costi.yaml
+```
 
 ## Dataset e pesi
 

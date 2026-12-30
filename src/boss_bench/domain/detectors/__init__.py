@@ -8,6 +8,7 @@ Le immagini in ingresso sono ``uint8`` ``(H, W, 3)`` RGB; le uscite sono
 """
 
 from boss_bench.domain.detectors.base import (
+    COST_STAGES,
     DEFAULT_SCORE_THRESHOLD,
     DetectorAdapter,
     WeightsError,
@@ -19,6 +20,7 @@ from boss_bench.domain.detectors.torchvision_detector import TorchvisionDetector
 from boss_bench.domain.detectors.ultralytics_detector import UltralyticsDetector
 
 __all__ = [
+    "COST_STAGES",
     "DEFAULT_SCORE_THRESHOLD",
     "DetectorAdapter",
     "TorchvisionDetector",

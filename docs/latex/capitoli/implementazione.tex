@@ -108,6 +108,9 @@ Il file \texttt{configs/weights.yaml} riporta per ogni rete il nome del file, l'
 Prima di caricare una rete il banco controlla l'hash: un file diverso interrompe l'esecuzione
   (RNF1).
 Prima delle misure ogni rete esegue alcune iterazioni di riscaldamento su un'immagine nera, il cui numero è riportato nei metadati insieme a risoluzione d'ingresso e runtime (RNF3).
+Il metodo \texttt{predict\_timed} misura il tempo di tre stadi: pre-elaborazione, modello e
+  post-elaborazione. Ogni Adapter segna i propri stadi; se una rete non misura lo stadio del modello,
+  la misura si interrompe con un errore (RNF10).
 
 \section{Livello applicativo}\label{sec:impl-applicativo}
 Un esperimento è descritto da un file YAML versionato, come quello del
@@ -149,8 +152,16 @@ La casualità delle perturbazioni dipende solo dal seme dell'esperimento, dalla 
   dall'identificativo dell'immagine.
 Con questi tre valori si crea un generatore NumPy per ogni immagine, che riceve quindi la stessa pioggia anche se cambiano l'ordine di elaborazione o il numero di immagini
   (RNF1).
+Con la chiave \texttt{measure\_cost} il comando registra per ogni predizione il campo
+  \texttt{latency\_ms} e, per ogni condizione, mediane per stadio e 95° percentile del tempo totale,
+  oltre alla memoria di picco del processo; la chiave \texttt{threads} fissa i thread di PyTorch dopo
+  il riscaldamento, e un cambiamento durante le misure interrompe l'esecuzione (RNF10).
+Senza queste chiavi l'hash della configurazione e i risultati restano quelli di prima.
 \texttt{BatchRunner} esegue i comandi in ordine e scrive nel registro delle esecuzioni
   (\texttt{run\_log.jsonl}) una riga per esecuzione.
+Un esperimento con \texttt{measure\_cost} gira in un processo nuovo, avviato con \texttt{spawn},
+  perché la memoria di picco sia solo la sua; l'esperimento \texttt{configs/experiments/costi.yaml}
+  misura così le quattro reti.
 La riga contiene i seguenti dati (RNF6):
 \begin{itemize}
   \item il commit Git, con l'indicazione di eventuali modifiche non registrate o
@@ -161,7 +172,7 @@ La riga contiene i seguenti dati (RNF6):
   soglia di confidenza);
   \item il percorso del file dei risultati.
 \end{itemize}
-Il protocollo della rete è stato aggiunto al registro dopo le esecuzioni consegnate: le 132 righe di
+Il protocollo della rete è stato aggiunto al registro dopo le esecuzioni consegnate: le prime 132 righe di
   \texttt{results/run\_log.jsonl} non lo contengono.
 
 Il comando \texttt{boss-bench reproduce} rigenera tutti i risultati e il report a partire dal

@@ -3,7 +3,8 @@
 * :class:`RunExperiment` (ConcreteCommand) esegue un esperimento e restituisce un
   :class:`RunRecord`;
 * :class:`BatchRunner` (Invoker) esegue in ordine i comandi ricevuti e registra ogni
-  :class:`RunRecord` nel :class:`RunLog`; un errore interrompe il batch (RNF8);
+  :class:`RunRecord` nel :class:`RunLog`; un errore interrompe il batch (RNF8); i comandi
+  che misurano il costo (RNF10) girano ciascuno in un processo nuovo;
 * :class:`Components` raccoglie i registri da cui ``RunExperiment`` crea dataset, reti,
   perturbazioni e metriche.
 """
@@ -11,14 +12,19 @@
 from __future__ import annotations
 
 import json
+import sys
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, field
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Any, Protocol
 
+import torch
+
 from boss_bench.application.config import Condition, ExperimentConfig
-from boss_bench.application.environment import git_commit, library_versions, seed_everything
+from boss_bench.application.environment import git_commit, library_versions, processor_name, seed_everything
 from boss_bench.application.pipeline import Evaluator, Perturbation, Pipeline
 from boss_bench.application.registries import DatasetRegistry, DetectorRegistry
 from boss_bench.data import ClassMap
@@ -26,7 +32,7 @@ from boss_bench.data.adapters import IMAGE_DECODING
 from boss_bench.domain.evaluation import Evaluator as DomainEvaluator
 from boss_bench.domain.metrics import REGISTRY as METRICS
 from boss_bench.domain.perturbations import REGISTRY as PERTURBATIONS
-from boss_bench.schema import ResultSet, RunMetadata
+from boss_bench.schema import MetricResult, ResultSet, RunMetadata
 from boss_bench.schema.records import perturbations_to_list
 
 
@@ -206,6 +212,60 @@ class RunLog:
         self.records.append(record)
 
 
+def peak_memory_mb() -> float:
+    """Memoria residente di picco del processo corrente, in MB (RNF10).
+
+    Returns:
+        Il massimo della memoria residente dall'avvio del processo: in un processo isolato è
+        la memoria che servono a rete, dataset e valutazione.
+
+    Raises:
+        RuntimeError: Su un sistema diverso da Linux, macOS e Windows.
+    """
+    if sys.platform == "win32":
+        return _peak_working_set_windows() / 2**20
+    import resource
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    if sys.platform == "darwin":
+        return peak / 2**20  # byte
+    if sys.platform.startswith("linux"):
+        return peak / 2**10  # kilobyte
+    raise RuntimeError(f"unità di ru_maxrss non nota su {sys.platform}")
+
+
+def _peak_working_set_windows() -> int:
+    """Picco della memoria residente (working set) del processo su Windows, in byte."""
+    import ctypes
+    from ctypes import wintypes
+
+    class Counters(ctypes.Structure):
+        _fields_ = [
+            ("cb", wintypes.DWORD),
+            ("PageFaultCount", wintypes.DWORD),
+            ("PeakWorkingSetSize", ctypes.c_size_t),
+            ("WorkingSetSize", ctypes.c_size_t),
+            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+            ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+            ("PagefileUsage", ctypes.c_size_t),
+            ("PeakPagefileUsage", ctypes.c_size_t),
+        ]
+
+    counters = Counters()
+    counters.cb = ctypes.sizeof(Counters)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    # Senza i tipi ctypes passa l'handle del processo a 32 bit e su Windows a 64 bit la chiamata fallisce.
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+    psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+    if not psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        raise OSError(ctypes.get_last_error(), "GetProcessMemoryInfo non riuscita")
+    return counters.PeakWorkingSetSize
+
+
 class Command(ABC):
     """Interfaccia dei comandi eseguiti dal :class:`BatchRunner`."""
 
@@ -235,6 +295,11 @@ class RunExperiment(Command):
         self.root = Path(root)
 
     @property
+    def isolated(self) -> bool:
+        """Vero se l'esperimento misura il costo e va eseguito in un processo nuovo (RNF10)."""
+        return self.config.measure_cost
+
+    @property
     def results_path(self) -> Path:
         """File dei risultati dell'esperimento."""
         output_dir = Path(self.config.output_dir)
@@ -262,7 +327,14 @@ class RunExperiment(Command):
         dataset = self.components.datasets.create(config.dataset, max_images=config.max_images)
         detector = self.components.detectors.create(config.network, device=config.device)
         detector.warmup(config.warmup_iterations)
+        if config.threads is not None:
+            # Dopo il riscaldamento: la prima inferenza di Ultralytics cambia i thread.
+            torch.set_num_threads(config.threads)
         described = detector.metadata()
+        runtime = described["runtime"]
+        if config.measure_cost:
+            # I tempi valgono solo con la macchina che li ha misurati.
+            runtime += f"; {processor_name()}, {torch.get_num_threads()} thread di PyTorch"
         run = RunMetadata(
             run_id=config.run_id,
             network=described["network"],
@@ -271,7 +343,7 @@ class RunExperiment(Command):
             dataset_version=dataset.version,
             dataset_license=dataset.license,
             input_resolution=described["input_resolution"],
-            runtime=described["runtime"],
+            runtime=runtime,
             image_decoding=IMAGE_DECODING,
             warmup_iterations=described["warmup_iterations"],
             seed=config.seed,
@@ -289,7 +361,18 @@ class RunExperiment(Command):
                 condition=condition,
                 seed=config.seed,
                 results=results,
+                measure_cost=config.measure_cost,
             )
+        if config.threads is not None and torch.get_num_threads() != config.threads:
+            raise RuntimeError(
+                f"{config.run_id}: durante le misure i thread di PyTorch sono passati da "
+                f"{config.threads} a {torch.get_num_threads()}"
+            )
+        if config.measure_cost:
+            results.add_metrics(run.run_id, (), [
+                MetricResult(name="peak_memory_MB", library="boss", value=peak_memory_mb()),
+                MetricResult(name="torch_threads", library="torch", value=torch.get_num_threads()),
+            ])
         path = self.results_path
         path.parent.mkdir(parents=True, exist_ok=True)
         results.to_jsonl(path)
@@ -334,14 +417,21 @@ class BatchRunner:
         """Esegue tutti i comandi in coda, in ordine, e svuota la coda.
 
         Un errore interrompe il batch e si propaga con il suo messaggio (RNF8); le esecuzioni
-        già terminate restano nel registro.
+        già terminate restano nel registro. Un comando con ``isolated`` vero gira in un
+        processo nuovo (``spawn``), così tempi e memoria non risentono delle esecuzioni
+        precedenti (RNF10).
 
         Returns:
             Le tracce delle esecuzioni, in ordine.
         """
         records = []
         while self.queue:
-            record = self.queue.pop(0).execute()
+            command = self.queue.pop(0)
+            if getattr(command, "isolated", False):
+                with ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn")) as pool:
+                    record = pool.submit(command.execute).result()
+            else:
+                record = command.execute()
             self.log.append(record)
             records.append(record)
         return records

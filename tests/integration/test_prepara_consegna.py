@@ -28,7 +28,8 @@ def _repo(tmp_path: Path) -> Path:
     _git(repo, "init", "-q")
     _git(repo, "config", "user.email", "test@example.com")
     _git(repo, "config", "user.name", "Test")
-    (repo / "codice.py").write_text("print('ciao')\n", encoding="utf-8")
+    _git(repo, "config", "core.autocrlf", "false")  # git per Windows lo attiva e cambia i fine riga nello zip
+    (repo / "codice.py").write_text("print('ciao')\n", encoding="utf-8", newline="\n")
     (repo / ".gitignore").write_text("data/\n", encoding="utf-8")
     (repo / "data").mkdir()
     (repo / "data" / "immagine.jpg").write_bytes(b"dati")

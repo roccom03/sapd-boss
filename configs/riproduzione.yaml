@@ -12,3 +12,4 @@ experiments:
   - configs/experiments/homeobjects_combinate.yaml
   - configs/experiments/acdc_coppie.yaml
   - configs/experiments/coco_perturbate.yaml
+  - configs/experiments/costi.yaml

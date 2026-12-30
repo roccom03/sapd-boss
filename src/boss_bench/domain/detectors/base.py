@@ -4,12 +4,21 @@ Ogni rete riceve un'immagine ``uint8`` ``(H, W, 3)`` RGB, come quella di
 :class:`~boss_bench.schema.Sample`, e restituisce una lista di
 :class:`~boss_bench.schema.Detection` con coordinate in pixel dell'immagine originale ed
 etichette già convertite nello spazio comune dalla :class:`~boss_bench.data.ClassMap`.
+
+Per misurare il costo (RNF10) :meth:`DetectorAdapter.predict_timed` restituisce anche i
+millisecondi di ogni stadio. Gli stadi sono gli stessi per tutte le reti: ``preprocess`` è
+la conversione dell'immagine fatta dal banco, ``model`` la chiamata alla libreria della rete
+(con il ridimensionamento e la NMS che la libreria fa al suo interno), ``postprocess`` la
+lettura dell'uscita, la soglia e la conversione delle classi; ``total`` è l'intera chiamata.
 """
 
 from __future__ import annotations
 
 import hashlib
+import time
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +32,9 @@ DEFAULT_SCORE_THRESHOLD = 0.05
 
 #: Lato dell'immagine nera usata per il riscaldamento.
 WARMUP_IMAGE_SIZE = 320
+
+#: Stadi misurati da :meth:`DetectorAdapter.predict_timed`, nell'ordine in cui avvengono.
+COST_STAGES = ("preprocess", "model", "postprocess")
 
 
 class WeightsError(RuntimeError):
@@ -136,6 +148,7 @@ class DetectorAdapter(ABC):
         self.score_threshold = float(score_threshold)
         self.device = device
         self.warmup_iterations = 0
+        self._stage_ns: dict[str, int] | None = None
 
     @abstractmethod
     def _raw_predict(self, image: np.ndarray) -> list[tuple[tuple[float, float, float, float], str, float]]:
@@ -158,6 +171,70 @@ class DetectorAdapter(ABC):
             ``postprocessing``.
         """
 
+    @contextmanager
+    def _stage(self, name: str) -> Iterator[None]:
+        """Misura uno stadio di :meth:`predict_timed`; fuori dalla misura non fa nulla.
+
+        Le sottoclassi racchiudono qui la preparazione dell'ingresso (``preprocess``), la
+        chiamata alla rete (``model``) e la lettura dell'uscita (``postprocess``). Su CUDA
+        attende la fine dei calcoli prima di fermare il cronometro, perché le chiamate sono
+        asincrone.
+
+        Args:
+            name: Uno degli stadi di :data:`COST_STAGES`.
+
+        Raises:
+            ValueError: Se ``name`` non è uno stadio noto.
+        """
+        if name not in COST_STAGES:
+            raise ValueError(f"stadio sconosciuto {name!r}: attesi {COST_STAGES}")
+        if self._stage_ns is None:
+            yield
+            return
+        start = time.perf_counter_ns()
+        try:
+            yield
+        finally:
+            self._synchronize()
+            self._stage_ns[name] += time.perf_counter_ns() - start
+
+    def _synchronize(self) -> None:
+        """Attende la fine dei calcoli sul dispositivo, se sono asincroni (CUDA)."""
+        if str(self.device).startswith("cuda"):
+            import torch
+
+            torch.cuda.synchronize(self.device)
+
+    def predict_timed(self, image: np.ndarray) -> tuple[list[Detection], dict[str, float]]:
+        """Come :meth:`predict`, ma misura anche il tempo di ogni stadio (RNF10).
+
+        Args:
+            image: Immagine ``uint8`` ``(H, W, 3)`` RGB.
+
+        Returns:
+            I rilevamenti e i millisecondi per stadio: le chiavi di :data:`COST_STAGES` e
+            ``total``, l'intera chiamata.
+
+        Raises:
+            RuntimeError: Se la rete non misura lo stadio ``model``.
+            SchemaValidationError: Come :meth:`predict`.
+            UnmappedClassError: Come :meth:`predict`.
+        """
+        self._stage_ns = dict.fromkeys(COST_STAGES, 0)
+        try:
+            start = time.perf_counter_ns()
+            detections = self.predict(image)
+            self._synchronize()
+            total = time.perf_counter_ns() - start
+            stages = self._stage_ns
+        finally:
+            self._stage_ns = None
+        if stages["model"] == 0:
+            raise RuntimeError(f"{type(self).__name__} non misura lo stadio 'model' in _raw_predict")
+        latency = {name: ns / 1e6 for name, ns in stages.items()}
+        latency["total"] = total / 1e6
+        return detections, latency
+
     def predict(self, image: np.ndarray) -> list[Detection]:
         """Rileva gli oggetti in un'immagine.
 
@@ -174,16 +251,19 @@ class DetectorAdapter(ABC):
             SchemaValidationError: Se l'immagine o un riquadro prodotto non sono validi.
             UnmappedClassError: Se la rete produce una classe assente dalla tabella.
         """
-        check_image(image)
-        detections = []
-        for box, native_label, score in self._raw_predict(image):
-            if score < self.score_threshold:
-                continue
-            common = self.class_map.to_common(self.class_source, native_label)
-            if common is None:
-                continue
-            detections.append(Detection(box=box, label=common, score=score))
-        detections.sort(key=lambda d: d.score, reverse=True)
+        with self._stage("preprocess"):
+            check_image(image)
+        raw = self._raw_predict(image)
+        with self._stage("postprocess"):
+            detections = []
+            for box, native_label, score in raw:
+                if score < self.score_threshold:
+                    continue
+                common = self.class_map.to_common(self.class_source, native_label)
+                if common is None:
+                    continue
+                detections.append(Detection(box=box, label=common, score=score))
+            detections.sort(key=lambda d: d.score, reverse=True)
         return detections
 
     def warmup(self, iterations: int) -> None:

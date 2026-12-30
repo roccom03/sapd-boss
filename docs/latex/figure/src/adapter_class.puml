@@ -23,6 +23,7 @@ package "Livello dati" {
 package "Livello di dominio" {
   interface DetectorAdapter <<Target>> {
     + predict(image: ndarray): list[Detection]
+    + predict_timed(image: ndarray): (list[Detection], dict)
     + metadata(): dict
   }
   class TorchvisionDetector <<Adapter>> {

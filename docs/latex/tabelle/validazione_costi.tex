@@ -1,0 +1,27 @@
+% Generata da scripts/tabella_costi.py: non modificare a mano.
+% Comando: python scripts/tabella_costi.py --root . --uscita docs/latex/tabelle
+% Sorgente: results/costi/*.metriche.jsonl
+% Sorgente: results/parametri_reti.json
+\begin{table}[H]
+\caption[Costo delle reti sulla CPU]{Costo delle reti sulle 500 immagini pulite di COCO val2017 (prime per id), una rete per processo, dopo 10 inferenze di riscaldamento; AMD Ryzen 5 5600U with Radeon Graphics, 4 thread di PyTorch. Il modello comprende il ridimensionamento e la NMS fatti dalla libreria della rete; la memoria è il picco della memoria residente del processo, con dataset e valutazione.}
+\label{tab:val-costi}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+\textbf{Misura} & \textbf{Faster R-CNN} & \textbf{SSDlite} & \textbf{YOLOv8n} & \textbf{YOLO11n}\\
+\midrule
+parametri (milioni) & 19,4 & 3,4 & 3,2 & 2,6\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Tempo per immagine (ms)}}\\
+pre-elaborazione, mediana & 0,3 & 0,3 & 2,0 & 2,0\\
+modello, mediana & 94,8 & 34,8 & 44,8 & 44,8\\
+post-elaborazione, mediana & 0,1 & 0,4 & 0,1 & 0,1\\
+totale, mediana & 95,3 & 35,8 & 47,1 & 47,1\\
+totale, 95° percentile & 108,7 & 38,6 & 61,9 & 60,5\\
+\midrule
+memoria di picco (MB) & 820 & 716 & 735 & 742\\
+mAP@.50 & 0,419 & 0,369 & 0,532 & 0,554\\
+\bottomrule
+\end{tabularx}
+\end{table}

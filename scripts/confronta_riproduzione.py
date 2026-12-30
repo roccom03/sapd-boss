@@ -102,6 +102,10 @@ def confronta_file(riferimento: Path, riproduzione: Path, tipi: set[str] | None)
     return esito
 
 
+SERIE_ESCLUSE = ("costi",)
+"""Serie escluse dal confronto: i loro tempi cambiano a ogni esecuzione e il runtime riporta il processore."""
+
+
 def confronta(riferimento: Path, riproduzione: Path, gia_presenti: int) -> dict[str, Any]:
     """Confronta tutte le esecuzioni nuove del registro della riproduzione.
 
@@ -109,6 +113,8 @@ def confronta(riferimento: Path, riproduzione: Path, gia_presenti: int) -> dict[
         riferimento: Radice della copia con i risultati consegnati.
         riproduzione: Radice della copia in cui è stato eseguito ``boss-bench reproduce``.
         gia_presenti: Righe del registro della riproduzione che c'erano già prima.
+
+    Le esecuzioni delle serie in :data:`SERIE_ESCLUSE` sono elencate in ``escluse`` e non confrontate.
 
     Returns:
         L'esito per esecuzione e il riepilogo.
@@ -118,7 +124,12 @@ def confronta(riferimento: Path, riproduzione: Path, gia_presenti: int) -> dict[
     """
     registro = leggi(riproduzione / "results" / "run_log.jsonl")[gia_presenti:]
     esecuzioni = []
+    escluse = []
     for voce in registro:
+        serie = voce["results_path"].split("/")[1]
+        if serie in SERIE_ESCLUSE:
+            escluse.append(f"{voce['run_id']} ({serie})")
+            continue
         nuovo = riproduzione / voce["results_path"]
         completo = riferimento / voce["results_path"]
         if completo.is_file():
@@ -143,6 +154,7 @@ def confronta(riferimento: Path, riproduzione: Path, gia_presenti: int) -> dict[
         "esecuzioni": len(esecuzioni),
         "identiche": len(esecuzioni) - len(diverse),
         "diverse": [e["run_id"] + " (" + e["file"].split("/")[1] + ")" for e in diverse],
+        "escluse": escluse,
         "record_confrontati": sum(e["record"] for e in esecuzioni),
         "record_diversi": sum(e["record_diversi"] for e in esecuzioni),
         "scarti_massimi": massimi,
@@ -162,7 +174,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--riferimento", type=Path, default=Path("."), help="copia con i risultati consegnati")
     parser.add_argument("--riproduzione", type=Path, required=True, help="copia in cui è stato eseguito reproduce")
-    parser.add_argument("--gia-presenti", type=int, default=132, help="righe del registro precedenti alla riproduzione")
+    parser.add_argument("--gia-presenti", type=int, default=136, help="righe del registro precedenti alla riproduzione")
     parser.add_argument("--uscita", type=Path, required=True, help="file JSON dell'esito")
     args = parser.parse_args(argv)
     esito = confronta(args.riferimento, args.riproduzione, args.gia_presenti)

@@ -88,3 +88,16 @@ def test_file_mancante(tmp_path):
     (rip / "results" / "s" / "r__d.jsonl").unlink()
     with pytest.raises(FileNotFoundError, match="r__d.jsonl"):
         _script().confronta(rif, rip, gia_presenti=1)
+
+
+def test_serie_dei_costi_esclusa(tmp_path):
+    """Le esecuzioni di results/costi non si confrontano: i tempi cambiano a ogni esecuzione."""
+    nuovo = [{**RUN, "commit": "bbb"}, _pred("a"), _pred("b"), _metrica("mAP@.50", 0.5), _metrica("ECE", 0.1)]
+    rif, rip = _copie(tmp_path, nuovo)
+    registro = rip / "results" / "run_log.jsonl"
+    with registro.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"run_id": "yolov8n__coco_val2017", "results_path": "results/costi/yolov8n__coco_val2017.jsonl",
+                            "commit": "bbb"}) + "\n")
+    esito = _script().confronta(rif, rip, gia_presenti=1)
+    assert (esito["esecuzioni"], esito["identiche"]) == (1, 1)
+    assert esito["escluse"] == ["yolov8n__coco_val2017 (costi)"]

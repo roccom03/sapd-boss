@@ -2,7 +2,7 @@
 # Immagini per tipo (17/12): low 134, ambient 925, object 144, single 255, weak 232,
 # strong 538, screen 28, window 119, shadow 14, twilight 174. Screen e shadow sono pochi:
 # i loro valori vanno letti con cautela.
-# Niente richiamo per dimensione: in low e screen non ci sono oggetti piccoli, e la metrica
+# Senza richiamo per dimensione: in low e screen non ci sono oggetti piccoli, e la metrica
 # non sarebbe definita (il dato complessivo è in reali.yaml).
 seed: 0
 networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]

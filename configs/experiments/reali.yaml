@@ -1,4 +1,4 @@
-# Dataset a condizioni reali avverse, quattro reti (parte di Rocco degli esperimenti).
+# Dataset a condizioni reali avverse, quattro reti.
 # ACDC, con immagini avverse e di riferimento a coppie, è in acdc_coppie.yaml.
 # Metriche: tutte definite su ogni dataset, perché ognuno contiene oggetti piccoli, medi e
 # grandi (conteggio del 17/12 sull'area dei riquadri, soglie COCO). Una prova ridotta con

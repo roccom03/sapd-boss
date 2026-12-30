@@ -946,7 +946,7 @@ def test_acdc_coppie_e_riferimenti_con_lo_stesso_id(tmp_path, cmap_cityscapes):
     (persona,) = campioni[0].ground_truth
     assert persona.box == (1, 2, 4, 6) and persona.label == "person"
     rif = list(riferimenti.samples())
-    assert [c.image_id for c in rif] == ["S1_frame_000003", "S2_frame_000002"]  # niente neve
+    assert [c.image_id for c in rif] == ["S1_frame_000003", "S2_frame_000002"]  # senza le immagini con la neve
     assert rif[0].ground_truth[0].label == "person"  # il ciclista diventa persona
     assert avverse.name == "acdc" and "coppie" in avverse.version and "val_ref" in riferimenti.version
 

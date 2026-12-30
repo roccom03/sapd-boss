@@ -10,16 +10,16 @@ author = "Gruppo BOSS"
 language = "it"
 
 extensions = [
-    "sphinx.ext.autodoc",      # documentazione dai docstring
-    "sphinx.ext.napoleon",     # docstring in stile Google/NumPy
-    "sphinx.ext.viewcode",     # link al codice sorgente
-    "sphinx.ext.intersphinx",  # collegamenti alla documentazione di Python
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",
+    "sphinx.ext.intersphinx",
 ]
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
-# I moduli che richiedono librerie pesanti non devono essere installate per costruire la documentazione
+# Per costruire la documentazione non serve installare le librerie più pesanti.
 autodoc_mock_imports = ["torch", "torchvision", "torchmetrics", "ultralytics", "imagecorruptions", "cv2"]
 
 exclude_patterns = ["_build"]

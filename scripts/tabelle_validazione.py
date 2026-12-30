@@ -145,7 +145,7 @@ def cella(record: dict[str, Any], scala: float, decimali: int) -> str:
     """
     def numero(x: float) -> str:
         arrotondato = round(x * scala, decimali)
-        if arrotondato == 0:  # niente "+0" o "-0": lo zero non ha segno
+        if arrotondato == 0:  # lo zero si scrive senza segno
             arrotondato = 0.0
             return f"{arrotondato:.{decimali}f}".replace(".", "{,}")
         testo = f"{arrotondato:+.{decimali}f}".replace(".", "{,}")

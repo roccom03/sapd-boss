@@ -1,5 +1,5 @@
 # HomeObjects-3K (validazione, 403 immagini) con tre combinazioni di perturbazioni a
-# intensità 3, scelte da Edoardo il 17/12. Nella lista di compose la prima voce è la più
+# intensità 3. Nella lista di compose la prima voce è la più
 # interna, cioè la prima applicata: pioggia di notte, nebbia di notte e rumore del sensore
 # al buio. Il riferimento pulito c'è sempre ed è lo stesso di homeobjects_perturbate.yaml.
 seed: 0

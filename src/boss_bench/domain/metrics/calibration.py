@@ -13,7 +13,7 @@ Protocollo (da riportare nel documento di protocollo e nel report):
   frazione di rilevamenti corretti e ``conf_b`` confidenza media nell'intervallo ``b``.
 
 Se non c'è alcun rilevamento l'ECE non è definito e :meth:`ExpectedCalibrationError.compute`
-solleva ``ValueError`` (RNF8: niente valori speciali al posto di un errore).
+solleva ``ValueError`` (RNF8: nessun valore speciale al posto di un errore).
 """
 from __future__ import annotations
 

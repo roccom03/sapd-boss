@@ -1,5 +1,5 @@
 # Demo per il video: YOLOv8n sulle prime 20 immagini di HomeObjects-3K, pulito e con nebbia
-# e buio alle intensità 1, 3 e 5. Dura un paio di minuti su CPU.
+# e buio alle intensità 1, 3 e 5. Dura circa due minuti su CPU.
 #   boss-bench reproduce configs/demo/riproduzione.yaml
 seed: 0
 networks: [yolov8n]

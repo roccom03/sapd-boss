@@ -71,5 +71,12 @@ def test_macchine_diverse(tmp_path):
 
 
 def test_serie_assente(tmp_path):
-    with pytest.raises(FileNotFoundError, match="results/costi"):
+    with pytest.raises(FileNotFoundError, match="nessun file"):
         _script().main(["--root", str(tmp_path), "--uscita", str(tmp_path / "t")])
+
+
+def test_tabella_della_relazione_rigenerata_identica(tmp_path):
+    """La tabella in ``docs/latex/tabelle`` è quella che lo script ricava da ``results/`` (RNF6)."""
+    (percorso,) = _script().main(["--root", str(RADICE), "--uscita", str(tmp_path)])
+    consegnata = RADICE / "docs" / "latex" / "tabelle" / "validazione_costi.tex"
+    assert percorso.read_text(encoding="utf-8") == consegnata.read_text(encoding="utf-8")

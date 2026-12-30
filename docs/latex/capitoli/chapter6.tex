@@ -19,7 +19,7 @@ Il
   repository non dispone di integrazione continua: i test sono eseguiti da chi rivede ogni pull request,
   prima dell'unione in \texttt{main}.
 Le verifiche sui risultati effettivi usano i file della serie completa in \texttt{results/}.
-Due requisiti non sono verificati per intero: RNF7, perché il comando unico è stato eseguito dall'inizio alla fine solo sul piano ridotto, e RNF10, che è facoltativo.
+Tutti i requisiti sono verificati: RNF7 con una riproduzione completa del piano in un clone pulito e RNF10, facoltativo, con una serie dedicata alla misura del costo delle reti (sezione~\ref{sec:val-costi}).
 
 {\footnotesize\renewcommand{\UrlFont}{\ttfamily\footnotesize}\def\UrlBreaks{\do\/\do\_\do\.}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
@@ -77,14 +77,24 @@ RNF6 Tracciabilità
   infatti
   modificato anche \path{results/run_log.jsonl}, che aggiorna dopo ogni esecuzione, quindi il
   marchio non distingue un codice modificato da un registro aggiornato. Nella versione attuale il controllo riguarda
-  solo codice, configurazioni e dipendenze.
+  solo codice, configurazioni e dipendenze, e la riproduzione completa di RNF7, eseguita in un clone
+  senza modifiche, registra il commit senza marchio.
 & \path{results/run_log.jsonl}; \path{tests/unit/output/test_report.py}. \\
 \addlinespace
 RNF7 Rigenerabilità
 & \texttt{boss-bench reproduce} controlla pesi, dataset e componenti prima di iniziare, esegue
-  tutto il piano e rigenera il report. È stato eseguito per intero sul piano ridotto della
-  demo; la serie completa è stata prodotta con \texttt{boss-bench run}, una configurazione del
-  piano alla volta. Il 19 dicembre 2026 un clone pulito su Linux, con un ambiente nuovo installato da
+  tutto il piano e rigenera il report. La serie completa è stata prodotta con
+  \texttt{boss-bench run}, una configurazione alla volta; il 29 e 30 dicembre 2026
+  \texttt{boss-bench reproduce}, senza argomenti, ha rieseguito tutto il piano (132 esecuzioni)
+  in un clone pulito di \texttt{main} (commit \texttt{25cf5c0}), con un ambiente nuovo installato da
+  \path{requirements.txt}, in 9~h 37~min su un portatile con CPU AMD Ryzen~5 5600U. Il confronto
+  record per record con i risultati consegnati dà 127 esecuzioni identiche; nelle altre 5, tutte di
+  Faster R-CNN, differiscono 65 record su 215\,180: i punteggi al più di $9{,}7\cdot10^{-6}$ in
+  termini relativi, i riquadri di $3{,}9\cdot10^{-7}$ e, tra le metriche, solo l'ECE, di
+  $2{,}4\cdot10^{-10}$. Nessuna mAP cambia. La causa è il numero di thread di PyTorch: Ultralytics
+  lo modifica alla prima predizione, quindi Faster R-CNN gira con un numero di thread che dipende
+  dalle reti eseguite prima nello stesso processo, e cambia l'ordine delle somme in virgola mobile.
+  Il 19 dicembre 2026 un clone pulito su Linux, con un ambiente nuovo installato da
   \path{requirements.txt}, ha superato i test, ha rieseguito la demo con file identici a quelli
   della copia di lavoro e ha rigenerato da \path{results/} il report e le tabelle di questo
   capitolo, identici byte per byte. Il 20 dicembre 2026 la stessa prova su Windows 11 ha prodotto report e
@@ -92,7 +102,8 @@ RNF7 Rigenerabilità
   nella compressione).
   Nella demo rieseguita mAP@.50 e quota di oggetti grandi mancati sono identiche; la
   mAP@.50 sui soli oggetti grandi differisce al più di 0,0003.
-& \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml}. \\
+& \path{tests/unit/application/test_reproduce.py}; \path{configs/riproduzione.yaml};
+  \path{results/riproduzione_completa.json}; \path{scripts/confronta_riproduzione.py}. \\
 \addlinespace
 RNF8 Gestione degli errori
 & File mancanti, classi non mappate, nomi sconosciuti nella configurazione, pesi con hash
@@ -112,11 +123,43 @@ RNF9 Licenze e privacy
 & \path{datasheets/}; \path{.gitignore}. \\
 \addlinespace
 RNF10 Costo (facoltativo)
-& Non verificato: le serie sono state eseguite su CPU senza misurare la latenza. Il formato prevede il campo
-  \path{latency_ms}, che il validatore controlla quando è presente.
-& Sviluppo futuro (capitolo~\ref{chap:conclusioni}). \\
+& Verificato con la serie \path{costi}: tempo per immagine diviso in pre-elaborazione, modello e
+  post-elaborazione, memoria di picco e numero di parametri delle quattro reti, sulla CPU di un
+  portatile (sezione~\ref{sec:val-costi}). Ogni predizione ha il campo \path{latency_ms}, che il
+  validatore controlla.
+& \path{configs/experiments/costi.yaml}; \path{results/costi/};
+  \path{tests/unit/application/test_costi.py}. \\
 \bottomrule
 \end{longtable}}
+
+\section{Costo delle reti}\label{sec:val-costi}
+
+La Tabella~\ref{tab:val-costi} riporta il costo delle quattro reti misurato con la serie
+  \path{costi} (\path{configs/experiments/costi.yaml}): le stesse 500 immagini pulite di COCO val2017
+  della serie perturbata, ogni rete in un processo nuovo, dieci inferenze di riscaldamento e quattro
+  thread di PyTorch fissati per tutte.
+Il numero di thread va fissato perché Ultralytics lo modifica al primo utilizzo: senza, le reti di
+  torchvision girerebbero con un numero di thread che dipende dall'ordine di esecuzione e il
+  confronto non sarebbe equo.
+Quattro thread corrispondono a una CPU a quattro core, come quella di un dispositivo indossabile;
+  la macchina è però un portatile, quindi i tempi assoluti non valgono per il dispositivo di BOSS
+  (sezione~\ref{sec:concl-limiti}).
+
+\input{tabelle/validazione_costi}
+
+Su questa macchina SSDlite è la rete più veloce, con 35,8~ms per immagine in mediana, ma anche la
+  meno accurata (mAP@.50 0,369).
+YOLOv8n e YOLO11n impiegano 47,1~ms e sono le più accurate (0,532 e 0,554), con meno parametri di
+  SSDlite.
+Faster R-CNN è la più lenta, con 95,3~ms, e ha un'accuratezza intermedia (0,419) con sei-sette volte
+  i parametri delle altre.
+Quasi tutto il tempo è nel modello: pre-elaborazione e post-elaborazione fatte dal banco pesano al
+  più 2,1~ms.
+La memoria di picco, fra 716 e 820~MB, comprende anche dataset e valutazione, quindi descrive il
+  processo del banco più che la rete.
+La misura non altera le predizioni: la mAP@.50 di ogni rete coincide con quella delle immagini
+  pulite della serie COCO perturbata.
+Tra le quattro reti YOLO11n offre quindi il compromesso migliore tra accuratezza e costo.
 
 \section{Intervalli di confidenza dei risultati}\label{sec:val-intervalli}
 

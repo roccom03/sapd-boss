@@ -102,7 +102,9 @@ intensità 3 e 5, sempre rispetto alle stesse immagini pulite; i risultati su CO
   \item \textbf{Confronto tra le reti.} YOLOv8n e YOLO11n hanno la mAP@.50 più alta sulle immagini pulite,
     ma perdono di più in proporzione con pioggia, rumore, sfocatura e compressione all'intensità 5. Faster R-CNN e
     SSDlite partono da valori più bassi e in questi casi calano meno: con il rumore all'intensità 5 Faster R-CNN
-    supera le due YOLO.
+    supera le due YOLO. Sulla CPU usata per le misure le due YOLO impiegano 47~ms per immagine,
+    SSDlite 36 e Faster R-CNN 95 (sezione~\ref{sec:val-costi}): la rete più robusta in alcune
+    condizioni è anche la più lenta.
 \end{itemize}
 
 \section{Confronto tra condizioni sintetiche e reali}
@@ -142,8 +144,9 @@ dati reali appaiati, descritti nella sezione~\ref{sec:concl-specifica}.
     (Cityscapes, ACDC e COCO) contano come falsi positivi, mentre la valutazione COCO li ignora.
     L'effetto è piccolo: la mAP@.50 cresce al più di 0,0104 e i cali di Foggy Cityscapes e di
     COCO cambiano al più di 0,3 punti (sezione~\ref{sec:val-folla}).
-  \item \textbf{Latenza.} Le serie sono state eseguite su CPU e la latenza non è stata
-    misurata.
+  \item \textbf{Latenza.} Il costo delle reti è misurato sulla CPU di un portatile con quattro
+    thread (sezione~\ref{sec:val-costi}), non sull'hardware del dispositivo: i tempi assoluti non
+    valgono per BOSS, mentre il confronto tra le reti è ottenuto nelle stesse condizioni.
   \item \textbf{ACDC.} Le coppie con il riferimento annotato sono solo 50--53 per condizione, con
     34--91 oggetti grandi. Le immagini di riferimento hanno molti più oggetti
     piccoli annotati di quelle avverse, quindi la mAP complessiva non è confrontabile tra le due
@@ -239,8 +242,8 @@ Il lavoro può proseguire in quattro direzioni:
 \begin{itemize}
   \item calibrare il modello di rumore in funzione della luminosità, sui dati reali notturni
     descritti nella sezione~\ref{sec:concl-specifica};
-  \item eseguire le serie su GPU e misurare la latenza, per la quale il formato dei risultati prevede già
-    un campo;
+  \item ripetere la misura del costo sull'hardware del dispositivo, con lo stesso esperimento
+    \path{costi.yaml};
   \item valutare le reti di torchvision a 640 pixel, per separare l'effetto della rete da quello
     della risoluzione;
   \item usare il banco per misurare quanto migliora la robustezza dopo un addestramento con dati
@@ -250,6 +253,6 @@ Il lavoro può proseguire in quattro direzioni:
 \section{Considerazioni finali}
 BOSS bench fornisce un protocollo comune e ripetibile per misurare la robustezza di rilevatori leggeri.
 Alla prima domanda dell'introduzione i risultati rispondono che il peggioramento dipende dalla condizione, dalla sua intensità e dalla rete: tra le condizioni riprese dal vero la notte è la più dannosa, mentre tra le perturbazioni sintetiche, su HomeObjects-3K, lo sono il rumore, la pioggia e, all'intensità massima, il buio.
-Le due YOLO sono le più accurate sulle immagini pulite, ma non sempre le più robuste.
+Le due YOLO sono le più accurate sulle immagini pulite, ma non sempre le più robuste; sulla CPU usata per le misure costano circa la metà di Faster R-CNN.
 Alla seconda domanda risponde la specifica della sezione~\ref{sec:concl-specifica}: la priorità va ai dati notturni con il rumore reale del sensore, seguiti da luci forti, pioggia e nebbia, ripresi quando possibile in coppie con un riferimento negli stessi luoghi.
 Per un sistema di assistenza come BOSS questi risultati indicano che l'accuratezza sulle immagini pulite non è un criterio sufficiente per scegliere la rete.

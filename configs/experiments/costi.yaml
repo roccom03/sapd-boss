@@ -3,8 +3,8 @@
 # nuovo, con 10 inferenze di riscaldamento e 4 thread di PyTorch fissati per tutte: senza,
 # Ultralytics porta i thread a min(8, CPU - 1) e le reti di torchvision ne userebbero un altro
 # numero. Quattro thread sono quelli di una CPU a quattro core, come nei dispositivi
-# indossabili. I tempi dipendono dalla macchina: il registro ne riporta le versioni delle
-# librerie, non il processore, che va dichiarato insieme ai numeri.
+# indossabili. I tempi dipendono dalla macchina: il campo runtime del registro riporta processore
+# e thread, oltre alle versioni delle librerie.
 seed: 0
 networks: [faster_rcnn, ssdlite, yolov8n, yolo11n]
 datasets: [coco_val2017]

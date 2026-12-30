@@ -13,9 +13,10 @@ Il banco confronta quattro reti (Faster R-CNN e SSDlite di torchvision, YOLOv8n 
 > - il livello applicativo con i comandi `boss-bench run`, `reproduce` e `report`;
 > - il report in Markdown e LaTeX e gli intervalli di confidenza bootstrap (`scripts/intervalli.py`);
 > - la misura dell'effetto delle regioni folla (`scripts/regioni_folla.py`);
-> - i risultati della serie completa del 18/12 (`results/`, file completi nella release).
+> - i risultati della serie completa del 18/12 (`results/`, file completi nella release);
+> - la misura del costo delle reti, tempo per stadio e memoria di picco (`results/costi/`).
 >
-> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e tabelle identici byte per byte; nella demo rieseguita mAP@.50 e quota di mancati sono identiche e la mAP@.50 sui soli oggetti grandi differisce al più di 0,0003 (RNF7, capitolo Validazione della relazione).
+> Il 19/12 un clone pulito su Linux, installato con i comandi qui sotto, ha passato i test, ha rieseguito la demo con file identici a quelli della copia di lavoro e ha rigenerato da `results/` report e tabelle della relazione, identici byte per byte. Il 20/12 la stessa prova su Windows 11 ha dato report e tabelle identici byte per byte; nella demo rieseguita mAP@.50 e quota di mancati sono identiche e la mAP@.50 sui soli oggetti grandi differisce al più di 0,0003 (RNF7, capitolo Validazione della relazione). Il 29-30/12 `boss-bench reproduce` ha rieseguito tutto il piano (132 esecuzioni) in un clone pulito di `main`, in 9 h 37 min su CPU: 127 esecuzioni sono identiche e nelle altre 5, tutte di Faster R-CNN, cambiano 65 record su 215.180, i punteggi al più di 9,7·10⁻⁶ in termini relativi, per il numero di thread di PyTorch; nessuna mAP cambia (`results/riproduzione_completa.json`).
 
 ## Struttura
 
@@ -119,6 +120,14 @@ Il comando esegue, nell'ordine:
 
 Ogni `output_dir` degli esperimenti deve stare dentro `results/`, perché ogni numero del report deve venire da un file lì (RNF6). Un errore in qualunque passo interrompe il comando con un messaggio esplicito.
 
+Per confrontare una riproduzione completa, fatta in un'altra copia del repository, con i risultati consegnati, record per record:
+
+```bash
+python scripts/confronta_riproduzione.py --riproduzione ../altra-copia --uscita results/riproduzione_completa.json
+```
+
+I file completi servono in entrambe le copie; dove mancano, il confronto usa i `*.metriche.jsonl`.
+
 Opzioni utili:
 
 - `--max-images N`: prova ridotta, con le prime N immagini di ogni dataset. Risultati e registro vanno in `results/prova-N/`, che git ignora, così non si mescolano con quelli veri. Con N piccolo una metrica può non essere definita, per esempio il richiamo sugli oggetti piccoli se le prime immagini non ne hanno, e il comando si ferma con un messaggio esplicito: con `--max-images 50` il piano attuale gira.
@@ -155,7 +164,7 @@ python scripts/estrai_metriche.py --archivio ../sapd-boss-risultati
 
 che, per ogni esecuzione del registro, valida il file completo, scrive accanto `<nome>.metriche.jsonl` con i soli record `run` e `metric` (anch'esso validato) e copia il file completo, compresso con gzip, nella cartella d'archivio fuori dal repository. In git vanno i `*.metriche.jsonl`, `run_log.jsonl` e `results/archivio.json`, che riporta SHA-256, dimensione e numero di record di ogni file completo: chi rigenera i risultati può confrontarli con l'hash.
 
-I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, visibile a chi ha accesso al repository. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`, per esempio `boss-bench run configs/experiments/bdd100k_fattori.yaml`: l'esecuzione si registra in `results/run_log.jsonl`, come per `boss-bench reproduce`.
+I file completi delle serie sono allegati, un tar per serie (tranne BDD100K ed ExDark, vedi sotto), alla release [`risultati-2026-12-18`](https://github.com/roccom03/sapd-boss/releases/tag/risultati-2026-12-18) del repository, pubblica. Le istruzioni per scaricarli e verificarne gli SHA-256 sono nella descrizione della release. Per ACDC (`acdc_coppie`), Cityscapes e Foggy Cityscapes (`cityscapes_riferimento`, `reali`) i file contengono solo nomi delle immagini, riquadri predetti e metriche, niente immagini né annotazioni: sono derivati astratti, per uso non commerciale; per ACDC lo permette in modo esplicito il punto 2.3 della licenza, con la citazione del dataset chiesta dal punto 2.2 (Sakaridis, Dai, Van Gool, ICCV 2021). Le predizioni immagine per immagine di BDD100K ed ExDark (72 esecuzioni) non sono allegate: le loro licenze limitano i dati alla ricerca non commerciale e non abbiamo potuto verificare che permettano di pubblicarle; le loro metriche e i loro intervalli sono in `results/`, e chi ha i dataset rigenera i file completi con `boss-bench run`, per esempio `boss-bench run configs/experiments/bdd100k_fattori.yaml`: l'esecuzione si registra in `results/run_log.jsonl`, come per `boss-bench reproduce`.
 
 ### Intervalli di confidenza
 

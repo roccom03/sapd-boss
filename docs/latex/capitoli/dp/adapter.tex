@@ -20,8 +20,9 @@ Per i dataset il Target è \texttt{DatasetAdapter}, che espone il nome, la licen
 Gli Adapter sono \texttt{CocoAdapter}, \texttt{AcdcAdapter}, \texttt{FoggyCityscapesAdapter},
   \texttt{Bdd100kAdapter}, \texttt{ExDarkAdapter} e \texttt{HomeObjectsAdapter};
   gli Adaptee sono i file di annotazione nel formato originale.
-Per le reti il Target è \texttt{DetectorAdapter}, con due metodi: \texttt{predict(image)} restituisce
-  una lista di \texttt{Detection}, mentre \texttt{metadata()} descrive la rete e il protocollo con cui viene eseguita (risoluzione d'ingresso,
+Per le reti il Target è \texttt{DetectorAdapter}, con tre metodi: \texttt{predict(image)} restituisce
+  una lista di \texttt{Detection}, \texttt{predict\_timed(image)} restituisce anche il tempo dei tre
+  stadi (pre-elaborazione, modello, post-elaborazione), mentre \texttt{metadata()} descrive la rete e il protocollo con cui viene eseguita (risoluzione d'ingresso,
   runtime, pre-elaborazione, post-elaborazione e riscaldamento).
 Gli Adapter sono \texttt{TorchvisionDetector}, che avvolge Faster R-CNN~\cite{ren2015} e
   SSDlite~\cite{liu2016ssd,sandler2018}, e \texttt{UltralyticsDetector}, che avvolge

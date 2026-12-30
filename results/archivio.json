@@ -1848,6 +1848,62 @@
         "99a56b742adcd20f0d846110fef42011cd3019b0-dirty"
       ],
       "archivio": "results/coco_perturbate/yolo11n__coco_val2017.jsonl.gz"
+    },
+    "results/costi/faster_rcnn__coco_val2017.jsonl": {
+      "metriche": "faster_rcnn__coco_val2017.metriche.jsonl",
+      "sha256": "43c3ee91ac39d0dc349a4b77a124d123ca60064dcc32fa3fc2cd05bab8e92604",
+      "byte": 1061413,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "55e90ef7bff716fb52d4a05b4c0857463a319443"
+      ],
+      "archivio": "results/costi/faster_rcnn__coco_val2017.jsonl.gz"
+    },
+    "results/costi/ssdlite__coco_val2017.jsonl": {
+      "metriche": "ssdlite__coco_val2017.metriche.jsonl",
+      "sha256": "f6ae0ca3dec58a1e505e1821dcd30e6219f12b71de5d014e73ca23d03bb74ab3",
+      "byte": 6610122,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "55e90ef7bff716fb52d4a05b4c0857463a319443"
+      ],
+      "archivio": "results/costi/ssdlite__coco_val2017.jsonl.gz"
+    },
+    "results/costi/yolov8n__coco_val2017.jsonl": {
+      "metriche": "yolov8n__coco_val2017.metriche.jsonl",
+      "sha256": "0089229e43f710631f6a6da3a0cce45161dfbae525afb4b60121658709a84f98",
+      "byte": 1156028,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "55e90ef7bff716fb52d4a05b4c0857463a319443"
+      ],
+      "archivio": "results/costi/yolov8n__coco_val2017.jsonl.gz"
+    },
+    "results/costi/yolo11n__coco_val2017.jsonl": {
+      "metriche": "yolo11n__coco_val2017.metriche.jsonl",
+      "sha256": "c2f66841f8c9c96ad3e58d67592b1e32a318853f396d0b8fc3bba94062f9bf91",
+      "byte": 1107165,
+      "record": {
+        "metric": 8,
+        "prediction": 500,
+        "run": 1
+      },
+      "commit": [
+        "55e90ef7bff716fb52d4a05b4c0857463a319443"
+      ],
+      "archivio": "results/costi/yolo11n__coco_val2017.jsonl.gz"
     }
   }
 }

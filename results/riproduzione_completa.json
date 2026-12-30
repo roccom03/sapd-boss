@@ -1,0 +1,1371 @@
+{
+ "descrizione": "Confronto della riproduzione completa del piano con i risultati consegnati (RNF7)",
+ "commit_riproduzione": [
+  "25cf5c019777275920d039e1434b3c142822f6a9"
+ ],
+ "esecuzioni": 132,
+ "identiche": 127,
+ "diverse": [
+  "faster_rcnn__exdark_test_low (exdark_luce)",
+  "faster_rcnn__exdark_test_ambient (exdark_luce)",
+  "faster_rcnn__homeobjects_val (homeobjects_perturbate)",
+  "faster_rcnn__homeobjects_val (homeobjects_combinate)",
+  "faster_rcnn__coco_val2017 (coco_perturbate)"
+ ],
+ "record_confrontati": 215180,
+ "record_diversi": 65,
+ "scarti_massimi": {
+  "metrica_assoluto": 2.388006598019743e-10,
+  "punteggio_relativo": 9.677963890400036e-06,
+  "riquadro_relativo": 3.895289173608559e-07
+ },
+ "dettaglio": [
+  {
+   "run_id": "faster_rcnn__foggy_cityscapes_beta0.005",
+   "file": "results/reali/faster_rcnn__foggy_cityscapes_beta0.005.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__foggy_cityscapes_beta0.01",
+   "file": "results/reali/faster_rcnn__foggy_cityscapes_beta0.01.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__foggy_cityscapes_beta0.02",
+   "file": "results/reali/faster_rcnn__foggy_cityscapes_beta0.02.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_rainy",
+   "file": "results/reali/faster_rcnn__bdd100k_rainy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 747,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_snowy",
+   "file": "results/reali/faster_rcnn__bdd100k_snowy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 778,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_night",
+   "file": "results/reali/faster_rcnn__bdd100k_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3938,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test",
+   "file": "results/reali/faster_rcnn__exdark_test.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 2572,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__foggy_cityscapes_beta0.005",
+   "file": "results/reali/ssdlite__foggy_cityscapes_beta0.005.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__foggy_cityscapes_beta0.01",
+   "file": "results/reali/ssdlite__foggy_cityscapes_beta0.01.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__foggy_cityscapes_beta0.02",
+   "file": "results/reali/ssdlite__foggy_cityscapes_beta0.02.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_rainy",
+   "file": "results/reali/ssdlite__bdd100k_rainy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 747,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_snowy",
+   "file": "results/reali/ssdlite__bdd100k_snowy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 778,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_night",
+   "file": "results/reali/ssdlite__bdd100k_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3938,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test",
+   "file": "results/reali/ssdlite__exdark_test.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 2572,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__foggy_cityscapes_beta0.005",
+   "file": "results/reali/yolov8n__foggy_cityscapes_beta0.005.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__foggy_cityscapes_beta0.01",
+   "file": "results/reali/yolov8n__foggy_cityscapes_beta0.01.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__foggy_cityscapes_beta0.02",
+   "file": "results/reali/yolov8n__foggy_cityscapes_beta0.02.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_rainy",
+   "file": "results/reali/yolov8n__bdd100k_rainy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 747,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_snowy",
+   "file": "results/reali/yolov8n__bdd100k_snowy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 778,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_night",
+   "file": "results/reali/yolov8n__bdd100k_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3938,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test",
+   "file": "results/reali/yolov8n__exdark_test.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 2572,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__foggy_cityscapes_beta0.005",
+   "file": "results/reali/yolo11n__foggy_cityscapes_beta0.005.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__foggy_cityscapes_beta0.01",
+   "file": "results/reali/yolo11n__foggy_cityscapes_beta0.01.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__foggy_cityscapes_beta0.02",
+   "file": "results/reali/yolo11n__foggy_cityscapes_beta0.02.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_rainy",
+   "file": "results/reali/yolo11n__bdd100k_rainy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 747,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_snowy",
+   "file": "results/reali/yolo11n__bdd100k_snowy.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 778,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_night",
+   "file": "results/reali/yolo11n__bdd100k_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3938,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test",
+   "file": "results/reali/yolo11n__exdark_test.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 2572,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__cityscapes_val",
+   "file": "results/cityscapes_riferimento/faster_rcnn__cityscapes_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__cityscapes_val",
+   "file": "results/cityscapes_riferimento/ssdlite__cityscapes_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__cityscapes_val",
+   "file": "results/cityscapes_riferimento/yolov8n__cityscapes_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__cityscapes_val",
+   "file": "results/cityscapes_riferimento/yolo11n__cityscapes_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 509,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_low",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_low.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 140,
+   "record_diversi": 2,
+   "metriche_diverse": [
+    "ECE[10 bin, IoU>=0.50]"
+   ],
+   "scarti_massimi": {
+    "metrica_assoluto": 1.4608980691832585e-10,
+    "punteggio_relativo": 6.704584818585109e-07,
+    "riquadro_relativo": 1.1883467862111845e-07
+   }
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_ambient",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_ambient.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 931,
+   "record_diversi": 1,
+   "metriche_diverse": [],
+   "scarti_massimi": {
+    "punteggio_relativo": 4.379865757114545e-06,
+    "riquadro_relativo": 9.873848746263118e-08
+   }
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_object",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_object.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 150,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_single",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_single.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 261,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_weak",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_weak.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 238,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_strong",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_strong.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 544,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_screen",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_screen.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 34,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_window",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_window.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 125,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_shadow",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_shadow.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 20,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__exdark_test_twilight",
+   "file": "results/exdark_luce/faster_rcnn__exdark_test_twilight.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 180,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_low",
+   "file": "results/exdark_luce/ssdlite__exdark_test_low.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 140,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_ambient",
+   "file": "results/exdark_luce/ssdlite__exdark_test_ambient.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 931,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_object",
+   "file": "results/exdark_luce/ssdlite__exdark_test_object.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 150,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_single",
+   "file": "results/exdark_luce/ssdlite__exdark_test_single.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 261,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_weak",
+   "file": "results/exdark_luce/ssdlite__exdark_test_weak.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 238,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_strong",
+   "file": "results/exdark_luce/ssdlite__exdark_test_strong.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 544,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_screen",
+   "file": "results/exdark_luce/ssdlite__exdark_test_screen.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 34,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_window",
+   "file": "results/exdark_luce/ssdlite__exdark_test_window.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 125,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_shadow",
+   "file": "results/exdark_luce/ssdlite__exdark_test_shadow.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 20,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__exdark_test_twilight",
+   "file": "results/exdark_luce/ssdlite__exdark_test_twilight.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 180,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_low",
+   "file": "results/exdark_luce/yolov8n__exdark_test_low.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 140,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_ambient",
+   "file": "results/exdark_luce/yolov8n__exdark_test_ambient.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 931,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_object",
+   "file": "results/exdark_luce/yolov8n__exdark_test_object.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 150,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_single",
+   "file": "results/exdark_luce/yolov8n__exdark_test_single.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 261,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_weak",
+   "file": "results/exdark_luce/yolov8n__exdark_test_weak.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 238,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_strong",
+   "file": "results/exdark_luce/yolov8n__exdark_test_strong.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 544,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_screen",
+   "file": "results/exdark_luce/yolov8n__exdark_test_screen.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 34,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_window",
+   "file": "results/exdark_luce/yolov8n__exdark_test_window.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 125,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_shadow",
+   "file": "results/exdark_luce/yolov8n__exdark_test_shadow.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 20,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__exdark_test_twilight",
+   "file": "results/exdark_luce/yolov8n__exdark_test_twilight.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 180,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_low",
+   "file": "results/exdark_luce/yolo11n__exdark_test_low.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 140,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_ambient",
+   "file": "results/exdark_luce/yolo11n__exdark_test_ambient.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 931,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_object",
+   "file": "results/exdark_luce/yolo11n__exdark_test_object.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 150,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_single",
+   "file": "results/exdark_luce/yolo11n__exdark_test_single.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 261,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_weak",
+   "file": "results/exdark_luce/yolo11n__exdark_test_weak.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 238,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_strong",
+   "file": "results/exdark_luce/yolo11n__exdark_test_strong.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 544,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_screen",
+   "file": "results/exdark_luce/yolo11n__exdark_test_screen.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 34,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_window",
+   "file": "results/exdark_luce/yolo11n__exdark_test_window.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 125,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_shadow",
+   "file": "results/exdark_luce/yolo11n__exdark_test_shadow.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 20,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__exdark_test_twilight",
+   "file": "results/exdark_luce/yolo11n__exdark_test_twilight.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 180,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_clear_day",
+   "file": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1773,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_rainy_day",
+   "file": "results/bdd100k_fattori/faster_rcnn__bdd100k_rainy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 405,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_snowy_day",
+   "file": "results/bdd100k_fattori/faster_rcnn__bdd100k_snowy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 431,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__bdd100k_clear_night",
+   "file": "results/bdd100k_fattori/faster_rcnn__bdd100k_clear_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3283,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_clear_day",
+   "file": "results/bdd100k_fattori/ssdlite__bdd100k_clear_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1773,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_rainy_day",
+   "file": "results/bdd100k_fattori/ssdlite__bdd100k_rainy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 405,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_snowy_day",
+   "file": "results/bdd100k_fattori/ssdlite__bdd100k_snowy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 431,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__bdd100k_clear_night",
+   "file": "results/bdd100k_fattori/ssdlite__bdd100k_clear_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3283,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_clear_day",
+   "file": "results/bdd100k_fattori/yolov8n__bdd100k_clear_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1773,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_rainy_day",
+   "file": "results/bdd100k_fattori/yolov8n__bdd100k_rainy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 405,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_snowy_day",
+   "file": "results/bdd100k_fattori/yolov8n__bdd100k_snowy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 431,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__bdd100k_clear_night",
+   "file": "results/bdd100k_fattori/yolov8n__bdd100k_clear_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3283,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_clear_day",
+   "file": "results/bdd100k_fattori/yolo11n__bdd100k_clear_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1773,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_rainy_day",
+   "file": "results/bdd100k_fattori/yolo11n__bdd100k_rainy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 405,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_snowy_day",
+   "file": "results/bdd100k_fattori/yolo11n__bdd100k_snowy_day.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 431,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__bdd100k_clear_night",
+   "file": "results/bdd100k_fattori/yolo11n__bdd100k_clear_night.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 3283,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__homeobjects_val",
+   "file": "results/homeobjects_perturbate/faster_rcnn__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 14797,
+   "record_diversi": 48,
+   "metriche_diverse": [
+    "ECE[10 bin, IoU>=0.50]"
+   ],
+   "scarti_massimi": {
+    "metrica_assoluto": 2.388006598019743e-10,
+    "punteggio_relativo": 3.4391605262567236e-06,
+    "riquadro_relativo": 3.895289173608559e-07
+   }
+  },
+  {
+   "run_id": "ssdlite__homeobjects_val",
+   "file": "results/homeobjects_perturbate/ssdlite__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 14797,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__homeobjects_val",
+   "file": "results/homeobjects_perturbate/yolov8n__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 14797,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__homeobjects_val",
+   "file": "results/homeobjects_perturbate/yolo11n__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 14797,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__homeobjects_val",
+   "file": "results/homeobjects_combinate/faster_rcnn__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1645,
+   "record_diversi": 4,
+   "metriche_diverse": [
+    "ECE[10 bin, IoU>=0.50]"
+   ],
+   "scarti_massimi": {
+    "metrica_assoluto": 1.412432670822028e-11,
+    "punteggio_relativo": 9.688547120006704e-07,
+    "riquadro_relativo": 1.609693186039968e-07
+   }
+  },
+  {
+   "run_id": "ssdlite__homeobjects_val",
+   "file": "results/homeobjects_combinate/ssdlite__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1645,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__homeobjects_val",
+   "file": "results/homeobjects_combinate/yolov8n__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1645,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__homeobjects_val",
+   "file": "results/homeobjects_combinate/yolo11n__homeobjects_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 1645,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_fog_val",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_fog_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_fog_val_ref",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_fog_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_night_val",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_night_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_night_val_ref",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_night_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_rain_val",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_rain_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_rain_val_ref",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_rain_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_snow_val",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_snow_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__acdc_snow_val_ref",
+   "file": "results/acdc_coppie/faster_rcnn__acdc_snow_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_fog_val",
+   "file": "results/acdc_coppie/ssdlite__acdc_fog_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_fog_val_ref",
+   "file": "results/acdc_coppie/ssdlite__acdc_fog_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_night_val",
+   "file": "results/acdc_coppie/ssdlite__acdc_night_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_night_val_ref",
+   "file": "results/acdc_coppie/ssdlite__acdc_night_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_rain_val",
+   "file": "results/acdc_coppie/ssdlite__acdc_rain_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_rain_val_ref",
+   "file": "results/acdc_coppie/ssdlite__acdc_rain_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_snow_val",
+   "file": "results/acdc_coppie/ssdlite__acdc_snow_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "ssdlite__acdc_snow_val_ref",
+   "file": "results/acdc_coppie/ssdlite__acdc_snow_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_fog_val",
+   "file": "results/acdc_coppie/yolov8n__acdc_fog_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_fog_val_ref",
+   "file": "results/acdc_coppie/yolov8n__acdc_fog_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_night_val",
+   "file": "results/acdc_coppie/yolov8n__acdc_night_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_night_val_ref",
+   "file": "results/acdc_coppie/yolov8n__acdc_night_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_rain_val",
+   "file": "results/acdc_coppie/yolov8n__acdc_rain_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_rain_val_ref",
+   "file": "results/acdc_coppie/yolov8n__acdc_rain_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_snow_val",
+   "file": "results/acdc_coppie/yolov8n__acdc_snow_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__acdc_snow_val_ref",
+   "file": "results/acdc_coppie/yolov8n__acdc_snow_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_fog_val",
+   "file": "results/acdc_coppie/yolo11n__acdc_fog_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_fog_val_ref",
+   "file": "results/acdc_coppie/yolo11n__acdc_fog_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_night_val",
+   "file": "results/acdc_coppie/yolo11n__acdc_night_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_night_val_ref",
+   "file": "results/acdc_coppie/yolo11n__acdc_night_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 62,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_rain_val",
+   "file": "results/acdc_coppie/yolo11n__acdc_rain_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_rain_val_ref",
+   "file": "results/acdc_coppie/yolo11n__acdc_rain_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_snow_val",
+   "file": "results/acdc_coppie/yolo11n__acdc_snow_val.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__acdc_snow_val_ref",
+   "file": "results/acdc_coppie/yolo11n__acdc_snow_val_ref.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 59,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "faster_rcnn__coco_val2017",
+   "file": "results/coco_perturbate/faster_rcnn__coco_val2017.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 18289,
+   "record_diversi": 10,
+   "metriche_diverse": [
+    "ECE[10 bin, IoU>=0.50]"
+   ],
+   "scarti_massimi": {
+    "metrica_assoluto": 1.1440430547349223e-10,
+    "punteggio_relativo": 9.677963890400036e-06,
+    "riquadro_relativo": 1.7900814451255904e-07
+   }
+  },
+  {
+   "run_id": "ssdlite__coco_val2017",
+   "file": "results/coco_perturbate/ssdlite__coco_val2017.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 18289,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolov8n__coco_val2017",
+   "file": "results/coco_perturbate/yolov8n__coco_val2017.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 18289,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  },
+  {
+   "run_id": "yolo11n__coco_val2017",
+   "file": "results/coco_perturbate/yolo11n__coco_val2017.jsonl",
+   "confronto": "file completo",
+   "commit": "25cf5c019777275920d039e1434b3c142822f6a9",
+   "record": 18289,
+   "record_diversi": 0,
+   "metriche_diverse": [],
+   "scarti_massimi": {}
+  }
+ ]
+}
